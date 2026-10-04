@@ -33,7 +33,7 @@ class Requirement
 
     #[ORM\ManyToOne(inversedBy: 'requirements')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?project $project_id = null;
+    private ?project $project = null;
 
     /**
      * @var Collection<int, Task>

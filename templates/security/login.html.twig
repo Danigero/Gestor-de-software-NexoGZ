@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Acceso al Sistema | Plataforma Atlas{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('styles/login.css') }}">
+    
+{% endblock %}
+
+{% block body %}
+<div class="login-page">
+    {# Panel Izquierdo - Branding #}
+    <div class="login-brand-panel">
+        <div class="brand-logo">
+            <span class="brand-mark">n</span>
+            <strong>nómina</strong>
+        </div>
+
+        <div class="login-message">
+            <span>PLANIFICA CON CLARIDAD</span>
+            <h1>Convierte ideas complejas en software bien ejecutado.</h1>
+            <p>Alcance, tareas, tiempos y costos en un solo espacio para que tu equipo siempre sepa cuál es el siguiente paso.</p>
+
+            <div class="login-quote">
+                <p>“Ahora podemos detectar riesgos antes de que se conviertan en retrasos.”</p>
+                <div class="quote-author">
+                    <span class="avatar orange">MC</span>
+                    <div>
+                        <strong style="display:block; font-size:12px;">María Cruz</strong>
+                        <small style="color:#85899b; font-size:10px;">Product Designer · Nova Studio</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Panel Derecho - Formulario de Autenticación Symfony #}
+    <div class="login-form-wrap">
+        <form method="post" action="{{ path('app_login') }}" class="login-form">
+            <div>
+                <h2>Accede a tu espacio</h2>
+                <p>Continúa planificando proyectos que avanzan.</p>
+            </div>
+
+            {# Error de Autenticación #}
+            {% if error %}
+                <div class="login-error">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {# Usuario conectado previa sesión #}
+            {% if app.user %}
+                <div style="color: #947cff; font-size: 13px;">
+                    Conectado como {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}" style="color: #fff;">Cerrar sesión</a>
+                </div>
+            {% endif %}
+
+            <div class="login-field">
+                <label for="inputEmail">Correo electrónico</label>
+                <div class="input-group">
+                    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" autocomplete="email" required autofocus placeholder="tu@empresa.com">
+                </div>
+            </div>
+
+            <div class="login-field">
+                <label for="inputPassword">Contraseña</label>
+                <div class="input-group">
+                    <input type="password" name="password" id="inputPassword" autocomplete="current-password" required placeholder="••••••••">
+                </div>
+            </div>
+
+            {# Token de Seguridad anti-CSRF (OWASP) #}
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <div class="login-options">
+                <label>
+                    <input type="checkbox" name="_remember_me" checked> Recordarme
+                </label>
+                <button type="button">¿Olvidaste tu contraseña?</button>
+            </div>
+
+            <button class="login-submit" type="submit">
+                Iniciar sesión 
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
