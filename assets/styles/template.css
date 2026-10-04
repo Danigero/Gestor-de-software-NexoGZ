@@ -5,24 +5,22 @@
     --accent-purple: #7457ef;
     --text-main: #111827;
     --text-muted: #6b7280;
-    --card-bg: #ffffff;
 }
 
 * {
     box-sizing: border-box; 
-    margin: 0; 
-    padding: 0; 
+    margin: 0; padding: 0; 
 }
-
 body { 
     font-family: 'DM Sans', sans-serif; 
     background: #f8fafc; 
     color: var(--text-main); 
     display: flex; 
-    min-height: 100vh; }
+    min-height: 100vh; 
+}
 
- /* Sidebar Styling */
-.sidebar { 
+/* Estilos de la aplicación con sesión activa */
+.sidebar {
     width: 260px; 
     background: var(--sidebar-bg); 
     color: #fff; 
@@ -33,13 +31,12 @@ body {
     border-right: 1px solid var(--border-color); 
     flex-shrink: 0; 
 }
-.brand {
+.brand { 
     display: flex; 
     align-items: center; 
-    gap: 10px; 
-    font-size: 20px; 
+    gap: 10px; font-size: 20px; 
     font-weight: 700; 
-    margin-bottom: 24px; 
+    margin-bottom: 24px;
     padding: 0 8px; 
 }
 .brand-mark { 
@@ -56,8 +53,9 @@ body {
         
 .workspace-switcher { 
     background: rgba(255,255,255,0.05); 
-    border: 1px solid rgba(255,255,255,0.1); 
-    padding: 10px 12px; border-radius: 8px; 
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 12px; 
+    border-radius: 8px; 
     display: flex; 
     align-items: center; 
     gap: 10px; 
@@ -83,11 +81,11 @@ body {
     color: #fff; 
 }
 
- .nav-label { 
+.nav-label { 
     font-size: 11px; 
     font-weight: 700; 
     color: #6b7280; 
-    letter-spacing: 1px; 
+    letter-spacing: 1px;
     margin: 16px 8px 8px; 
 }
 .nav-item { 
@@ -102,13 +100,13 @@ body {
     font-weight: 500; 
     transition: all 0.2s; 
 }
-.nav-item:hover, 
-.nav-item.active { 
+.nav-item:hover, .nav-item.active { 
     background: rgba(116, 87, 239, 0.15); 
     color: #fff; 
 }
 .nav-item.active i { 
-    color: var(--accent-purple); }
+    color: var(--accent-purple); 
+}
 
 .profile-footer { 
     display: flex; 
@@ -129,12 +127,12 @@ body {
     background: var(--accent-purple); 
     border-radius: 50%; 
     display: grid; 
-    place-items: center; 
+    place-items: center;
     font-size: 11px; 
-    font-weight: 700; color: #fff; 
+    font-weight: 700; 
+    color: #fff; 
 }
 
- /* Main Content Styling */
 .main-wrapper { 
     flex: 1; 
     display: flex; 
@@ -153,9 +151,10 @@ body {
 .search-box { 
     display: flex; 
     align-items: center; 
-    gap: 10px; background: #f3f4f6; 
+    gap: 10px; 
+    background: #f3f4f6; 
     padding: 8px 14px; 
-    border-radius: 8px; 
+    border-radius: 8px;
     width: 320px; 
     font-size: 13px; 
     color: #6b7280; 
@@ -172,8 +171,14 @@ body {
     padding: 32px; 
     flex: 1; 
 }
+        
+/* Contenedor cuando NO hay sesión (Login a pantalla completa) */
+.auth-wrapper { 
+    flex: 1; 
+    min-height: 100vh; 
+    width: 100%; 
+}
 
-/* General UI Elements */
 .btn-primary { 
     background: var(--accent-purple); 
     color: #fff; 
@@ -184,43 +189,7 @@ body {
     font-size: 14px; 
     display: inline-flex; 
     align-items: center; 
-    gap: 8px; 
-    border: 0; 
+    gap: 8px; border: 0; 
     cursor: pointer; 
-    transition: background 0.2s; 
 }
-.btn-primary:hover { 
-    background: #6344e6; 
-}
-.btn-secondary { 
-    background: #f3f4f6; 
-    color: #374151; 
-    padding: 10px 16px; 
-    border-radius: 8px; 
-    text-decoration: none; 
-    font-weight: 600; 
-    font-size: 14px; 
-    border: 1px solid #d1d5db; 
-    display: inline-flex; 
-    align-items: center; 
-    gap: 6px; }
-        
-.badge { 
-    padding: 4px 10px; 
-    border-radius: 20px; 
-    font-size: 12px; 
-    font-weight: 600; 
-    text-transform: capitalize; 
-    display: inline-block; }
-.badge-success { 
-    background: #dcfce7; 
-    color: #15803d; 
-}
-.badge-warning { 
-    background: #fef3c7; 
-    color: #b45309; 
-}
-.badge-info { 
-    background: #e0e7ff; 
-    color: #4338ca; 
-}
+

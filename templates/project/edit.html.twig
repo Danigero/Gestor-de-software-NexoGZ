@@ -1,13 +1,62 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Project{% endblock %}
+{% block title %}Editar Proyecto - {{ project.name }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/project.css') }}">
+{% endblock %}
 
 {% block body %}
-    <h1>Edit Project</h1>
+<div class="container-fluid py-4">
+    <!-- Encabezado con navegación de retorno -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <a href="{{ path('app_project_index') }}" class="btn btn-outline-secondary btn-sm mb-2">
+                <i class="fa-solid fa-arrow-left me-1"></i> Volver a la lista
+            </a>
+            <h1 class="h3 mb-0 text-gray-800 fw-bold">Editar Proyecto: {{ project.name }}</h1>
+        </div>
+        <div>
+            <a href="{{ path('app_project_show', {'id': project.id}) }}" class="btn btn-info text-white">
+                <i class="fa-solid fa-eye me-1"></i> Ver Proyecto
+            </a>
+        </div>
+    </div>
 
-    {{ include('project/_form.html.twig', {'button_label': 'Update'}) }}
+    <div class="row">
+        <!-- Columna Principal: Formulario de Edición -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3 mb-4">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h5 class="m-0 font-weight-bold text-primary">
+                        <i class="fa-solid fa-pen-to-square me-2"></i>Información del Proyecto
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {{ include('project/_form.html.twig', {'button_label': 'Actualizar Proyecto'}) }}
+                </div>
+            </div>
+        </div>
 
-    <a href="{{ path('app_project_index') }}">back to list</a>
-
-    {{ include('project/_delete_form.html.twig') }}
+        <!-- Columna Secundaria: Zona de Peligro / Acciones -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-3 border-start border-danger border-4">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h5 class="m-0 font-weight-bold text-danger">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>Zona de Peligro
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small">
+                        Eliminar este proyecto borrará permanentemente sus datos asociados (requerimientos, sprints y tareas asignadas)[cite: 2]. Esta acción no se puede deshacer.
+                    </p>
+                    <div class="d-grid gap-2">
+                        {{ include('project/_delete_form.html.twig') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

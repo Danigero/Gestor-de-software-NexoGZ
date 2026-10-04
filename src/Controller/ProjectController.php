@@ -68,6 +68,36 @@ final class ProjectController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}/summary', name: 'app_project_summary', methods: ['GET'])]
+    public function summary(Project $project): Response
+    {
+        $tasks = $project->getTasks();
+        $totalTasks = count($tasks);
+        
+        // Contar tareas completadas
+        $completedTasks = 0;
+        foreach ($tasks as $task) {
+            if (in_array(strtolower($task->getStatus()), ['completada', 'completado', 'done', 'finalizada'])) {
+                $completedTasks++;
+            }
+        }
+
+        // Calcular porcentaje de progreso general
+        $progressPercentage = $totalTasks > 0 ? round(($completedTasks / $totalTasks) * 100) : 0;
+
+        // Obtener el próximo sprint/hito (si existe)
+        $sprints = $project->getSprints();
+        $nextSprint = $sprints->first() ?: null;
+
+        return $this->render('project/summary.html.twig', [
+            'project' => $project,
+            'totalTasks' => $totalTasks,
+            'completedTasks' => $completedTasks,
+            'progressPercentage' => $progressPercentage,
+            'nextSprint' => $nextSprint,
+        ]);
+    }
+
     #[Route('/{id}', name: 'app_project_delete', methods: ['POST'])]
     public function delete(Request $request, Project $project, EntityManagerInterface $entityManager): Response
     {

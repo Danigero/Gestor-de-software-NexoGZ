@@ -49,7 +49,7 @@ class Project
     /**
      * @var Collection<int, Requirement>
      */
-    #[ORM\OneToMany(targetEntity: Requirement::class, mappedBy: 'project_id')]
+    #[ORM\OneToMany(targetEntity: Requirement::class, mappedBy: 'project')]
     private Collection $requirements;
 
     /**
