@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestión de Proyectos | Atlas{% endblock %}
+
+{% block body %}
+<style>
+    .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+    .page-title h1 { font-size: 26px; font-weight: 700; color: #111827; }
+    .page-title p { color: #6b7280; font-size: 14px; margin-top: 4px; }
+
+    /* Tarjetas Estadísticas */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e7eb; }
+    .stat-card small { font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; }
+    .stat-card h3 { font-size: 24px; font-weight: 700; color: #111827; margin-top: 6px; }
+
+    /* Tabla de Proyectos */
+    .card-table { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: #f9fafb; padding: 14px 20px; font-size: 12px; font-weight: 700; color: #4b5563; border-bottom: 1px solid #e5e7eb; text-transform: uppercase; }
+    td { padding: 16px 20px; border-bottom: 1px solid #f3f4f6; font-size: 14px; color: #374151; vertical-align: middle; }
+    tr:hover { background: #f9fafb; }
+
+    .project-name strong { display: block; color: #111827; font-size: 15px; }
+    .project-name small { color: #6b7280; font-size: 12px; }
+    .action-links { display: flex; gap: 12px; }
+    .action-links a { color: #6b7280; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .action-links a:hover { color: #7457ef; }
+</style>
+
+<div class="page-header">
+    <div class="page-title">
+        <h1>Proyectos Activos</h1>
+        <p>Monitoreo, alcance y presupuestos de desarrollo de software.</p>
+    </div>
+</div>
+
+<!-- Resumen Estadístico -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <small>Total Proyectos</small>
+        <h3>{{ projects|length }}</h3>
+    </div>
+    <div class="stat-card">
+        <small>En Progreso</small>
+        <h3>
+            {% set active_count = 0 %}
+            {% for p in projects %}
+                {% if p.status == 'En Progreso' or p.status == 'En Desarrollo' %}{% set active_count = active_count + 1 %}{% endif %}
+            {% endfor %}
+            {{ active_count }}
+        </h3>
+    </div>
+    <div class="stat-card">
+        <small>Metodología Predominante</small>
+        <h3>Scrum</h3>
+    </div>
+</div>
+
+<!-- Tabla Principal -->
+<div class="card-table">
+    <table>
+        <thead>
+            <tr>
+                <th>Proyecto / Cliente</th>
+                <th>Presupuesto</th>
+                <th>Metodología</th>
+                <th>Estado</th>
+                <th>Fechas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for project in projects %}
+            <tr>
+                <td class="project-name">
+                    <strong>{{ project.name }}</strong>
+                    <small><i class="fa-regular fa-building"></i> {{ project.client }}</small>
+                </td>
+                <td>
+                    <strong>{{ project.currency|default('USD') }} {{ project.totalBudget|number_format(2, '.', ',') }}</strong>
+                </td>
+                <td>
+                    <span class="badge badge-info">{{ project.methodology }}</span>
+                </td>
+                <td>
+                    {% if project.status == 'En Progreso' or project.status == 'Activo' %}
+                        <span class="badge badge-success">{{ project.status }}</span>
+                    {% else %}
+                        <span class="badge badge-warning">{{ project.status }}</span>
+                    {% endif %}
+                </td>
+                <td style="font-size: 12px; color: #6b7280;">
+                    <i class="fa-regular fa-calendar"></i> 
+                    {{ project.startDate ? project.startDate|date('d/m/Y') : '-' }} — 
+                    {{ project.endDate ? project.endDate|date('d/m/Y') : '-' }}
+                </td>
+                <td>
+                    <div class="action-links">
+                        <a href="{{ path('app_project_show', {'id': project.id}) }}" title="Ver detalles"><i class="fa-solid fa-eye"></i></a>
+                        <a href="{{ path('app_project_edit', {'id': project.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 40px; color: #6b7280;">
+                    <i class="fa-solid fa-folder-open" style="font-size: 32px; margin-bottom: 12px; color: #d1d5db; display: block;"></i>
+                    No se encontraron proyectos registrados. <a href="{{ path('app_project_new') }}" style="color: #7457ef;">Crear el primero</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

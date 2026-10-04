@@ -12,9 +12,10 @@ class SecurityController extends AbstractController
     #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
-        // if ($this->getUser()) {
-        //     return $this->redirectToRoute('target_path');
-        // }
+        // 🔴 SI EL USUARIO YA ESTÁ AUTENTICADO, REDIRIGIR A LA RUTA DE PROYECTOS (No renderizar la vista aquí)
+        if ($this->getUser()) {
+            return $this->redirectToRoute('app_project_index');
+        }
 
         // get the login error if there is one
         $error = $authenticationUtils->getLastAuthenticationError();
