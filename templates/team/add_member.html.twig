@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Añadir Miembro | Plataforma{% endblock %}
+
+{% block body %}
+<div class="container py-5" style="max-width: 600px;">
+    <div class="card shadow-sm border-0 p-4">
+        <h2 class="fw-bold mb-1">Incluir integrante</h2>
+        <p class="text-muted mb-4">Proyecto: <span class="text-primary fw-semibold">{{ project.name }}</span></p>
+
+        <form method="post">
+            <div class="mb-3">
+                <label for="user_id" class="form-label fw-bold">Seleccionar usuario del sistema</label>
+                <select name="user_id" id="user_id" class="form-select" required>
+                    <option value="">-- Elige una persona --</option>
+                    {% for user in users %}
+                        <option value="{{ user.id }}">{{ user.fullName }} ({{ user.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <a href="{{ path('app_team') }}" class="text-decoration-none text-muted">Cancelar</a>
+                <button type="submit" class="btn btn-primary px-4">Guardar en el equipo</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

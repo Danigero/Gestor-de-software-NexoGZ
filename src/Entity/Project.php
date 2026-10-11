@@ -76,6 +76,12 @@ class Project
     #[ORM\OneToMany(targetEntity: Expense::class, mappedBy: 'project')]
     private Collection $expenses;
 
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'teams')]
+    private Collection $users;
+
     public function __construct()
     {
         $this->requirements = new ArrayCollection();
@@ -83,6 +89,7 @@ class Project
         $this->slaPlans = new ArrayCollection();
         $this->tasks = new ArrayCollection();
         $this->expenses = new ArrayCollection();
+        $this->users = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -355,6 +362,33 @@ class Project
             if ($expense->getProject() === $this) {
                 $expense->setProject(null);
             }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getUsers(): Collection
+    {
+        return $this->users;
+    }
+
+    public function addUser(User $user): static
+    {
+        if (!$this->users->contains($user)) {
+            $this->users->add($user);
+            $user->addTeam($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUser(User $user): static
+    {
+        if ($this->users->removeElement($user)) {
+            $user->removeTeam($this);
         }
 
         return $this;
