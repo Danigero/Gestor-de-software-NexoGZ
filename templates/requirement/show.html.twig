@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Requirement{% endblock %}
+
+{% block body %}
+    <h1>Requirement</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ requirement.id }}</td>
+            </tr>
+            <tr>
+                <th>Title</th>
+                <td>{{ requirement.title }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ requirement.description }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ requirement.type }}</td>
+            </tr>
+            <tr>
+                <th>Priority</th>
+                <td>{{ requirement.priority }}</td>
+            </tr>
+            <tr>
+                <th>Created_at</th>
+                <td>{{ requirement.createdAt ? requirement.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_requirement_index') }}">back to list</a>
+
+    <a href="{{ path('app_requirement_edit', {'id': requirement.id}) }}">edit</a>
+
+    {{ include('requirement/_delete_form.html.twig') }}
+{% endblock %}

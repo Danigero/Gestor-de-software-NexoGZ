@@ -50,6 +50,7 @@ security:
         # - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/login, roles: PUBLIC_ACCESS }
         - { path: ^/project, roles: ROLE_USER }
+        - { path: ^/requirement, roles: ROLE_USER }
 
 when@test:
     security:

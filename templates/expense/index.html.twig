@@ -1,0 +1,235 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Costos y Presupuesto | Atlas{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .module-page { padding: 24px; background: #f7f8f9; min-height: 100vh; font-family: inherit; }
+        
+        .project-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #10b981; background: #ecfdf5; padding: 4px 10px; border-radius: 12px; margin-bottom: 8px; text-transform: uppercase; }
+        .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+        .page-title h1 { font-size: 26px; font-weight: 700; color: #111827; margin: 0 0 4px 0; }
+        .page-title p { color: #6b7280; font-size: 14px; margin: 0; }
+        
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .btn-outline { background: #fff; border: 1px solid #e5e7eb; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background 0.2s; }
+        .btn-outline:hover { background: #f9fafb; color: #111827; }
+
+        .btn-primary-atlas {
+            background: #7457ef;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            transition: background 0.2s;
+        }
+        .btn-primary-atlas:hover {
+            background: #6344e6;
+            color: #ffffff;
+        }
+
+        /* Tarjetas de Métricas (Cost Stats) */
+        .cost-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .stat-card span {
+            color: #989ba5;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-card strong {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .stat-card small {
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .stat-card small.positive {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        /* Tabla de Movimientos Recientes */
+        .module-card { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .card-heading { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #e5e7eb; }
+        .card-heading h3 { font-size: 16px; font-weight: 700; color: #111827; margin: 0 0 2px 0; }
+        .card-heading p { font-size: 12px; color: #989ba5; margin: 0; }
+
+        .table-head, .expense-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 60px;
+            align-items: center;
+            gap: 15px;
+        }
+        .table-head {
+            padding: 12px 24px;
+            color: #999ca6;
+            background: #f9fafb;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .expense-row {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            color: #4b5563;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .expense-row:hover {
+            background: #f9fafb;
+        }
+        .expense-row > div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #111827;
+            font-weight: 600;
+        }
+        .expense-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            color: #7457ef;
+            background: #eeeafb;
+        }
+        .action-btns {
+            display: flex;
+            gap: 12px;
+        }
+        .action-btns a {
+            color: #989ba5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .action-btns a:hover {
+            color: #7457ef;
+        }
+
+        @media (max-width: 900px) {
+            .cost-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="module-page">
+    <!-- Cabecera del Proyecto y Botones Superiores -->
+    <div class="page-header">
+        <div>
+            <span class="project-status">● PROYECTO ACTIVO</span>
+            <h1 class="page-title">Plataforma Atlas</h1>
+            <p style="color: #6b7280; font-size: 14px; margin-top: 4px;">Panel de gestión para operaciones logísticas</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-outline">Compartir</button>
+            <button class="btn-outline"><i class="fa-solid fa-ellipsis"></i></button>
+            <a href="#" class="btn-outline"><i class="fa-solid fa-file-export"></i> Exportar reporte</a>
+        </div>
+    </div>
+
+    <!-- Título de la Sección de Costos -->
+    <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin: 0 0 4px 0;">Costos</h2>
+        <p style="color: #6b7280; font-size: 13px; margin: 0;">Registra gastos reales, identifica variaciones y evita desviaciones.</p>
+    </div>
+
+    <!-- 4 Tarjetas de Métricas Superiores -->
+    <div class="cost-stats">
+        <div class="stat-card">
+            <span>Gastado este mes</span>
+            <strong>$7.840</strong>
+            <small>↓ 6% frente a mayo</small>
+        </div>
+        <div class="stat-card">
+            <span>Costo por hora</span>
+            <strong>$48,20</strong>
+            <small>Promedio del equipo</small>
+        </div>
+        <div class="stat-card">
+            <span>Horas facturadas</span>
+            <strong>438 h</strong>
+            <small>De 720 h estimadas</small>
+        </div>
+        <div class="stat-card">
+            <span>Variación</span>
+            <strong style="color: #10b981;">- $1.280</strong>
+            <small>Por debajo del plan</small>
+        </div>
+    </div>
+
+    <!-- Tarjeta de Movimientos Recientes con Botón de Registrar Gasto -->
+    <div class="module-card">
+        <div class="card-heading">
+            <div>
+                <h3>Movimientos recientes</h3>
+                <p>Detalle de costos imputados al proyecto</p>
+            </div>
+            <div>
+                <a href="{{ path('app_expense_new') }}" class="btn-primary-atlas">
+                    <i class="fa-solid fa-plus"></i> Registrar gasto
+                </a>
+            </div>
+        </div>
+
+        <div class="table-head">
+            <span>Concepto</span>
+            <span>Categoría</span>
+            <span>Fecha</span>
+            <span>Importe</span>
+            <span>Acciones</span>
+        </div>
+
+        {% for expense in expenses %}
+            <div class="expense-row">
+                <div>
+                    <span class="expense-icon"><i class="fa-solid fa-wallet"></i></span>
+                    <span>{{ expense.concept }}</span>
+                </div>
+                <span><span class="badge bg-light text-dark border" style="font-weight: 500;">{{ expense.category }}</span></span>
+                <span style="color: #6b7280;">{{ expense.date ? expense.date|date('d M Y') : '' }}</span>
+                <strong style="color: #111827;">${{ expense.amount|number_format(2, '.', ',') }}</strong>
+                <div class="action-btns">
+                    <a href="{{ path('app_expense_show', {'id': expense.id}) }}" title="Ver Dashboard"><i class="fa-solid fa-eye"></i></a>
+                    <a href="{{ path('app_expense_edit', {'id': expense.id}) }}" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                </div>
+            </div>
+        {% else %}
+            <div style="padding: 40px; text-align: center; color: #989ba5;">
+                No hay registros de gastos disponibles.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
