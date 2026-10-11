@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar Tarea | Atlas{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('styles/task.css') }}">
+    
+{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="page-title">
+        <h1>Editar Tarea</h1>
+        <p>Modifica los detalles de la actividad seleccionada.</p>
+    </div>
+    <div>
+        <a href="{{ path('app_task_index') }}" class="btn-secondary-atlas">
+            <i class="fa-solid fa-arrow-left"></i> Volver al listado
+        </a>
+    </div>
+</div>
+
+<div class="row-grid">
+    <!-- Columna Principal: Formulario de Edición -->
+    <div>
+        <div class="card-custom">
+            <div class="card-header-custom">
+                <h5 style="color: #7457ef;">
+                    <i class="fa-solid fa-pen-to-square"></i> Información de la Tarea
+                </h5>
+            </div>
+            <div class="card-body-custom">
+                {{ include('task/_form.html.twig', {'button_label': 'Actualizar Tarea'}) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Columna Secundaria: Zona de Peligro (Eliminar) -->
+    <div>
+        <div class="card-custom card-danger">
+            <div class="card-header-custom">
+                <h5 class="text-danger-custom">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Zona de Peligro
+                </h5>
+            </div>
+            <div class="card-body-custom">
+                <p style="color: #6b7280; font-size: 13px; line-height: 1.5; margin-bottom: 16px;">
+                    Eliminar esta tarea borrará permanentemente sus datos del sistema. Esta acción no se puede deshacer.
+                </p>
+                {{ include('task/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

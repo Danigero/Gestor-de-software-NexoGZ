@@ -21,14 +21,14 @@
             <div>
                 <div class="brand">
                     <span class="brand-mark">n</span>
-                    <span>nómina</span>
+                    <span>NexoGZ</span>
                 </div>
 
                 <div class="workspace-switcher">
                     <div class="workspace-icon">N</div>
                     <div class="workspace-info">
                         <small>Espacio de trabajo</small>
-                        <strong>Nova Studio</strong>
+                        <strong>Nexo Studio</strong>
                     </div>
                 </div>
 
@@ -38,7 +38,11 @@
                         <i class="fa-solid fa-folder-open"></i>
                         <span>Proyectos</span>
                     </a>
-                    <a href="#" class="nav-item">
+                    <a href=" {{ path('app_task_index') }}" class="nav-item active">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Tareas</span>
+                    </a>
+                        <a href=" {{ path('app_sprint_index') }}" class="nav-item active">
                         <i class="fa-solid fa-list-check"></i>
                         <span>Tareas</span>
                     </a>

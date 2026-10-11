@@ -1,0 +1,316 @@
+/* ==========================================
+   1. CABECERA Y TÍTULOS DE PÁGINA
+   ========================================== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.page-title h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.page-title p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* ==========================================
+   2. TARJETAS Y GRID DE ESTADÍSTICAS
+   ========================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.stat-card small {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.stat-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 6px;
+}
+
+/* Estructura de dos columnas (Grid) */
+.row-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .row-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tarjetas Generales y de Peligro */
+.card-custom {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.card-header-custom {
+    background: #fff;
+    padding: 20px 24px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.card-header-custom h5 {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.card-body-custom {
+    padding: 24px;
+}
+
+.card-danger {
+    border-left: 4px solid #ef4444;
+}
+
+.text-danger-custom {
+    color: #dc2626 !important;
+}
+
+/* ==========================================
+   3. TABLAS Y ACCIONES
+   ========================================== */
+.card-table {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #f9fafb;
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4b5563;
+    border-bottom: 1px solid #e5e7eb;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 14px;
+    color: #374151;
+    vertical-align: middle;
+}
+
+tr:hover {
+    background: #f9fafb;
+}
+
+.task-title strong {
+    display: block;
+    color: #111827;
+    font-size: 15px;
+}
+
+.task-title small {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.action-links {
+    display: flex;
+    gap: 12px;
+}
+
+.action-links a {
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.action-links a:hover {
+    color: #7457ef;
+}
+
+/* ==========================================
+   4. FORMULARIOS E INPUTS
+   ========================================== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.form-control,
+.card-body-custom input[type="text"],
+.card-body-custom input[type="date"],
+.card-body-custom input[type="datetime-local"],
+.card-body-custom select,
+.card-body-custom textarea,
+input[type="text"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #111827;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-control:focus,
+.card-body-custom input:focus,
+.card-body-custom select:focus,
+.card-body-custom textarea:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #7457ef;
+    box-shadow: 0 0 0 3px rgba(116, 87, 239, 0.15);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    align-items: center;
+}
+
+/* ==========================================
+   5. BOTONES
+   ========================================== */
+.btn-primary-atlas {
+    background: #7457ef;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-primary-atlas:hover {
+    background: #6344e6;
+    color: #ffffff;
+}
+
+.btn-secondary-atlas {
+    background: #f3f4f6;
+    color: #4b5563;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #e5e7eb;
+    transition: background 0.2s;
+}
+
+.btn-secondary-atlas:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.card-body-custom form.delete-form button,
+.btn-danger-atlas {
+    width: 100%;
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-body-custom form.delete-form button:hover,
+.btn-danger-atlas:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+/* ==========================================
+   6. BADGES / ETIQUETAS
+   ========================================== */
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-success {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-info {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}

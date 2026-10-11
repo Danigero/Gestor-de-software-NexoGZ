@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Task index{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('styles/task.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Tareas</h1>
+            <p>Gestión y listado general de tareas asignadas.</p>
+        </div>
+        <div>
+            <a href="{{ path('app_task_new') }}" class="btn-primary-atlas">
+                <i class="fa-solid fa-plus"></i> Crear Tarea
+            </a>
+        </div>
+    </div>
+
+    <!-- Barra de Filtros con los 5 estados -->
+    <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+        <a href="{{ path('app_task_index') }}" class="btn-secondary-atlas" style="{{ current_status is null ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+            Todas
+        </a>
+        <a href="{{ path('app_task_index', {'status': 'Pendiente'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'Pendiente' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+            Pendiente
+        </a>
+        <a href="{{ path('app_task_index', {'status': 'En proceso'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'En proceso' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+            En proceso
+        </a>
+        <a href="{{ path('app_task_index', {'status': 'En desarrollo'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'En desarrollo' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+            En desarrollo
+        </a>
+        <a href="{{ path('app_task_index', {'status': 'En revisión'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'En revisión' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+            En revisión
+        </a>
+        <a href="{{ path('app_task_index', {'status': 'Completada'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'Completada' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+            Completada
+        </a>
+    </div>
+
+    <!-- Resumen Estadístico -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <small>Total de Tareas</small>
+            <h3>{{ tasks|length }}</h3>
+        </div>
+    </div>
+
+    <div class="card-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Identificador</th>
+                    <th>Titulo</th>
+                    <th>Descripcion</th>
+                    <th>Categoria</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                    <th>Fecha de Entrega</th>
+                    <th>Fecha de Creacion</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for task in tasks %}
+                <tr>
+                    <td><strong>#{{ task.id }}</strong></td>
+                    <td class="task-title">
+                        <strong>{{ task.title }}</strong>
+                    </td>
+                    <td>{{ task.description ? task.description : 'Sin descripción' }}</td>
+                    <td>
+                        <span class="badge badge-info">{{ task.category }}</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-warning">{{ task.priority }}</span>
+                    </td>
+                    <td>
+                        {% if task.status == 'Completada' %}
+                            <span class="badge badge-success">{{ task.status }}</span>
+                        {% else %}
+                            <span class="badge badge-warning">{{ task.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-size: 12px; color: #6b7280;">
+                        {{ task.dueDate ? task.dueDate|date('Y-m-d') : '' }}
+                    </td>
+                    <td style="font-size: 12px; color: #6b7280;">
+                        {{ task.createdAt ? task.createdAt|date('Y-m-d H:i:s') : '' }}
+                    </td>
+                    <td>
+                        <div class="action-links">
+                            <a href="{{ path('app_task_show', {'id': task.id}) }}" title="Ver"><i class="fa-solid fa-eye"></i></a>
+                            <a href="{{ path('app_task_edit', {'id': task.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="9" style="text-align: center; padding: 40px; color: #6b7280;">
+                        No records found
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
