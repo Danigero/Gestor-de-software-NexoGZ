@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit SlaPlan{% endblock %}
+
+{% block body %}
+    <h1>Edit SlaPlan</h1>
+
+    {{ include('sla_plan/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_sla_plan_index') }}">back to list</a>
+
+    {{ include('sla_plan/_delete_form.html.twig') }}
+{% endblock %}

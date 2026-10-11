@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New SlaPlan{% endblock %}
+
+{% block body %}
+    <h1>Create new SlaPlan</h1>
+
+    {{ include('sla_plan/_form.html.twig') }}
+
+    <a href="{{ path('app_sla_plan_index') }}">back to list</a>
+{% endblock %}

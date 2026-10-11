@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SlaPlan{% endblock %}
+
+{% block body %}
+    <h1>SlaPlan</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ sla_plan.id }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ sla_plan.name }}</td>
+            </tr>
+            <tr>
+                <th>Service_level_agreement</th>
+                <td>{{ sla_plan.serviceLevelAgreement }}</td>
+            </tr>
+            <tr>
+                <th>Maintenance_matrix</th>
+                <td>{{ sla_plan.maintenanceMatrix }}</td>
+            </tr>
+            <tr>
+                <th>Created_at</th>
+                <td>{{ sla_plan.createdAt ? sla_plan.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_sla_plan_index') }}">back to list</a>
+
+    <a href="{{ path('app_sla_plan_edit', {'id': sla_plan.id}) }}">edit</a>
+
+    {{ include('sla_plan/_delete_form.html.twig') }}
+{% endblock %}

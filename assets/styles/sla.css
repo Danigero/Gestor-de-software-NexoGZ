@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Estilos Modernos para el Índice de Planes SLA (Plataforma Atlas)
+   ========================================================================== */
+
+.container-fluid {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Encabezado de la Sección */
+.d-flex.justify-content-between {
+    margin-bottom: 24px;
+}
+
+h1.h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+}
+
+/* Botón Nuevo Plan SLA */
+a.btn-dark {
+    background: #7457ef !important;
+    border: none !important;
+    color: #ffffff !important;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+a.btn-dark:hover {
+    background: #6344e6 !important;
+}
+
+/* Tarjeta Principal */
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden;
+}
+
+.card-header {
+    background: #ffffff !important;
+    padding: 18px 24px !important;
+    border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.card-header h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Estilos de la Tabla */
+.table {
+    width: 100%;
+    margin-bottom: 0;
+    color: #374151;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f9fafb !important;
+    padding: 14px 20px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #4b5563 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table tbody td {
+    padding: 16px 20px !important;
+    border-bottom: 1px solid #f3f4f6 !important;
+    font-size: 13px !important;
+}
+
+.table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Badges y Etiquetas */
+.badge.bg-success {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+}
+
+.badge.bg-light {
+    background-color: #f3f4f6 !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+}
+
+/* Botones de Acción de Fila (Ver / Editar) */
+.btn-group-sm .btn {
+    padding: 6px 12px;
+    border-radius: 6px !important;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-secondary {
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    color: #6b7280 !important;
+}
+
+.btn-outline-secondary:hover {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+}
+
+.btn-outline-primary {
+    border: 1px solid #e9d5ff !important;
+    background: #f3f0ff !important;
+    color: #7457ef !important;
+}
+
+.btn-outline-primary:hover {
+    background: #7457ef !important;
+    color: #ffffff !important;
+}
+
+/* Ajuste para la columna de acciones en la tabla SLA */
+.table td:last-child, 
+.table th:last-child {
+    white-space: nowrap;
+    text-align: right;
+    width: 1%;
+}
+
+/* Contenedor compacto para los botones de acción */
+.table .btn-group, 
+.table .action-links {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* Estilo unificado para los botones de la tabla */
+.table .btn-group-sm .btn,
+.table .action-links a {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
