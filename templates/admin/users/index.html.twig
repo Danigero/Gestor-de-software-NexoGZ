@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Usuarios y permisos | NexoGZ{% endblock %}
+
+{% block body %}
+    <section class="admin-users-page">
+        <header class="admin-users-header">
+            <div>
+                <span class="admin-users-eyebrow">ADMINISTRACIÓN</span>
+                <h1>Usuarios y permisos</h1>
+                <p>Asigna un rol y define a qué proyectos puede acceder cada usuario.</p>
+            </div>
+            <a class="admin-user-create" href="{{ path('app_admin_user_new') }}">
+                <i class="fa-solid fa-user-plus"></i>
+                Añadir usuario
+            </a>
+        </header>
+
+        {% for message in app.flashes('success') %}
+            <div class="admin-users-flash">{{ message }}</div>
+        {% endfor %}
+
+        <div class="admin-users-table-wrap">
+            <table class="admin-users-table">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Proyectos autorizados</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for managed_user in users %}
+                        <tr>
+                            <td>
+                                <strong>{{ managed_user.fullName|default('Sin nombre') }}</strong>
+                                <span>{{ managed_user.email }}</span>
+                            </td>
+                            <td>
+                                {% set roleLabel = {
+                                    'ROLE_ADMIN': 'Administrador',
+                                    'ROLE_USER': 'Usuario',
+                                    'ROLE_AUDITOR': 'Auditor'
+                                } %}
+                                <span class="admin-role-badge role-{{ managed_user.primaryRole|replace({'ROLE_': ''})|lower }}">
+                                    {{ roleLabel[managed_user.primaryRole] }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if managed_user.primaryRole == 'ROLE_ADMIN' or managed_user.primaryRole == 'ROLE_AUDITOR' %}
+                                    Todos los proyectos
+                                {% elseif managed_user.teams is not empty %}
+                                    {{ managed_user.teams|map(project => project.name)|join(', ') }}
+                                {% else %}
+                                    Sin proyectos asignados
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a class="admin-user-edit" href="{{ path('app_admin_user_access', {id: managed_user.id}) }}">
+                                    <i class="fa-solid fa-user-gear"></i> Permisos
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="admin-users-empty">No hay usuarios registrados.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

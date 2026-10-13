@@ -4,8 +4,7 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('styles/task.css') }}">
+
 {% endblock %}
 
 {% block body %}
@@ -15,9 +14,11 @@
             <p>Gestión y listado general de iteraciones y planificación temporal.</p>
         </div>
         <div>
-            <a href="{{ path('app_sprint_new') }}" class="btn-primary-atlas">
-                <i class="fa-solid fa-plus"></i> Nuevo Sprint
-            </a>
+            {% if can_manage_records %}
+                <a href="{{ path('app_sprint_new') }}" class="btn-primary-atlas">
+                    <i class="fa-solid fa-plus"></i> Nuevo Sprint
+                </a>
+            {% endif %}
         </div>
     </div>
 
@@ -31,7 +32,16 @@
 
     <!-- Tabla de Sprints -->
     <div class="card-table">
-        <table>
+        <table class="sprint-table">
+            <colgroup>
+                <col class="sprint-column-id">
+                <col class="sprint-column-name">
+                <col class="sprint-column-goal">
+                <col class="sprint-column-date">
+                <col class="sprint-column-date">
+                <col class="sprint-column-status">
+                <col class="sprint-column-actions">
+            </colgroup>
             <thead>
                 <tr>
                     <th>ID</th>
@@ -51,10 +61,10 @@
                         <strong>{{ sprint.name }}</strong>
                     </td>
                     <td>{{ sprint.goal|default('Sin objetivo') }}</td>
-                    <td style="font-size: 12px; color: #6b7280;">
+                    <td class="tpl-inline-1 sprint-date-cell">
                         {{ sprint.startDate ? sprint.startDate|date('Y-m-d') : '' }}
                     </td>
-                    <td style="font-size: 12px; color: #6b7280;">
+                    <td class="tpl-inline-1 sprint-date-cell">
                         {{ sprint.endDate ? sprint.endDate|date('Y-m-d') : '' }}
                     </td>
                     <td>
@@ -62,14 +72,16 @@
                     </td>
                     <td>
                         <div class="action-links">
-                            <a href="{{ path('app_sprint_show', {'id': sprint.id}) }}" title="Ver Dashboard"><i class="fa-solid fa-eye"></i></a>
-                            <a href="{{ path('app_sprint_edit', {'id': sprint.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                            <a href="{{ path('app_sprint_dashboard', {'id': sprint.id}) }}" title="Dashboard del sprint" aria-label="Dashboard del sprint"><i class="fa-solid fa-chart-line"></i></a>
+                            {% if can_manage_records %}
+                                <a href="{{ path('app_sprint_edit', {'id': sprint.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                            {% endif %}
                         </div>
                     </td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="7" style="text-align: center; padding: 40px; color: #6b7280;">
+                    <td colspan="7" class="tpl-inline-2">
                         No hay sprints registrados todavía.
                     </td>
                 </tr>

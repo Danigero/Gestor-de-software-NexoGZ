@@ -4,7 +4,6 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('styles/project.css') }}">
 {% endblock %}
 
 {% block body %}
@@ -52,7 +51,9 @@
                         Eliminar este proyecto borrará permanentemente sus datos asociados (requerimientos, sprints y tareas asignadas)[cite: 2]. Esta acción no se puede deshacer.
                     </p>
                     <div class="d-grid gap-2">
-                        {{ include('project/_delete_form.html.twig') }}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            {{ include('project/_delete_form.html.twig') }}
+                        {% endif %}
                     </div>
                 </div>
             </div>

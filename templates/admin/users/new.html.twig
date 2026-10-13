@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Añadir usuario | NexoGZ{% endblock %}
+
+{% block body %}
+    <section class="admin-users-page">
+        <header class="admin-users-header">
+            <div>
+                <a class="admin-users-back" href="{{ path('app_admin_users') }}">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a usuarios
+                </a>
+                <span class="admin-users-eyebrow">ADMINISTRACIÓN</span>
+                <h1>Añadir usuario</h1>
+                <p>Crea una cuenta y define su rol y acceso a proyectos.</p>
+            </div>
+        </header>
+
+        <section class="admin-access-card admin-user-create-card">
+            {{ form_start(form) }}
+                {{ form_errors(form) }}
+                <div class="admin-user-create-fields">
+                    {{ form_row(form.full_name) }}
+                    {{ form_row(form.email) }}
+                    {{ form_row(form.plainPassword) }}
+                    {{ form_row(form.role) }}
+                </div>
+
+                <fieldset class="admin-project-access">
+                    <legend>Proyectos autorizados</legend>
+                    <p>Los usuarios solo verán los proyectos seleccionados. Los administradores y auditores pueden consultar todos los proyectos.</p>
+                    <div class="admin-project-options">
+                        {% for projectChoice in form.projects %}
+                            <div class="admin-project-option">
+                                {{ form_widget(projectChoice) }}
+                                {{ form_label(projectChoice) }}
+                            </div>
+                        {% else %}
+                            <p class="admin-users-no-projects">No hay proyectos disponibles para asignar.</p>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.projects) }}
+                </fieldset>
+
+                <div class="admin-user-create-actions">
+                    <a class="admin-user-cancel" href="{{ path('app_admin_users') }}">Cancelar</a>
+                    <button class="admin-user-save" type="submit">
+                        <i class="fa-solid fa-user-plus"></i> Crear usuario
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </section>
+    </section>
+{% endblock %}

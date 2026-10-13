@@ -3,43 +3,7 @@
 {% block title %}Alcance del Proyecto - Requerimientos{% endblock %}
 
 {% block stylesheets %}
-<style>
-    .project-container { max-width: 1200px; margin: 0 auto; }
-    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #10b981; background: #ecfdf5; padding: 4px 10px; border-radius: 12px; margin-bottom: 8px; text-transform: uppercase; }
-    .project-header-title { font-size: 28px; font-weight: 700; color: #111827; margin-bottom: 4px; }
-    .project-subtitle { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
-    .flex-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-    .btn-outline { background: #fff; border: 1px solid #e5e7eb; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #374151; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-    .btn-outline:hover { background: #f9fafb; }
-    .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
-    .card { background: #fff; border-radius: 16px; border: 1px solid #e5e7eb; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .card-purple { background: #fafafd; border: 1px solid #eef0fb; }
-    .card-label { font-size: 11px; font-weight: 700; color: #7457ef; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; display: block; }
-    .card-title { font-size: 18px; font-weight: 700; color: #111827; margin-bottom: 8px; }
-    .card-desc { font-size: 13px; color: #6b7280; line-height: 1.5; margin-bottom: 16px; }
-    .tag-group { display: flex; gap: 8px; }
-    .tag { background: #fff; border: 1px solid #e5e7eb; font-size: 12px; color: #4b5563; padding: 4px 12px; border-radius: 20px; }
-    .progress-box { display: flex; align-items: center; gap: 16px; }
-    .circle-chart { width: 70px; height: 70px; position: relative; display: grid; place-items: center; }
-    .circle-chart svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .circle-chart circle { fill: none; stroke-width: 3.8; stroke-linecap: round; }
-    .circle-bg { stroke: #e5e7eb; }
-    .circle-fill { stroke: #7457ef; stroke-dasharray: 78, 100; }
-    .circle-text { position: absolute; font-size: 14px; font-weight: 700; color: #111827; }
-    .card-table { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background: #f9fafb; padding: 14px 20px; font-size: 12px; font-weight: 700; color: #4b5563; border-bottom: 1px solid #e5e7eb; text-transform: uppercase; }
-    td { padding: 16px 20px; border-bottom: 1px solid #f3f4f6; font-size: 14px; color: #374151; vertical-align: middle; }
-    tr:hover { background: #f9fafb; }
-    .action-links { display: flex; gap: 12px; }
-    .action-links a { color: #6b7280; text-decoration: none; font-size: 14px; transition: color 0.2s; }
-    .action-links a:hover { color: #7457ef; }
-    .badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-block; }
-    .badge-success { background-color: #d1fae5; color: #065f46; }
-    .badge-warning { background-color: #fef3c7; color: #92400e; }
-    .badge-info { background-color: #e0e7ff; color: #3730a3; }
-</style>
+
 {% endblock %}
 
 {% block body %}
@@ -52,9 +16,11 @@
         </div>
 
         <div class="header-actions">
-            <a href="{{ path('app_requirement_new') }}" class="btn-outline" style="background: #7457ef; color: #fff; border: none;">
-                <i class="fa-solid fa-plus"></i> Nuevo requisito
-            </a>
+            {% if can_manage_records %}
+                <a href="{{ path('app_requirement_new') }}" class="btn-outline tpl-inline-1">
+                    <i class="fa-solid fa-plus"></i> Nuevo requisito
+                </a>
+            {% endif %}
         </div>
     </div>
 
@@ -80,9 +46,9 @@
                 <span class="circle-text">78%</span>
             </div>
             <div>
-                <span style="font-size: 10px; font-weight: 700; color: #9ca3af; letter-spacing: 0.5px;">DEFINICIÓN</span>
-                <h4 style="font-size: 14px; font-weight: 700; margin: 2px 0;">Alcance casi completo</h4>
-                <small style="color: #6b7280; font-size: 11px;">Faltan validar requisitos con el cliente.</small>
+                <span class="tpl-inline-2">DEFINICIÓN</span>
+                <h4 class="tpl-inline-3">Alcance casi completo</h4>
+                <small class="tpl-inline-4">Faltan validar requisitos con el cliente.</small>
             </div>
         </div>
     </div>
@@ -106,9 +72,9 @@
                 <tr>
                     <td><strong>REQ-00{{ requirement.id }}</strong></td>
                     <td>
-                        <div style="font-weight: 600; color: #111827;">{{ requirement.title }}</div>
+                        <div class="tpl-inline-5">{{ requirement.title }}</div>
                     </td>
-                    <td style="color: #6b7280; max-width: 280px;" class="text-truncate">
+                    <td class="tpl-inline-6 text-truncate">
                         {{ requirement.description }}
                     </td>
                     <td>
@@ -121,19 +87,22 @@
                             {{ requirement.priority }}
                         </span>
                     </td>
-                    <td style="color: #6b7280; font-size: 13px;">
+                    <td class="tpl-inline-7">
                         {{ requirement.createdAt ? requirement.createdAt|date('Y-m-d H:i') : '' }}
                     </td>
                     <td>
                         <div class="action-links">
                             <a href="{{ path('app_requirement_show', {'id': requirement.id}) }}" title="Ver"><i class="fa-solid fa-eye"></i></a>
-                            <a href="{{ path('app_requirement_edit', {'id': requirement.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                            <a href="{{ path('app_requirement_dashboard', {'id': requirement.id}) }}" title="Dashboard del requerimiento" aria-label="Dashboard del requerimiento"><i class="fa-solid fa-chart-line"></i></a>
+                            {% if can_manage_records %}
+                                <a href="{{ path('app_requirement_edit', {'id': requirement.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                            {% endif %}
                         </div>
                     </td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="7" style="text-align: center; color: #6b7280; padding: 30px;">
+                    <td colspan="7" class="tpl-inline-8">
                         No se encontraron requerimientos registrados.
                     </td>
                 </tr>

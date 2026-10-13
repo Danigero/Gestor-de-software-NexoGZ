@@ -1,13 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Expense{% endblock %}
+{% block title %}Editar gasto{% endblock %}
 
 {% block body %}
-    <h1>Edit Expense</h1>
-
-    {{ include('expense/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_expense_index') }}">back to list</a>
-
-    {{ include('expense/_delete_form.html.twig') }}
+    <section class="expense-form-page">
+        <a class="expense-dashboard-back" href="{{ path('app_expense_dashboard', {id: expense.id}) }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver al dashboard
+        </a>
+        <h1>Editar gasto</h1>
+        <div class="expense-form-card">
+            {{ include('expense/_form.html.twig', {'button_label': 'Guardar cambios'}) }}
+            {% if is_granted('ROLE_ADMIN') %}
+                {{ include('expense/_delete_form.html.twig') }}
+            {% endif %}
+        </div>
+    </section>
 {% endblock %}

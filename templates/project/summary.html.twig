@@ -5,11 +5,8 @@
 {% block stylesheets %}
     {{ parent() }}
     <!-- FontAwesome & Bootstrap CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     
     <!-- Hoja de estilos del proyecto -->
-    <link rel="stylesheet" href="{{ asset('styles/project.css') }}">
 {% endblock %}
 
 {% block body %}
@@ -19,7 +16,7 @@
     <div class="d-flex justify-content-between align-items-start mb-4">
         <div>
             <span class="badge bg-success-subtle text-success mb-2 fw-semibold font-size-11 letter-spacing-sm">
-                ● {{ project.status|default('PROYECTO ACTIVO')|upper }}
+                ● {{ project.status|default('SIN ESTADO')|upper }}
             </span>
             <h1 class="h2 fw-bold text-dark mb-1">{{ project.name }}</h1>
             <p class="text-muted mb-0">{{ project.description|default('Panel de gestión para operaciones del proyecto.') }}</p>
@@ -35,9 +32,11 @@
                     <span class="avatar-sm rounded-circle bg-primary text-white d-inline-flex justify-content-center align-items-center fw-bold">PR</span>
                 {% endif %}
             </div>
-            <a href="{{ path('app_project_edit', {'id': project.id}) }}" class="btn btn-outline-secondary btn-sm rounded-3 px-3">
-                <i class="fa-solid fa-pen-to-square me-1"></i> Editar
-            </a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_project_edit', {'id': project.id}) }}" class="btn btn-outline-secondary btn-sm rounded-3 px-3">
+                    <i class="fa-solid fa-pen-to-square me-1"></i> Editar
+                </a>
+            {% endif %}
             <button class="btn btn-outline-secondary btn-sm rounded-3 px-2"><i class="fa-solid fa-ellipsis"></i></button>
         </div>
     </div>
@@ -59,7 +58,7 @@
                 <h2 class="fw-bold text-dark mb-3">{{ progressPercentage }}%</h2>
                 
                 <div class="progress progress-thin mb-2">
-                    <div class="progress-bar" role="progressbar" style="width: {{ progressPercentage }}%;" aria-valuenow="{{ progressPercentage }}" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="progress-bar" role="progressbar" data-progress="{{ progressPercentage }}" aria-valuenow="{{ progressPercentage }}" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
                 <small class="text-muted font-size-11">{{ completedTasks }} de {{ totalTasks }} tareas completadas</small>
             </div>
@@ -179,12 +178,12 @@
 
                 {# Anillo de Salud SVG #}
                 <div class="d-flex align-items-center gap-3 my-3">
-                    <div class="position-relative d-inline-flex justify-content-center align-items-center" style="width: 80px; height: 80px;">
+                    <div class="position-relative d-inline-flex justify-content-center align-items-center tpl-inline-6">
                         <svg class="circular-chart-svg" viewBox="0 0 36 36">
                             <path class="circle-bg-path" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                            <path class="circle-salud-path" style="stroke-dasharray: {{ progressPercentage }}, 100;" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle-salud-path" stroke-dasharray="{{ progressPercentage }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                         </svg>
-                        <span class="position-absolute fw-bold text-dark" style="font-size: 15px;">{{ progressPercentage }}<small class="font-size-10">%</small></span>
+                        <span class="position-absolute fw-bold text-dark tpl-inline-8">{{ progressPercentage }}<small class="font-size-10">%</small></span>
                     </div>
                     <div>
                         <span class="badge bg-success-subtle text-success fw-bold font-size-10 mb-1">
@@ -215,7 +214,7 @@
                                 <small class="text-muted font-size-10">{{ project.sprints|length }} iteraciones</small>
                             </div>
                         </div>
-                        <span class="badge bg-success-subtle text-success font-size-10">Activos</span>
+                        <span class="badge bg-success-subtle text-success font-size-10">Registrados</span>
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light">
@@ -232,6 +231,165 @@
             </div>
         </div>
     </div>
+
+    <section class="project-data-dashboard" aria-labelledby="project-data-heading">
+        <div class="project-data-heading">
+            <div>
+                <span class="project-data-eyebrow">DATOS REGISTRADOS</span>
+                <h2 id="project-data-heading">Seguimiento del proyecto</h2>
+                <p>Indicadores calculados con la información existente del proyecto.</p>
+            </div>
+            <span class="project-data-readonly"><i class="fa-solid fa-database"></i> Solo lectura</span>
+        </div>
+
+        <div class="project-data-kpis">
+            <article class="project-data-kpi">
+                <span class="project-data-kpi-icon"><i class="fa-solid fa-list-check"></i></span>
+                <div><small>Tareas</small><strong>{{ totalTasks }}</strong></div>
+                <span class="project-data-kpi-detail">{{ completedTasks }} completadas</span>
+            </article>
+            <article class="project-data-kpi">
+                <span class="project-data-kpi-icon project-data-icon-yellow"><i class="fa-solid fa-file-lines"></i></span>
+                <div><small>Requerimientos</small><strong>{{ project.requirements|length }}</strong></div>
+                <span class="project-data-kpi-detail">Registrados</span>
+            </article>
+            <article class="project-data-kpi">
+                <span class="project-data-kpi-icon project-data-icon-green"><i class="fa-solid fa-users"></i></span>
+                <div><small>Integrantes</small><strong>{{ project.users|length }}</strong></div>
+                <span class="project-data-kpi-detail">{{ project.sprints|length }} sprints</span>
+            </article>
+            <article class="project-data-kpi">
+                <span class="project-data-kpi-icon project-data-icon-red"><i class="fa-solid fa-receipt"></i></span>
+                <div><small>Gastos registrados</small><strong>{{ totalExpenses }}</strong></div>
+                <span class="project-data-kpi-detail">{{ project.currency|default('USD') }} {{ expenseTotal|number_format(2, '.', ',') }} acumulados</span>
+            </article>
+        </div>
+
+        <div class="project-data-grid">
+            <article class="project-data-card">
+                <div class="project-data-card-heading">
+                    <div>
+                        <h3>Estado de las tareas</h3>
+                        <p>Distribución según el estado guardado</p>
+                    </div>
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <div class="project-data-bars">
+                    {% for status, count in taskStatusCounts %}
+                        <div class="project-data-bar-row">
+                            <div class="project-data-bar-label">
+                                <span>{{ status }}</span>
+                                <strong>{{ count }}</strong>
+                            </div>
+                            <div class="project-data-bar-track">
+                                <span class="project-data-bar-fill{% if status == 'Completadas' %} is-complete{% elseif status == 'En progreso' %} is-progress{% elseif status == 'Otros estados' %} is-other{% endif %}" style="width: {{ maxTaskStatusCount > 0 ? (count / maxTaskStatusCount * 100) : 0 }}%"></span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="project-data-card">
+                <div class="project-data-card-heading">
+                    <div>
+                        <h3>Presupuesto y gastos</h3>
+                        <p>Importes calculados de los gastos registrados</p>
+                    </div>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="project-budget-summary">
+                    <div>
+                        <small>Gastado</small>
+                        <strong>{{ project.currency|default('USD') }} {{ expenseTotal|number_format(2, '.', ',') }}</strong>
+                    </div>
+                    <div>
+                        <small>Presupuesto disponible</small>
+                        <strong class="{% if budget is not null and budget - expenseTotal < 0 %}is-over-budget-text{% endif %}">
+                            {% if budget is not null %}
+                                {{ project.currency|default('USD') }} {{ (budget - expenseTotal)|number_format(2, '.', ',') }}
+                            {% else %}
+                                Sin presupuesto
+                            {% endif %}
+                        </strong>
+                    </div>
+                </div>
+                {% if budgetUsage is not null %}
+                    <div class="project-budget-progress">
+                        <div><span>Uso del presupuesto</span><strong>{{ budgetUsage|number_format(1, '.', ',') }}%</strong></div>
+                        <div class="project-data-bar-track">
+                            <span class="project-data-bar-fill{% if budgetUsage > 100 %} is-over-budget{% endif %}" style="width: {{ budgetUsage > 100 ? 100 : budgetUsage }}%"></span>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if expensesByCategory is not empty %}
+                    <div class="project-expense-categories">
+                        {% for category, amount in expensesByCategory %}
+                            <div class="project-expense-category">
+                                <div><span>{{ category }}</span><strong>{{ project.currency|default('USD') }} {{ amount|number_format(2, '.', ',') }}</strong></div>
+                                <div class="project-data-bar-track">
+                                    <span class="project-data-bar-fill is-expense" style="width: {{ maxCategoryExpense > 0 ? (amount / maxCategoryExpense * 100) : 0 }}%"></span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="project-data-empty">Aún no hay gastos registrados en este proyecto.</p>
+                {% endif %}
+            </article>
+
+            <article class="project-data-card project-data-card-wide">
+                <div class="project-data-card-heading">
+                    <div>
+                        <h3>Últimos gastos registrados</h3>
+                        <p>Movimientos recientes asociados a este proyecto</p>
+                    </div>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                {% if recentExpenses is not empty %}
+                    <div class="project-expense-list">
+                        {% for expense in recentExpenses %}
+                            <div class="project-expense-row">
+                                <span class="project-expense-row-icon"><i class="fa-solid fa-receipt"></i></span>
+                                <div class="project-expense-row-info">
+                                    <strong>{{ expense.concept }}</strong>
+                                    <small>{{ expense.category }}{% if expense.date %} · {{ expense.date|date('d/m/Y') }}{% endif %}</small>
+                                </div>
+                                <strong class="project-expense-amount">{{ project.currency|default('USD') }} {{ expense.amount|number_format(2, '.', ',') }}</strong>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="project-data-empty">Aún no hay movimientos para mostrar.</p>
+                {% endif %}
+            </article>
+
+            <article class="project-data-card project-data-card-wide">
+                <div class="project-data-card-heading">
+                    <div>
+                        <h3>Carga de trabajo del equipo</h3>
+                        <p>Tareas asignadas a cada integrante del proyecto</p>
+                    </div>
+                    <i class="fa-solid fa-people-group"></i>
+                </div>
+                {% if teamWorkload is not empty %}
+                    <div class="project-team-workload">
+                        {% for workload in teamWorkload %}
+                            <div class="project-team-member">
+                                <span class="project-team-avatar">{{ workload.user.fullName|default(workload.user.email)|slice(0, 2)|upper }}</span>
+                                <div class="project-team-member-info">
+                                    <strong>{{ workload.user.fullName|default(workload.user.email) }}</strong>
+                                    <small>{{ workload.taskCount }} {{ workload.taskCount == 1 ? 'tarea asignada' : 'tareas asignadas' }}</small>
+                                </div>
+                                <span class="project-team-task-count">{{ workload.taskCount }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="project-data-empty">Aún no hay integrantes asignados al proyecto.</p>
+                {% endif %}
+            </article>
+        </div>
+    </section>
 
     {# --- 3. BANNER INFERIOR: SPRINT ACTUAL / PRÓXIMO HITO --- #}
     {% if nextSprint %}
@@ -253,7 +411,7 @@
                 <div class="d-flex align-items-center gap-4">
                     <div class="text-end">
                         <span class="text-uppercase text-light opacity-75 font-size-10 fw-bold d-block">ESTADO</span>
-                        <span class="fs-5 fw-bold">{{ nextSprint.status|default('En curso') }}</span>
+                        <span class="fs-5 fw-bold">{{ nextSprint.status|default('Sin estado') }}</span>
                     </div>
                 </div>
             </div>

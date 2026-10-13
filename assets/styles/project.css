@@ -39,9 +39,9 @@ h1.h3 {
 }
 
 .btn-info {
-    background-color: #f3f0ff;
-    color: #7457ef !important;
-    border: 1px solid #e9d5ff;
+    background-color: #eaf3fb;
+    color: #00529b !important;
+    border: 1px solid #c9def0;
     padding: 8px 16px;
     border-radius: 8px;
     font-weight: 600;
@@ -54,9 +54,9 @@ h1.h3 {
 }
 
 .btn-info:hover {
-    background-color: #7457ef;
+    background-color: #00529b;
     color: #ffffff !important;
-    border-color: #7457ef;
+    border-color: #00529b;
 }
 
 /* Tarjetas (Cards) */
@@ -84,7 +84,7 @@ h1.h3 {
 }
 
 .text-primary {
-    color: #7457ef !important;
+    color: #00529b !important;
 }
 
 .card-body {
@@ -130,8 +130,8 @@ h1.h3 {
 .card-body form select:focus,
 .card-body form textarea:focus {
     background-color: #ffffff;
-    border-color: #7457ef;
-    box-shadow: 0 0 0 3px rgba(116, 87, 239, 0.15);
+    border-color: #00529b;
+    box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.15);
 }
 
 /* Botón Principal del Formulario (Guardar / Actualizar) */
@@ -139,7 +139,7 @@ h1.h3 {
 .card-body form .btn-primary {
     width: 100%;
     margin-top: 20px;
-    background: #7457ef;
+    background: #00529b;
     color: #ffffff;
     border: none;
     padding: 11px 20px;
@@ -152,7 +152,7 @@ h1.h3 {
 
 .card-body form button[type="submit"]:hover,
 .card-body form .btn-primary:hover {
-    background: #6344e6;
+    background: #003f7d;
 }
 
 /* Zona de Peligro (Danger Zone) */
@@ -210,13 +210,13 @@ h1.h3 {
 }
 
 .circle-bg-path {
-    stroke: #e6e6f2;
+    stroke: #e5e7eb;
     stroke-width: 3;
     fill: none;
 }
 
 .circle-fill-path {
-    stroke: #6366f1;
+    stroke: #00529b;
     stroke-width: 3;
     stroke-dasharray: 78, 100;
     stroke-linecap: round;
@@ -239,7 +239,7 @@ h1.h3 {
 
 /* Tarjetas y Contenedores */
 .bg-light-purple {
-    background-color: #fafafe;
+    background-color: #fafafa;
 }
 
 .bg-light-subtle-hover {
@@ -296,13 +296,13 @@ h1.h3 {
 }
 
 .progress-thin .progress-bar {
-    background-color: #7c3aed; /* Púrpura principal */
+    background-color: #00529b; /* Azul principal */
     border-radius: 10px;
 }
 
 /* Tarjeta inferior del Próximo Hito (Fondo Oscuro) */
 .hito-banner-card {
-    background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%);
+    background: linear-gradient(135deg, #00529b 0%, #003f7d 100%);
     color: #ffffff;
     border-radius: 16px;
 }
@@ -320,7 +320,7 @@ h1.h3 {
 
 /* Indicador SVG para Salud del Proyecto */
 .circle-salud-path {
-    stroke: #6366f1;
+    stroke: #00529b;
     stroke-width: 3.8;
     stroke-dasharray: 82, 100;
     stroke-linecap: round;
@@ -337,11 +337,659 @@ h1.h3 {
 }
 
 .task-item-check:checked {
-    background-color: #7c3aed;
-    border-color: #7c3aed;
+    background-color: #00529b;
+    border-color: #00529b;
 }
 
 /* Borde tenue de separación para ítems */
 .border-separator {
     border-bottom: 1px solid #f3f4f6;
+}
+
+.page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+    .page-title h1 { font-size: 26px; font-weight: 700; color: #111827; }
+    .page-title p { color: #6b7280; font-size: 14px; margin-top: 4px; }
+
+    /* Tarjetas Estadísticas */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e7eb; }
+    .stat-card small { font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; }
+    .stat-card h3 { font-size: 24px; font-weight: 700; color: #111827; margin-top: 6px; }
+
+    /* Tabla de Proyectos */
+    .card-table { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: #f9fafb; padding: 14px 20px; font-size: 12px; font-weight: 700; color: #4b5563; border-bottom: 1px solid #e5e7eb; text-transform: uppercase; }
+    td { padding: 16px 20px; border-bottom: 1px solid #f3f4f6; font-size: 14px; color: #374151; vertical-align: middle; }
+    tr:hover { background: #f9fafb; }
+
+    .project-name strong { display: block; color: #111827; font-size: 15px; }
+    .project-name small { color: #6b7280; font-size: 12px; }
+    .action-links { display: flex; gap: 12px; }
+    .action-links a { color: #6b7280; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .action-links a:hover { color: #00529b; }
+
+.tpl-inline-1 {
+    font-size: 12px !important;
+    color: #6b7280 !important;
+}
+
+.tpl-inline-2 {
+    text-align: center !important;
+    padding: 40px !important;
+    color: #6b7280 !important;
+}
+
+.tpl-inline-3 {
+    font-size: 32px !important;
+    margin-bottom: 12px !important;
+    color: #d1d5db !important;
+    display: block !important;
+}
+
+.tpl-inline-4 {
+    color: #00529b !important;
+}
+
+.tpl-inline-5 {
+    margin-left: -8px !important;
+}
+
+.tpl-inline-6 {
+    width: 80px !important;
+    height: 80px !important;
+}
+
+.tpl-inline-7 {
+    font-size: 14px !important;
+}
+
+.tpl-inline-8 {
+    font-size: 15px !important;
+}
+
+.project-create-page {
+    width: min(100%, 980px);
+    margin: 0 auto;
+    color: #111827;
+}
+
+.project-create-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-create-back:hover {
+    color: #00529b;
+}
+
+.project-create-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.project-create-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 14px;
+    background: #eaf3fb;
+    color: #00529b;
+    font-size: 21px;
+}
+
+.project-create-eyebrow {
+    color: #00529b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+}
+
+.project-create-header h1 {
+    margin: 4px 0;
+    color: #111827;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.project-create-header p,
+.project-create-card-heading p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.project-create-card {
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+}
+
+.project-create-card-heading {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.project-create-card-heading h2 {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.project-create-card-heading p {
+    font-size: 13px;
+}
+
+.project-create-card-body {
+    padding: 24px;
+}
+
+.project-create-form .project-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.project-form-field {
+    min-width: 0;
+}
+
+.project-form-field-full {
+    grid-column: 1 / -1;
+}
+
+.project-create-form .project-form-field > div {
+    margin: 0;
+}
+
+.project-create-form label {
+    display: block;
+    margin: 0 0 7px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.project-create-form input:not([type="checkbox"]):not([type="radio"]),
+.project-create-form select,
+.project-create-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #111827;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.project-create-form textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.project-create-form input:focus,
+.project-create-form select:focus,
+.project-create-form textarea:focus {
+    border-color: #00529b;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.14);
+}
+
+.project-create-form .form-error-message,
+.project-create-form ul {
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+.project-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.project-form-cancel,
+.project-form-submit {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.project-form-cancel {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+}
+
+.project-form-cancel:hover {
+    background: #f9fafb;
+    color: #111827;
+}
+
+.project-form-submit {
+    border: 1px solid #00529b;
+    background: #00529b;
+    color: #fff;
+}
+
+.project-form-submit:hover {
+    border-color: #003f7d;
+    background: #003f7d;
+}
+
+@media (max-width: 640px) {
+    .project-create-header {
+        align-items: flex-start;
+    }
+
+    .project-create-card-body {
+        padding: 18px;
+    }
+
+    .project-create-form .project-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .project-form-field-full {
+        grid-column: auto;
+    }
+
+    .project-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .project-form-cancel,
+    .project-form-submit {
+        width: 100%;
+    }
+}
+
+.project-data-dashboard {
+    margin: 28px 0;
+}
+
+.project-data-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.project-data-eyebrow {
+    color: #00529b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+}
+
+.project-data-heading h2 {
+    margin: 4px 0;
+    color: #111827;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.project-data-heading p,
+.project-data-card-heading p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.project-data-readonly {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid #c9def0;
+    border-radius: 999px;
+    background: #f5faff;
+    color: #003f7d;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.project-data-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.project-data-kpi {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.03);
+}
+
+.project-data-kpi-icon,
+.project-expense-row-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf3fb;
+    color: #00529b;
+}
+
+.project-data-kpi-icon.project-data-icon-yellow {
+    background: #fff4cc;
+    color: #805400;
+}
+
+.project-data-kpi-icon.project-data-icon-green {
+    background: #eaf3fb;
+    color: #003f7d;
+}
+
+.project-data-kpi-icon.project-data-icon-red {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.project-data-kpi > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.project-data-kpi small,
+.project-budget-summary small {
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.project-data-kpi strong {
+    color: #111827;
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.project-data-kpi-detail {
+    grid-column: 2;
+    overflow: hidden;
+    color: #6b7280;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.project-data-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.03);
+}
+
+.project-data-card-wide {
+    grid-column: span 1;
+}
+
+.project-data-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.project-data-card-heading h3 {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.project-data-card-heading > i {
+    color: #00529b;
+}
+
+.project-data-bars,
+.project-expense-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.project-data-bar-label,
+.project-budget-progress > div:first-child,
+.project-expense-category > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    color: #4b5563;
+    font-size: 11px;
+}
+
+.project-data-bar-label strong,
+.project-budget-progress strong,
+.project-expense-category strong {
+    color: #111827;
+    font-size: 11px;
+}
+
+.project-data-bar-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f3f4f6;
+}
+
+.project-data-bar-fill {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    border-radius: inherit;
+    background: #00529b;
+    transition: width 0.3s ease;
+}
+
+.project-data-bar-fill.is-complete {
+    background: #00529b;
+}
+
+.project-data-bar-fill.is-progress {
+    background: #ffd100;
+}
+
+.project-data-bar-fill.is-other {
+    background: #e31837;
+}
+
+.project-data-bar-fill.is-expense {
+    background: #003f7d;
+}
+
+.project-data-bar-fill.is-over-budget {
+    background: #e31837;
+}
+
+.project-budget-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.project-budget-summary > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.project-budget-summary strong {
+    overflow-wrap: anywhere;
+    color: #111827;
+    font-size: 16px;
+}
+
+.project-budget-summary .is-over-budget-text {
+    color: #b91c1c;
+}
+
+.project-budget-progress {
+    margin-bottom: 18px;
+}
+
+.project-expense-row,
+.project-team-member {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 0;
+    border-top: 1px solid #f3f4f6;
+}
+
+.project-expense-row-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.project-expense-row-info,
+.project-team-member-info {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.project-expense-row-info strong,
+.project-team-member-info strong {
+    overflow: hidden;
+    color: #111827;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-expense-row-info small,
+.project-team-member-info small {
+    color: #6b7280;
+    font-size: 10px;
+}
+
+.project-expense-amount {
+    flex: 0 0 auto;
+    color: #111827;
+    font-size: 12px;
+}
+
+.project-data-empty {
+    margin: 0;
+    padding: 18px 0 4px;
+    color: #6b7280;
+    font-size: 12px;
+    text-align: center;
+}
+
+.project-team-avatar {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf3fb;
+    color: #003f7d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.project-team-task-count {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 8px;
+    background: #f5faff;
+    color: #00529b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .project-data-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .project-data-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .project-data-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-data-card-wide {
+        grid-column: auto;
+    }
+
+    .project-data-card {
+        padding: 16px;
+    }
+
+    .project-budget-summary {
+        grid-template-columns: 1fr;
+    }
 }

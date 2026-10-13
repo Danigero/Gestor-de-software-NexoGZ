@@ -1,0 +1,227 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard de gastos | {{ expense.concept }}{% endblock %}
+
+{% block body %}
+    {% set expenseCurrency = project and project.currency ? project.currency : 'Sin moneda' %}
+    {% set budgetUsage = budget is not null and budget > 0 ? (total_project_expenses / budget * 100) : 0 %}
+
+    <section class="expense-dashboard">
+        <a class="expense-dashboard-back" href="{{ path('app_expense_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a costos
+        </a>
+
+        <header class="expense-dashboard-header">
+            <div>
+                {% if project %}
+                    <a class="expense-dashboard-project-link" href="{{ path('app_project_summary', {id: project.id}) }}">
+                        <i class="fa-solid fa-folder-open"></i> {{ project.name }}
+                    </a>
+                {% else %}
+                    <span class="expense-dashboard-project-link"><i class="fa-solid fa-folder-minus"></i> Gasto sin proyecto</span>
+                {% endif %}
+                <span class="expense-dashboard-eyebrow">DASHBOARD DE GASTOS</span>
+                <h1>{{ expense.concept }}</h1>
+                <p>{{ expense.category }} · {{ expense.date ? expense.date|date('d/m/Y') : 'Fecha no definida' }}</p>
+            </div>
+            {% if can_manage_records %}
+                <a class="expense-dashboard-edit" href="{{ path('app_expense_edit', {id: expense.id}) }}">
+                    <i class="fa-solid fa-pen-to-square"></i> Editar gasto
+                </a>
+            {% endif %}
+        </header>
+
+        <div class="expense-dashboard-kpis">
+            <article class="expense-dashboard-kpi">
+                <span class="expense-dashboard-icon is-month"><i class="fa-solid fa-calendar-days"></i></span>
+                <div><small>{{ project ? 'Gastos del proyecto este mes' : 'Gasto registrado este mes' }}</small><strong>{{ expenseCurrency }} {{ monthly_project_expense_total|number_format(2, '.', ',') }}</strong></div>
+            </article>
+            <article class="expense-dashboard-kpi">
+                <span class="expense-dashboard-icon"><i class="fa-solid fa-receipt"></i></span>
+                <div><small>{{ project ? 'Total de gastos del proyecto' : 'Importe del gasto' }}</small><strong>{{ expenseCurrency }} {{ total_project_expenses|number_format(2, '.', ',') }}</strong></div>
+            </article>
+            <article class="expense-dashboard-kpi">
+                <span class="expense-dashboard-icon is-hour"><i class="fa-solid fa-clock"></i></span>
+                <div><small>Costo por hora</small><strong>No disponible</strong></div>
+            </article>
+            <article class="expense-dashboard-kpi">
+                <span class="expense-dashboard-icon is-budget"><i class="fa-solid fa-scale-balanced"></i></span>
+                <div>
+                    <small>{{ budget is not null ? 'Presupuesto restante' : 'Presupuesto del proyecto' }}</small>
+                    <strong>
+                        {% if budget is not null %}
+                            {{ expenseCurrency }} {{ budget_remaining|number_format(2, '.', ',') }}
+                        {% else %}
+                            No definido
+                        {% endif %}
+                    </strong>
+                </div>
+            </article>
+        </div>
+
+        <p class="expense-dashboard-note">
+            El costo por hora no se calcula porque el sistema aún no registra horas trabajadas.
+        </p>
+
+        <div class="expense-dashboard-grid">
+            <article class="expense-dashboard-card">
+                <div class="expense-dashboard-card-heading">
+                    <div>
+                        <h2>Distribución de gastos</h2>
+                        <p>{{ project ? 'Importes registrados por categoría en este proyecto.' : 'Categoría e importe del movimiento seleccionado.' }}</p>
+                    </div>
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                {% if expenses_by_category is not empty %}
+                    <div class="expense-dashboard-categories">
+                        {% for category, amount in expenses_by_category %}
+                            <div class="expense-dashboard-category">
+                                <div>
+                                    <span>{{ category }}</span>
+                                    <strong>{{ expenseCurrency }} {{ amount|number_format(2, '.', ',') }}</strong>
+                                </div>
+                                <div class="expense-dashboard-bar">
+                                    <span style="width: {{ max_category_expense > 0 ? (amount / max_category_expense * 100) : 0 }}%"></span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="expense-dashboard-empty">No hay categorías para mostrar.</p>
+                {% endif %}
+
+                {% if budget is not null and budget > 0 %}
+                    <div class="expense-dashboard-budget">
+                        <div><span>Uso del presupuesto</span><strong>{{ budgetUsage|round }}%</strong></div>
+                        <div class="expense-dashboard-bar"><span style="width: {{ min(budgetUsage, 100) }}%"></span></div>
+                        <small>Presupuesto: {{ expenseCurrency }} {{ budget|number_format(2, '.', ',') }}</small>
+                    </div>
+                {% endif %}
+            </article>
+
+            <article class="expense-dashboard-card">
+                <div class="expense-dashboard-card-heading">
+                    <div>
+                        <h2>Proyecto relacionado</h2>
+                        <p>Datos de proyecto asociados a este gasto.</p>
+                    </div>
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+
+                {% if project %}
+                    <div class="expense-dashboard-project-overview">
+                        <span><i class="fa-solid fa-folder-open"></i></span>
+                        <div>
+                            <strong>{{ project.name }}</strong>
+                            <small>{{ project.client|default('Sin cliente definido') }}</small>
+                        </div>
+                    </div>
+                    <dl class="expense-dashboard-project-details">
+                        <div><dt>Estado</dt><dd>{{ project.status }}</dd></div>
+                        <div><dt>Metodología</dt><dd>{{ project.methodology|default('No definida') }}</dd></div>
+                        <div><dt>Moneda</dt><dd>{{ expenseCurrency }}</dd></div>
+                        <div><dt>Movimientos</dt><dd>{{ project_expenses|length }}</dd></div>
+                    </dl>
+                    <div class="expense-dashboard-related-counts">
+                        <div><strong>{{ project.tasks|length }}</strong><small>Tareas</small></div>
+                        <div><strong>{{ project.requirements|length }}</strong><small>Requerimientos</small></div>
+                        <div><strong>{{ project.sprints|length }}</strong><small>Sprints</small></div>
+                        <div><strong>{{ project.users|length }}</strong><small>Integrantes</small></div>
+                    </div>
+                    <a class="expense-dashboard-project-button" href="{{ path('app_project_summary', {id: project.id}) }}">
+                        Abrir dashboard del proyecto <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                {% else %}
+                    <p class="expense-dashboard-empty">Este movimiento no está vinculado a un proyecto.</p>
+                {% endif %}
+            </article>
+
+            <article class="expense-dashboard-card expense-dashboard-movements">
+                <div class="expense-dashboard-card-heading">
+                    <div>
+                        <h2>Movimientos del proyecto</h2>
+                        <p>Gastos registrados, incluido el movimiento seleccionado.</p>
+                    </div>
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+                <div class="expense-dashboard-table-wrap">
+                    <table class="expense-dashboard-table">
+                        <thead>
+                            <tr><th>Concepto</th><th>Categoría</th><th>Fecha</th><th>Importe</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            {% for project_expense in project_expenses %}
+                                <tr class="{{ project_expense.id == expense.id ? 'is-selected' : '' }}">
+                                    <td>{{ project_expense.concept }}</td>
+                                    <td>{{ project_expense.category }}</td>
+                                    <td>{{ project_expense.date ? project_expense.date|date('d/m/Y') : '—' }}</td>
+                                    <td>{{ expenseCurrency }} {{ project_expense.amount|number_format(2, '.', ',') }}</td>
+                                    <td><a href="{{ path('app_expense_dashboard', {id: project_expense.id}) }}" title="Ver gasto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="5">No hay gastos para mostrar.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            {% if project %}
+                <article class="expense-dashboard-card">
+                    <div class="expense-dashboard-card-heading">
+                        <div>
+                            <h2>Datos relacionados</h2>
+                            <p>Tareas y requerimientos del proyecto.</p>
+                        </div>
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <div class="expense-dashboard-related-list">
+                        {% for task in project_tasks %}
+                            <a href="{{ path('app_task_dashboard', {id: task.id}) }}">
+                                <span><strong>{{ task.title }}</strong><small>Tarea · {{ task.status }}</small></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endfor %}
+                        {% for requirement in project_requirements %}
+                            <a href="{{ path('app_requirement_dashboard', {id: requirement.id}) }}">
+                                <span><strong>{{ requirement.title }}</strong><small>Requerimiento · {{ requirement.type }}</small></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endfor %}
+                        {% if project_tasks is empty and project_requirements is empty %}
+                            <p class="expense-dashboard-empty">No hay tareas o requerimientos relacionados.</p>
+                        {% endif %}
+                    </div>
+                </article>
+
+                <article class="expense-dashboard-card">
+                    <div class="expense-dashboard-card-heading">
+                        <div>
+                            <h2>Sprints e integrantes</h2>
+                            <p>Otros registros vinculados con el proyecto.</p>
+                        </div>
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <div class="expense-dashboard-related-list">
+                        {% for sprint in project_sprints %}
+                            <a href="{{ path('app_sprint_dashboard', {id: sprint.id}) }}">
+                                <span><strong>{{ sprint.name }}</strong><small>Sprint · {{ sprint.status }}</small></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endfor %}
+                        {% for project_user in project_users %}
+                            <div>
+                                <span><strong>{{ project_user.fullName|default(project_user.email) }}</strong><small>Integrante del proyecto</small></span>
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                        {% endfor %}
+                        {% if project_sprints is empty and project_users is empty %}
+                            <p class="expense-dashboard-empty">No hay sprints o integrantes relacionados.</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,4 +1,48 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+{% if form_class is defined %}
+    {{ form_start(form, {attr: {class: form_class}}) }}
+        {{ form_errors(form) }}
+        <div class="project-form-grid">
+            <div class="project-form-field">
+                {{ form_row(form.name, {label: 'Nombre del proyecto'}) }}
+            </div>
+            <div class="project-form-field">
+                {{ form_row(form.client, {label: 'Cliente'}) }}
+            </div>
+            <div class="project-form-field project-form-field-full">
+                {{ form_row(form.description, {label: 'Descripción'}) }}
+            </div>
+            <div class="project-form-field">
+                {{ form_row(form.total_budget, {label: 'Presupuesto total'}) }}
+            </div>
+            <div class="project-form-field">
+                {{ form_row(form.currency, {label: 'Moneda'}) }}
+            </div>
+            <div class="project-form-field">
+                {{ form_row(form.methodology, {label: 'Metodología'}) }}
+            </div>
+            <div class="project-form-field">
+                {{ form_row(form.status, {label: 'Estado'}) }}
+            </div>
+            <div class="project-form-field">
+                {{ form_row(form.start_date, {label: 'Fecha de inicio'}) }}
+            </div>
+            <div class="project-form-field">
+                {{ form_row(form.end_date, {label: 'Fecha de cierre'}) }}
+            </div>
+            <div class="project-form-field project-form-field-full">
+                {{ form_row(form.created_at, {label: 'Fecha de registro'}) }}
+            </div>
+        </div>
+        <div class="project-form-actions">
+            <a class="project-form-cancel" href="{{ path('app_project_index') }}">Cancelar</a>
+            <button class="project-form-submit" type="submit">
+                <i class="fa-solid fa-floppy-disk"></i>
+                {{ button_label|default('Crear proyecto') }}
+            </button>
+        </div>
+{% else %}
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn">{{ button_label|default('Save') }}</button>
+{% endif %}
 {{ form_end(form) }}

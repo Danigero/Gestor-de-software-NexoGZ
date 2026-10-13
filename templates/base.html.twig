@@ -8,7 +8,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="{{asset('styles/template.css')}}">
+    <link rel="stylesheet" href="{{ asset('styles/template.css') }}">
+    {% set currentRoute = app.request.attributes.get('_route')|default('') %}
+    {% if currentRoute starts with 'app_project_' %}
+        {% if currentRoute in ['app_project_show', 'app_project_summary'] %}
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        {% endif %}
+        <link rel="stylesheet" href="{{ asset('styles/project.css') }}">
+        {% if currentRoute == 'app_project_add_member' %}
+            <link rel="stylesheet" href="{{ asset('styles/team.css') }}">
+        {% endif %}
+{% elseif currentRoute starts with 'app_task_' %}
+        <link rel="stylesheet" href="{{ asset('styles/task.css') }}">
+{% elseif currentRoute starts with 'app_sprint_' %}
+        <link rel="stylesheet" href="{{ asset('styles/sprint.css') }}">
+{% elseif currentRoute starts with 'app_expense_' %}
+        <link rel="stylesheet" href="{{ asset('styles/expense.css') }}">
+{% elseif currentRoute starts with 'app_requirement_' %}
+        <link rel="stylesheet" href="{{ asset('styles/requirement.css') }}">
+{% elseif currentRoute starts with 'app_sla_plan_' %}
+        <link rel="stylesheet" href="{{ asset('styles/sla.css') }}">
+{% elseif currentRoute starts with 'app_team' %}
+        <link rel="stylesheet" href="{{ asset('styles/team.css') }}">
+{% elseif currentRoute starts with 'app_profile_' %}
+        <link rel="stylesheet" href="{{ asset('styles/profile.css') }}">
+{% elseif currentRoute starts with 'app_admin_' %}
+        <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% elseif currentRoute == 'app_login' %}
+        <link rel="stylesheet" href="{{ asset('styles/login.css') }}">
+{% endif %}
 
 {% block stylesheets %}{% endblock %}
 </head>
@@ -18,7 +46,7 @@
     {% if app.user %}
         <!-- Sidebar -->
         <aside class="sidebar">
-            <div>
+            <div class="sidebar-main">
                 <div class="brand">
                     <span class="brand-mark">n</span>
                     <span>NexoGZ</span>
@@ -34,68 +62,91 @@
 
                 <nav>
                     <div class="nav-label">PLANIFICACIÓN</div>
-                    <a href="{{ path('app_project_index') }}" class="nav-item active">
+                    <a href="{{ path('app_project_index') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_project_' and app.request.attributes.get('_route') != 'app_project_add_member' ? 'active' : '' }}">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>Proyectos</span>
                     </a>
-                    <a href=" {{ path('app_task_index') }}" class="nav-item active">
+                    <a href="{{ path('app_task_index') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_task_' ? 'active' : '' }}">
                         <i class="fa-solid fa-list-check"></i>
                         <span>Tareas</span>
                     </a>
-                        <a href=" {{ path('app_sprint_index') }}" class="nav-item active">
+                    <a href="{{ path('app_sprint_index') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_sprint_' ? 'active' : '' }}">
                         <i class="fa-solid fa-clock"></i>
                         <span>Cronograma</span>
                     </a>
-                    </a>
-                        <a href=" {{ path('app_expense_index') }}" class="nav-item active">
+                    <a href="{{ path('app_expense_index') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_expense_' ? 'active' : '' }}">
                         <i class="fa-solid fa-wallet"></i>
                         <span>Costos</span>
                     </a>
-                    </a>
-                        <a href=" {{ path('app_expense_index') }}" class="nav-item active">
+                    <a href="{{ path('app_requirement_index') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_requirement_' ? 'active' : '' }}">
                         <i class="fa-solid fa-clipboard-list"></i>
                         <span>Requerimientos</span>
                     </a>
-                    </a>
-                        <a href=" {{ path('app_sla_plan_index') }}" class="nav-item active">
+                    <a href="{{ path('app_sla_plan_index') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_sla_plan_' ? 'active' : '' }}">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                         <span>Planes SLA</span>
                     </a>
-                    </a>
-                        <a href=" {{ path('app_team') }}" class="nav-item active">
+                    <a href="{{ path('app_team') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_team' or app.request.attributes.get('_route') == 'app_project_add_member' ? 'active' : '' }}">
                         <i class="fa-solid fa-user-gear"></i>
                         <span>Equipo</span>
                     </a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <div class="nav-label">ADMINISTRACIÓN</div>
+                        <a href="{{ path('app_admin_users') }}" class="nav-item {{ app.request.attributes.get('_route') starts with 'app_admin_user' ? 'active' : '' }}">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Usuarios y permisos</span>
+                        </a>
+                    {% endif %}
                 </nav>
             </div>
 
             <div class="profile-footer">
                 <div class="profile-info">
-                    <div class="avatar">{{ app.user.userIdentifier|slice(0, 2)|upper }}</div>
+                    {% if app.user.profileImageFilename %}
+                        <img class="avatar profile-avatar-image" src="{{ asset('uploads/profile/' ~ app.user.profileImageFilename) }}" alt="Foto de {{ app.user.fullName }}">
+                    {% else %}
+                        <div class="avatar">{{ app.user.userIdentifier|slice(0, 2)|upper }}</div>
+                    {% endif %}
                     <div>
-                        <strong style="font-size: 12px; display: block; color: #fff;">{{ app.user.fullName|default(app.user.userIdentifier) }}</strong>
-                        <small style="font-size: 10px; color: #85899b;">Usuario</small>
+                        <strong>{{ app.user.fullName|default(app.user.userIdentifier) }}</strong>
+                        <small>Usuario</small>
                     </div>
                 </div>
-                <a href="{{ path('app_logout') }}" style="color: #85899b; text-decoration: none;" title="Cerrar sesión">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </a>
+                <div class="profile-actions">
+                    <a href="{{ path('app_profile_settings') }}" class="profile-action" title="Ajustes de usuario" aria-label="Ajustes de usuario">
+                        <i class="fa-solid fa-gear"></i>
+                    </a>
+                    <a href="{{ path('app_logout') }}" class="profile-action" title="Cerrar sesión" aria-label="Cerrar sesión">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </a>
+                </div>
             </div>
         </aside>
 
         <!-- Área Principal -->
         <div class="main-wrapper">
-            <header class="topbar">
-                <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Buscar proyectos, entregables...">
-                </div>
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <a href="{{ path('app_project_new') }}" class="btn-primary">
-                        <i class="fa-solid fa-plus"></i> Nuevo Proyecto
-                    </a>
-                </div>
-            </header>
+            {% if currentRoute == 'app_project_index' %}
+                <header class="topbar">
+                    <form class="search-box" action="{{ path('app_project_index') }}" method="get" role="search" data-project-search>
+                        <button class="search-submit" type="submit" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                        <input type="search" name="search" value="{{ app.request.query.get('search', '') }}" placeholder="Buscar proyectos..." aria-label="Buscar proyectos">
+                        {% if app.request.query.get('search') %}
+                            <a class="search-clear" href="{{ path('app_project_index') }}" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">
+                                <i class="fa-solid fa-xmark"></i>
+                            </a>
+                        {% endif %}
+                    </form>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <div>
+                            <a href="{{ path('app_project_new') }}" class="btn-primary">
+                                <i class="fa-solid fa-plus"></i> Nuevo Proyecto
+                            </a>
+                        </div>
+                    {% endif %}
+                </header>
+            {% endif %}
 
             <main class="content-body">
                 {% block body %}{% endblock %}
@@ -110,6 +161,9 @@
         </div>
     {% endif %}
 
+    {% if app.user %}
+        {{ importmap('app') }}
+    {% endif %}
     {% block javascripts %}{% endblock %}
 </body>
 </html>

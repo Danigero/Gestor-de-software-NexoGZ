@@ -1,0 +1,1077 @@
+
+
+.module-page { width: 100%; padding: 0; background: #f7f8f9; min-height: 100%; font-family: inherit; }
+        
+        .project-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #00529b; background: #eaf3fb; padding: 4px 10px; border-radius: 12px; margin-bottom: 8px; text-transform: uppercase; }
+        .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+        .page-title h1 { font-size: 26px; font-weight: 700; color: #111827; margin: 0 0 4px 0; }
+        .page-title p { color: #6b7280; font-size: 14px; margin: 0; }
+        
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .btn-outline { background: #fff; border: 1px solid #e5e7eb; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background 0.2s; }
+        .btn-outline:hover { background: #f9fafb; color: #111827; }
+
+        .btn-primary-atlas {
+            background: #00529b;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            transition: background 0.2s;
+        }
+        .btn-primary-atlas:hover {
+            background: #003f7d;
+            color: #ffffff;
+        }
+
+        /* Tarjetas de Métricas (Cost Stats) */
+        .cost-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .stat-card span {
+            color: #989ba5;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-card strong {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .stat-card small {
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .stat-card small.positive {
+            color: #00529b;
+            font-weight: 600;
+        }
+
+        /* Tabla de Movimientos Recientes */
+        .module-card { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .card-heading { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #e5e7eb; }
+        .card-heading h3 { font-size: 16px; font-weight: 700; color: #111827; margin: 0 0 2px 0; }
+        .card-heading p { font-size: 12px; color: #989ba5; margin: 0; }
+
+        .table-head, .expense-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 60px;
+            align-items: center;
+            gap: 15px;
+        }
+        .table-head {
+            padding: 12px 24px;
+            color: #999ca6;
+            background: #f9fafb;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .expense-row {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            color: #4b5563;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .expense-row:hover {
+            background: #f9fafb;
+        }
+        .expense-row > div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #111827;
+            font-weight: 600;
+        }
+        .expense-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            color: #00529b;
+            background: #eaf3fb;
+        }
+        .action-btns {
+            display: flex;
+            gap: 12px;
+        }
+        .action-btns a {
+            color: #989ba5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .action-btns a:hover {
+            color: #00529b;
+        }
+
+        @media (max-width: 900px) {
+            .cost-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+
+.tpl-inline-1 {
+    color: #6b7280 !important;
+    font-size: 14px !important;
+    margin-top: 4px !important;
+}
+
+.tpl-inline-2 {
+    margin-bottom: 24px !important;
+}
+
+.tpl-inline-3 {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 0 0 4px 0 !important;
+}
+
+.tpl-inline-4 {
+    color: #6b7280 !important;
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+.tpl-inline-5 {
+    color: #00529b !important;
+}
+
+.tpl-inline-6 {
+    font-weight: 500 !important;
+}
+
+.tpl-inline-7 {
+    color: #6b7280 !important;
+}
+
+.tpl-inline-8 {
+    color: #111827 !important;
+}
+
+.tpl-inline-9 {
+    padding: 40px !important;
+    text-align: center !important;
+    color: #989ba5 !important;
+}
+
+.page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+        }
+        .page-title h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+        }
+        .page-title p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 4px;
+            margin-bottom: 0;
+        }
+
+        /* Tarjetas Estadísticas Principales */
+        .cost-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .stat-card.primary {
+            background: #00529b;
+            color: #ffffff;
+            border: none;
+        }
+        .stat-card span {
+            color: #989ba5;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-card.primary span {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .stat-card strong {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .stat-card.primary strong {
+            color: #ffffff;
+        }
+        .stat-card small {
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .stat-card.primary small {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .stat-card small.positive {
+            color: #00529b;
+            font-weight: 600;
+        }
+
+        /* Sección de Distribución por área */
+        .distribution-card {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .distribution-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+        }
+        .progress-item {
+            margin-bottom: 16px;
+        }
+        .progress-item:last-child {
+            margin-bottom: 0;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #f3f4f6;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: #00529b;
+            border-radius: 4px;
+        }
+
+        /* Tarjeta de Movimientos Recientes */
+        .card-table {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .card-table-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 2px 0;
+        }
+        .card-table-header p {
+            font-size: 12px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            background: #f9fafb;
+            padding: 14px 24px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #4b5563;
+            border-bottom: 1px solid #e5e7eb;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 14px;
+            color: #374151;
+            vertical-align: middle;
+        }
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .expense-icon {
+            width: 32px;
+            height: 32px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 8px;
+            color: #00529b;
+            background: #eaf3fb;
+            margin-right: 10px;
+        }
+
+        .action-links {
+            display: flex;
+            gap: 12px;
+        }
+        .action-links a, .action-links button {
+            color: #6b7280;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .action-links a:hover, .action-links button:hover {
+            color: #00529b;
+        }
+
+        /* Botones de acción */
+        .btn-primary-atlas {
+            background: #00529b;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+            border: none;
+        }
+        .btn-primary-atlas:hover {
+            background: #003f7d;
+            color: #ffffff;
+        }
+        .btn-secondary-atlas {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+        .btn-secondary-atlas:hover {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        @media (max-width: 900px) {
+            .cost-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+.tpl-inline-10 {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #00529b !important;
+    letter-spacing: 0.5px !important;
+    display: block !important;
+    margin-bottom: 4px !important;
+}
+
+.tpl-inline-11 {
+    display: flex !important;
+    gap: 10px !important;
+}
+
+.tpl-inline-12 {
+    width: 75% !important;
+}
+
+.tpl-inline-13 {
+    margin-top: 16px !important;
+}
+
+.tpl-inline-14 {
+    width: 61% !important;
+}
+
+.tpl-inline-15 {
+    width: 77% !important;
+}
+
+.tpl-inline-16 {
+    background: #f3f4f6 !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.tpl-inline-17 {
+    color: #6b7280 !important;
+    font-size: 13px !important;
+}
+
+.tpl-inline-18 {
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+
+.module-page {
+    color: #111827;
+}
+
+.module-page .page-header {
+    align-items: center;
+}
+
+.module-page .page-title {
+    margin: 0 0 5px;
+    color: #111827;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.module-page .page-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.expense-total-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.expense-total-list strong {
+    font-size: 20px;
+}
+
+.expense-table-scroll {
+    overflow-x: auto;
+}
+
+.expense-table-scroll .table-head,
+.expense-table-scroll .expense-row {
+    min-width: 900px;
+    grid-template-columns: minmax(190px, 2fr) minmax(110px, 1fr) minmax(130px, 1.2fr) minmax(95px, 1fr) minmax(135px, 1fr) 60px;
+}
+
+.expense-table-scroll .table-head > span:last-child {
+    text-align: center;
+}
+
+.expense-row > a.expense-project-link {
+    overflow: hidden;
+    color: #00529b;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.expense-project-link:hover {
+    color: #003f7d;
+    text-decoration: underline;
+}
+
+.expense-muted {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.expense-empty {
+    padding: 38px 20px;
+    color: #6b7280;
+    font-size: 13px;
+    text-align: center;
+}
+
+.expense-dashboard {
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    color: #111827;
+}
+
+.expense-dashboard-back,
+.expense-dashboard-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #00529b;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.expense-dashboard-back {
+    margin-bottom: 18px;
+    color: #4b5563;
+}
+
+.expense-dashboard-back:hover,
+.expense-dashboard-project-link:hover {
+    color: #003f7d;
+}
+
+.expense-dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.expense-dashboard-header h1 {
+    margin: 5px 0;
+    color: #111827;
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.expense-dashboard-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.expense-dashboard-eyebrow {
+    display: block;
+    margin-top: 9px;
+    color: #00529b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.expense-dashboard-edit,
+.expense-dashboard-project-button {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #00529b;
+    border-radius: 8px;
+    background: #00529b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.expense-dashboard-edit:hover,
+.expense-dashboard-project-button:hover {
+    border-color: #003f7d;
+    background: #003f7d;
+    color: #fff;
+}
+
+.expense-dashboard-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.expense-dashboard-kpi {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+    padding: 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.expense-dashboard-icon,
+.expense-dashboard-project-overview > span {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 9px;
+    background: #eaf3fb;
+    color: #00529b;
+}
+
+.expense-dashboard-icon.is-month {
+    background: #fff4cc;
+    color: #805400;
+}
+
+.expense-dashboard-icon.is-hour {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.expense-dashboard-kpi > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.expense-dashboard-kpi small {
+    color: #6b7280;
+    font-size: 10px;
+}
+
+.expense-dashboard-kpi strong {
+    overflow-wrap: anywhere;
+    color: #111827;
+    font-size: 15px;
+}
+
+.expense-dashboard-note {
+    margin: 10px 0 16px;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.expense-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.expense-dashboard-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.03);
+}
+
+.expense-dashboard-movements {
+    grid-column: 1 / -1;
+}
+
+.expense-dashboard-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.expense-dashboard-card-heading h2 {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 15px;
+}
+
+.expense-dashboard-card-heading p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.expense-dashboard-card-heading > i {
+    color: #00529b;
+}
+
+.expense-dashboard-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.expense-dashboard-category > div:first-child,
+.expense-dashboard-budget > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+    color: #4b5563;
+    font-size: 11px;
+}
+
+.expense-dashboard-category strong,
+.expense-dashboard-budget strong {
+    color: #111827;
+}
+
+.expense-dashboard-bar {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #f3f4f6;
+}
+
+.expense-dashboard-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #00529b;
+}
+
+.expense-dashboard-budget {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.expense-dashboard-budget small {
+    display: block;
+    margin-top: 7px;
+    color: #6b7280;
+    font-size: 10px;
+}
+
+.expense-dashboard-project-overview {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.expense-dashboard-project-overview > span {
+    width: 42px;
+    height: 42px;
+}
+
+.expense-dashboard-project-overview > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.expense-dashboard-project-overview strong {
+    overflow: hidden;
+    color: #111827;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.expense-dashboard-project-overview small,
+.expense-dashboard-project-details dt,
+.expense-dashboard-related-list small {
+    color: #6b7280;
+    font-size: 10px;
+}
+
+.expense-dashboard-project-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 0 0 14px;
+}
+
+.expense-dashboard-project-details > div {
+    min-width: 0;
+    padding: 9px;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.expense-dashboard-project-details dt {
+    margin-bottom: 4px;
+}
+
+.expense-dashboard-project-details dd {
+    overflow: hidden;
+    margin: 0;
+    color: #111827;
+    font-size: 11px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.expense-dashboard-related-counts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.expense-dashboard-related-counts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 6px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.expense-dashboard-related-counts strong {
+    color: #111827;
+    font-size: 15px;
+}
+
+.expense-dashboard-related-counts small {
+    color: #6b7280;
+    font-size: 9px;
+}
+
+.expense-dashboard-project-button {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.expense-dashboard-table-wrap {
+    overflow-x: auto;
+}
+
+.expense-dashboard-table {
+    min-width: 650px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.expense-dashboard-table th,
+.expense-dashboard-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.expense-dashboard-table th {
+    background: #f9fafb;
+    color: #6b7280;
+    font-size: 10px;
+}
+
+.expense-dashboard-table td {
+    color: #4b5563;
+    font-size: 11px;
+}
+
+.expense-dashboard-table tr.is-selected td {
+    background: #f0f7ff;
+    color: #111827;
+    font-weight: 600;
+}
+
+.expense-dashboard-table td a {
+    color: #00529b;
+}
+
+.expense-dashboard-related-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.expense-dashboard-related-list > a,
+.expense-dashboard-related-list > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid #f3f4f6;
+    color: #00529b;
+    text-decoration: none;
+}
+
+.expense-dashboard-related-list > a > span,
+.expense-dashboard-related-list > div > span {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.expense-dashboard-related-list strong {
+    overflow: hidden;
+    color: #111827;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.expense-dashboard-empty {
+    margin: 0;
+    padding: 14px 0 2px;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.expense-form-page {
+    width: min(100%, 720px);
+    margin: 0 auto;
+}
+
+.expense-form-page h1 {
+    margin: 8px 0 18px;
+    color: #111827;
+    font-size: 26px;
+}
+
+.expense-form-card {
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.expense-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.expense-form-card form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.expense-form-card label {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.expense-form-card input,
+.expense-form-card select,
+.expense-form-card textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    color: #111827;
+    font: inherit;
+    font-size: 13px;
+}
+
+.expense-form-card input:focus,
+.expense-form-card select:focus,
+.expense-form-card textarea:focus {
+    border-color: #00529b;
+    outline: 2px solid rgba(0, 82, 155, 0.12);
+}
+
+.expense-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.expense-form-actions a {
+    color: #4b5563;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.expense-form-actions .btn-primary-atlas {
+    cursor: pointer;
+}
+
+.expense-delete-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.expense-delete-button {
+    padding: 8px 11px;
+    border: 1px solid #e31837;
+    border-radius: 7px;
+    background: #fff;
+    color: #b91c1c;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.expense-delete-button:hover {
+    background: #fef2f2;
+}
+
+@media (max-width: 900px) {
+    .expense-dashboard-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .module-page .page-header,
+    .expense-dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .expense-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-dashboard-movements {
+        grid-column: auto;
+    }
+
+    .expense-dashboard-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .cost-stats,
+    .expense-dashboard-kpis {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-dashboard-project-details {
+        grid-template-columns: 1fr;
+    }
+}

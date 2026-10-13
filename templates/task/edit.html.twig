@@ -4,9 +4,7 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('styles/task.css') }}">
-    
+
 {% endblock %}
 
 {% block body %}
@@ -27,7 +25,7 @@
     <div>
         <div class="card-custom">
             <div class="card-header-custom">
-                <h5 style="color: #7457ef;">
+                <h5 class="tpl-inline-1">
                     <i class="fa-solid fa-pen-to-square"></i> Información de la Tarea
                 </h5>
             </div>
@@ -46,10 +44,12 @@
                 </h5>
             </div>
             <div class="card-body-custom">
-                <p style="color: #6b7280; font-size: 13px; line-height: 1.5; margin-bottom: 16px;">
+                <p class="tpl-inline-2">
                     Eliminar esta tarea borrará permanentemente sus datos del sistema. Esta acción no se puede deshacer.
                 </p>
-                {{ include('task/_delete_form.html.twig') }}
+                {% if is_granted('ROLE_ADMIN') %}
+                    {{ include('task/_delete_form.html.twig') }}
+                {% endif %}
             </div>
         </div>
     </div>

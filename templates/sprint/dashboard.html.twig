@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard: {{ sprint.name }} | NexoGZ{% endblock %}
+
+{% block body %}
+    {% set sprintStatus = sprint.status|lower %}
+    {% set sprintStatusClass = sprintStatus in ['completado', 'completada', 'done', 'completed', 'finalizado'] ? 'is-complete' : (sprintStatus in ['en curso', 'activo', 'active', 'en progreso'] ? 'is-active' : '') %}
+
+    <section class="sprint-dashboard">
+        <a class="sprint-dashboard-back" href="{{ path('app_sprint_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver al cronograma
+        </a>
+
+        <header class="sprint-dashboard-header">
+            <div>
+                <a class="sprint-dashboard-project-link" href="{{ path('app_project_summary', {id: project.id}) }}">
+                    <i class="fa-solid fa-folder-open"></i> {{ project.name }}
+                </a>
+                <span class="sprint-dashboard-eyebrow">DASHBOARD DEL SPRINT</span>
+                <h1>{{ sprint.name }}</h1>
+                <p>{{ sprint.goal|default('Este sprint no tiene un objetivo registrado.') }}</p>
+            </div>
+            <span class="sprint-dashboard-status {{ sprintStatusClass }}">{{ sprint.status }}</span>
+        </header>
+
+        <div class="sprint-dashboard-kpis">
+            <article class="sprint-dashboard-kpi">
+                <span class="sprint-dashboard-icon"><i class="fa-solid fa-list-check"></i></span>
+                <div><small>Tareas del sprint</small><strong>{{ tasks|length }}</strong></div>
+            </article>
+            <article class="sprint-dashboard-kpi">
+                <span class="sprint-dashboard-icon is-complete"><i class="fa-solid fa-circle-check"></i></span>
+                <div><small>Completadas</small><strong>{{ completed_tasks }}</strong></div>
+            </article>
+            <article class="sprint-dashboard-kpi">
+                <span class="sprint-dashboard-icon is-start"><i class="fa-regular fa-calendar"></i></span>
+                <div><small>Fecha de inicio</small><strong>{{ sprint.startDate ? sprint.startDate|date('d/m/Y') : 'No definida' }}</strong></div>
+            </article>
+            <article class="sprint-dashboard-kpi">
+                <span class="sprint-dashboard-icon is-end"><i class="fa-solid fa-flag-checkered"></i></span>
+                <div><small>Fecha de cierre</small><strong>{{ sprint.endDate ? sprint.endDate|date('d/m/Y') : 'No definida' }}</strong></div>
+            </article>
+        </div>
+
+        <div class="sprint-dashboard-grid">
+            <article class="sprint-dashboard-card">
+                <div class="sprint-dashboard-card-heading">
+                    <div>
+                        <h2>Avance del sprint</h2>
+                        <p>Progreso calculado con el estado actual de sus tareas</p>
+                    </div>
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+                <div class="sprint-dashboard-progress">
+                    <div><span>Completadas</span><strong>{{ progress }}%</strong></div>
+                    <div class="sprint-dashboard-progress-track"><span style="width: {{ progress }}%"></span></div>
+                    <small>{{ completed_tasks }} de {{ tasks|length }} tareas completadas</small>
+                </div>
+
+                <div class="sprint-dashboard-status-breakdown">
+                    {% for status, count in task_status_counts %}
+                        <div class="sprint-dashboard-status-row">
+                            <div><span>{{ status }}</span><strong>{{ count }}</strong></div>
+                            <div class="sprint-dashboard-bar-track">
+                                <span class="{% if status == 'Completadas' %}is-complete{% elseif status == 'En progreso' %}is-progress{% elseif status == 'Otros estados' %}is-other{% endif %}" style="width: {{ max_task_status_count > 0 ? (count / max_task_status_count * 100) : 0 }}%"></span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {% if can_manage_records %}
+                    <a class="sprint-dashboard-edit" href="{{ path('app_sprint_edit', {id: sprint.id}) }}">
+                        <i class="fa-solid fa-pen-to-square"></i> Editar sprint
+                    </a>
+                {% endif %}
+            </article>
+
+            <article class="sprint-dashboard-card">
+                <div class="sprint-dashboard-card-heading">
+                    <div>
+                        <h2>Proyecto relacionado</h2>
+                        <p>Contexto del proyecto al que pertenece esta iteración</p>
+                    </div>
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div class="sprint-dashboard-project-overview">
+                    <span><i class="fa-solid fa-folder-open"></i></span>
+                    <div>
+                        <strong>{{ project.name }}</strong>
+                        <small>{{ project.client|default('Sin cliente definido') }}</small>
+                    </div>
+                </div>
+                <div class="sprint-dashboard-project-stats">
+                    <div><small>Sprints</small><strong>{{ project.sprints|length }}</strong></div>
+                    <div><small>Tareas</small><strong>{{ project.tasks|length }}</strong></div>
+                    <div><small>Integrantes</small><strong>{{ project.users|length }}</strong></div>
+                </div>
+                <a class="sprint-dashboard-project-button" href="{{ path('app_project_summary', {id: project.id}) }}">
+                    Abrir dashboard del proyecto <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="sprint-dashboard-card sprint-dashboard-tasks-card">
+                <div class="sprint-dashboard-card-heading">
+                    <div>
+                        <h2>Tareas del sprint</h2>
+                        <p>Actividades y responsables relacionados con {{ sprint.name }}</p>
+                    </div>
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                {% if tasks is not empty %}
+                    <div class="sprint-dashboard-task-list">
+                        {% for task in tasks %}
+                            <a class="sprint-dashboard-task" href="{{ path('app_task_dashboard', {id: task.id}) }}">
+                                <span class="sprint-dashboard-task-icon"><i class="fa-solid fa-check"></i></span>
+                                <span class="sprint-dashboard-task-info">
+                                    <strong>{{ task.title }}</strong>
+                                    <small>{{ task.assignedUser ? task.assignedUser.fullName|default(task.assignedUser.email) : 'Sin responsable' }}</small>
+                                </span>
+                                <span class="sprint-dashboard-task-status">{{ task.status }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="sprint-dashboard-empty">Aún no hay tareas asignadas a este sprint.</p>
+                {% endif %}
+            </article>
+        </div>
+    </section>
+{% endblock %}

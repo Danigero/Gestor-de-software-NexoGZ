@@ -3,12 +3,13 @@
 {% block title %}Añadir Miembro | Plataforma{% endblock %}
 
 {% block body %}
-<div class="container py-5" style="max-width: 600px;">
+<div class="container py-5 tpl-inline-1">
     <div class="card shadow-sm border-0 p-4">
         <h2 class="fw-bold mb-1">Incluir integrante</h2>
         <p class="text-muted mb-4">Proyecto: <span class="text-primary fw-semibold">{{ project.name }}</span></p>
 
         <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('add_project_member_' ~ project.id) }}">
             <div class="mb-3">
                 <label for="user_id" class="form-label fw-bold">Seleccionar usuario del sistema</label>
                 <select name="user_id" id="user_id" class="form-select" required>

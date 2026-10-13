@@ -3,9 +3,11 @@
 {% block title %}New Sprint{% endblock %}
 
 {% block body %}
-    <h1>Create new Sprint</h1>
+    <div class="sprint-form-page">
+        <h1>Crear Sprint</h1>
 
-    {{ include('sprint/_form.html.twig') }}
+        {{ include('sprint/_form.html.twig') }}
 
-    <a href="{{ path('app_sprint_index') }}">back to list</a>
+        <a href="{{ path('app_sprint_index') }}">Volver al listado</a>
+    </div>
 {% endblock %}

@@ -6,7 +6,7 @@
             font-synthesis: none; 
         }
         * { box-sizing: border-box; }
-        body { margin: 0; min-width: 320px; min-height: 100vh; background: #0f111a; color: #fff; }
+        body { margin: 0; min-width: 320px; min-height: 100vh; background: #fff; color: #111827; }
         
         .login-page {
             display: grid;
@@ -15,14 +15,14 @@
         }
 
         .login-brand-panel {
-            background: linear-gradient(135deg, #151725 0%, #1a1c2e 100%);
+            background: linear-gradient(135deg, #00529b 0%, #003f7d 100%);
             padding: 48px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             overflow: hidden;
-            border-right: 1px solid #242738;
+            border-right: 1px solid #1c68aa;
         }
 
         .brand-logo {
@@ -39,8 +39,8 @@
             display: inline-grid;
             place-items: center;
             border-radius: 9px 9px 9px 3px;
-            background: #7457ef;
-            color: white;
+            background: #e31837;
+            color: #ffd100;
             font-size: 18px;
             font-weight: 700;
             font-style: italic;
@@ -52,7 +52,7 @@
         }
 
         .login-message span {
-            color: #7457ef;
+            color: #ffd100;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.5px;
@@ -66,7 +66,7 @@
         }
 
         .login-message p {
-            color: #9296aa;
+            color: #d1d5db;
             font-size: 14px;
             line-height: 1.6;
             margin: 0 0 32px;
@@ -102,14 +102,14 @@
             font-weight: 700;
             color: #fff;
         }
-        .avatar.orange { background: #d88158; }
+        .avatar.orange { background: #e31837; }
 
         .login-form-wrap {
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 40px;
-            background: #151725;
+            background: #fff;
         }
 
         .login-form {
@@ -123,11 +123,12 @@
         .login-form h2 {
             margin: 0 0 6px;
             font-size: 24px;
+            color: #003f7d;
         }
 
         .login-form p {
             margin: 0;
-            color: #85899b;
+            color: #6b7280;
             font-size: 13px;
         }
 
@@ -140,7 +141,7 @@
         .login-field label {
             font-size: 12px;
             font-weight: 600;
-            color: #c5c8d6;
+            color: #374151;
         }
 
         .input-group {
@@ -151,24 +152,24 @@
 
         .input-group input {
             width: 100%;
-            background: #202231;
-            border: 1px solid #2c2f41;
+            background: #f5faff;
+            border: 1px solid #c9def0;
             border-radius: 8px;
             padding: 12px 14px;
-            color: #fff;
+            color: #111827;
             font-size: 14px;
             outline: none;
             transition: border-color 0.2s;
         }
 
         .input-group input:focus {
-            border-color: #7457ef;
+            border-color: #00529b;
         }
 
         .login-error {
             background: rgba(239, 68, 68, 0.1);
             border: 1px solid #ef4444;
-            color: #fca5a5;
+            color: #b91c1c;
             padding: 10px 14px;
             border-radius: 8px;
             font-size: 13px;
@@ -179,7 +180,7 @@
             align-items: center;
             justify-content: space-between;
             font-size: 12px;
-            color: #85899b;
+            color: #6b7280;
         }
 
         .login-options label {
@@ -192,14 +193,14 @@
         .login-options button {
             background: none;
             border: 0;
-            color: #947cff;
+            color: #00529b;
             cursor: pointer;
             padding: 0;
             font-size: 12px;
         }
 
         .login-submit {
-            background: #7457ef;
+            background: #00529b;
             color: #fff;
             border: 0;
             padding: 12px;
@@ -215,10 +216,29 @@
         }
 
         .login-submit:hover {
-            background: #6344e6;
+            background: #003f7d;
         }
 
         @media (max-width: 900px) {
             .login-page { grid-template-columns: 1fr; }
             .login-brand-panel { display: none; }
         }
+
+.tpl-inline-1 {
+    display: block !important;
+    font-size: 12px !important;
+}
+
+.tpl-inline-2 {
+    color: #85899b !important;
+    font-size: 10px !important;
+}
+
+.tpl-inline-3 {
+    color: #00529b !important;
+    font-size: 13px !important;
+}
+
+.tpl-inline-4 {
+    color: #fff !important;
+}

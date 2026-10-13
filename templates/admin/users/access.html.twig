@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Permisos de {{ managed_user.fullName }} | NexoGZ{% endblock %}
+
+{% block body %}
+    <section class="admin-users-page">
+        <header class="admin-users-header">
+            <div>
+                <a class="admin-users-back" href="{{ path('app_admin_users') }}">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a usuarios
+                </a>
+                <span class="admin-users-eyebrow">ACCESO Y ROL</span>
+                <h1>{{ managed_user.fullName|default(managed_user.email) }}</h1>
+                <p>{{ managed_user.email }}</p>
+            </div>
+        </header>
+
+        <div class="admin-access-card">
+            {{ form_start(form) }}
+                {{ form_row(form.role) }}
+                <fieldset class="admin-project-access">
+                    <legend>Proyectos autorizados</legend>
+                    <p>Los usuarios solo verán la información de los proyectos seleccionados y sus tareas, costos, requisitos y planes relacionados.</p>
+                    <div class="admin-project-options">
+                        {% for projectChoice in form.projects %}
+                            <div class="admin-project-option">
+                                {{ form_widget(projectChoice) }}
+                                {{ form_label(projectChoice) }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.projects) }}
+                </fieldset>
+                <div class="admin-access-note">
+                    Admin y auditor tienen acceso de lectura a todos los proyectos. El auditor no puede realizar cambios.
+                </div>
+                <button class="admin-user-save" type="submit">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar permisos
+                </button>
+            {{ form_end(form) }}
+        </div>
+    </section>
+{% endblock %}

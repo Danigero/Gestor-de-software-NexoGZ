@@ -13,6 +13,10 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    public const ROLE_ADMIN = 'ROLE_ADMIN';
+    public const ROLE_USER = 'ROLE_USER';
+    public const ROLE_AUDITOR = 'ROLE_AUDITOR';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -35,6 +39,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 255)]
     private ?string $full_name = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $profile_image_filename = null;
 
     #[ORM\Column]
     private ?\DateTime $created_at = null;
@@ -89,11 +96,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getRoles(): array
     {
-        $roles = $this->roles;
-        // guarantee every user at least has ROLE_USER
-        $roles[] = 'ROLE_USER';
+        $roles = $this->roles ?: [self::ROLE_USER];
 
         return array_unique($roles);
+    }
+
+    public function getPrimaryRole(): string
+    {
+        foreach ([self::ROLE_ADMIN, self::ROLE_AUDITOR, self::ROLE_USER] as $role) {
+            if (\in_array($role, $this->roles, true)) {
+                return $role;
+            }
+        }
+
+        return self::ROLE_USER;
     }
 
     /**
@@ -140,6 +156,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setFullName(string $full_name): static
     {
         $this->full_name = $full_name;
+
+        return $this;
+    }
+
+    public function getProfileImageFilename(): ?string
+    {
+        return $this->profile_image_filename;
+    }
+
+    public function setProfileImageFilename(?string $profile_image_filename): static
+    {
+        $this->profile_image_filename = $profile_image_filename;
 
         return $this;
     }

@@ -33,6 +33,19 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
+    /**
+     * @return User[]
+     */
+    public function findAllWithTeams(): array
+    {
+        return $this->createQueryBuilder('user')
+            ->leftJoin('user.teams', 'project')
+            ->addSelect('project')
+            ->orderBy('user.full_name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return User[] Returns an array of User objects
 //     */

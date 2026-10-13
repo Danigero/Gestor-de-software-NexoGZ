@@ -1,0 +1,147 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard: {{ task.title }} | NexoGZ{% endblock %}
+
+{% block body %}
+    <section class="task-dashboard">
+        <a class="task-dashboard-back" href="{{ path('app_task_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a tareas
+        </a>
+
+        {% for message in app.flashes('success') %}
+            <div class="task-dashboard-flash">{{ message }}</div>
+        {% endfor %}
+
+        <header class="task-dashboard-header">
+            <div>
+                {% if project %}
+                    <a class="task-dashboard-project-link" href="{{ path('app_project_summary', {id: project.id}) }}">
+                        <i class="fa-solid fa-folder-open"></i> {{ project.name }}
+                    </a>
+                {% else %}
+                    <span class="task-dashboard-project-link is-unassigned">
+                        <i class="fa-solid fa-folder-minus"></i> Sin proyecto asignado
+                    </span>
+                {% endif %}
+                <h1>{{ task.title }}</h1>
+                <p>{{ task.description|default('Esta tarea no tiene descripción.') }}</p>
+            </div>
+            {% set taskStatusClass = task.status|lower in ['completada', 'completado', 'done', 'completed', 'complete', 'finalizada', 'finalizado'] ? 'is-complete' : (task.status|lower in ['en proceso', 'en desarrollo', 'en revisión'] ? 'is-active' : '') %}
+            <span class="task-dashboard-status-badge {{ taskStatusClass }}">{{ task.status }}</span>
+        </header>
+
+        <div class="task-dashboard-grid">
+            <article class="task-dashboard-card task-dashboard-details">
+                <div class="task-dashboard-card-heading">
+                    <div>
+                        <h2>Información de la tarea</h2>
+                        <p>Detalles y asignación actual</p>
+                    </div>
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <dl class="task-dashboard-details-list">
+                    <div><dt>Prioridad</dt><dd>{{ task.priority|default('No definida') }}</dd></div>
+                    <div><dt>Categoría</dt><dd>{{ task.category|default('General') }}</dd></div>
+                    <div><dt>Fecha de entrega</dt><dd>{{ task.dueDate ? task.dueDate|date('d/m/Y') : 'Sin fecha definida' }}</dd></div>
+                    <div><dt>Creada</dt><dd>{{ task.createdAt ? task.createdAt|date('d/m/Y') : 'Sin fecha' }}</dd></div>
+                    <div><dt>Responsable</dt><dd>{{ task.assignedUser ? task.assignedUser.fullName|default(task.assignedUser.email) : 'Sin asignar' }}</dd></div>
+                    <div><dt>Sprint</dt><dd>{{ task.sprint ? task.sprint.name : 'Sin sprint asignado' }}</dd></div>
+                    <div><dt>Requerimiento</dt><dd>{{ task.requirement ? task.requirement.title : 'Sin requerimiento relacionado' }}</dd></div>
+                </dl>
+
+                <div class="task-dashboard-actions">
+                    <a class="task-dashboard-secondary" href="{{ path('app_task_show', {id: task.id}) }}">
+                        <i class="fa-solid fa-eye"></i> Ver detalle
+                    </a>
+                    {% if can_manage_tasks %}
+                        <a class="task-dashboard-secondary" href="{{ path('app_task_edit', {id: task.id}) }}">
+                            <i class="fa-solid fa-pen-to-square"></i> Editar tarea
+                        </a>
+                    {% endif %}
+                </div>
+            </article>
+
+            <article class="task-dashboard-card task-dashboard-status-card">
+                <div class="task-dashboard-card-heading">
+                    <div>
+                        <h2>Actualizar estado</h2>
+                        <p>Registra el avance actual de la tarea</p>
+                    </div>
+                    <i class="fa-solid fa-arrows-progress"></i>
+                </div>
+                {% if can_update_status %}
+                    <form method="post" action="{{ path('app_task_status', {id: task.id}) }}" class="task-dashboard-status-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('task_status_' ~ task.id) }}">
+                        <label for="task-dashboard-status">Estado</label>
+                        <select name="status" id="task-dashboard-status">
+                            {% for status in ['Pendiente', 'En proceso', 'En desarrollo', 'En revisión', 'Completada'] %}
+                                <option value="{{ status }}" {% if task.status == status %}selected{% endif %}>{{ status }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit"><i class="fa-solid fa-floppy-disk"></i> Guardar estado</button>
+                    </form>
+                {% else %}
+                    <div class="task-dashboard-readonly">
+                        <i class="fa-solid fa-lock"></i>
+                        Solo el administrador o la persona asignada puede actualizar el estado.
+                    </div>
+                {% endif %}
+            </article>
+
+            <article class="task-dashboard-card task-dashboard-project-card">
+                <div class="task-dashboard-card-heading">
+                    <div>
+                        <h2>Proyecto relacionado</h2>
+                        <p>Contexto del proyecto al que pertenece esta tarea</p>
+                    </div>
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                {% if project %}
+                    <div class="task-dashboard-project-overview">
+                        <span class="task-dashboard-project-icon"><i class="fa-solid fa-folder-open"></i></span>
+                        <div>
+                            <strong>{{ project.name }}</strong>
+                            <small>{{ project.client|default('Sin cliente definido') }}</small>
+                        </div>
+                    </div>
+                    <div class="task-dashboard-project-stats">
+                        <div><small>Tareas del proyecto</small><strong>{{ project_task_count }}</strong></div>
+                        <div><small>Completadas</small><strong>{{ completed_related_tasks }}</strong></div>
+                        <div><small>Integrantes</small><strong>{{ project.users|length }}</strong></div>
+                    </div>
+                    <a class="task-dashboard-project-button" href="{{ path('app_project_summary', {id: project.id}) }}">
+                        Abrir dashboard del proyecto <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                {% else %}
+                    <p class="task-dashboard-empty">Esta tarea aún no está vinculada a un proyecto.</p>
+                {% endif %}
+            </article>
+
+            <article class="task-dashboard-card task-dashboard-related-card">
+                <div class="task-dashboard-card-heading">
+                    <div>
+                        <h2>Otras tareas del proyecto</h2>
+                        <p>Trabajo relacionado dentro del mismo proyecto</p>
+                    </div>
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                {% if related_tasks is not empty %}
+                    <div class="task-dashboard-related-list">
+                        {% for related_task in related_tasks %}
+                            <a href="{{ path('app_task_dashboard', {id: related_task.id}) }}" class="task-dashboard-related-item">
+                                <span>
+                                    <strong>{{ related_task.title }}</strong>
+                                    <small>{{ related_task.assignedUser ? related_task.assignedUser.fullName|default(related_task.assignedUser.email) : 'Sin responsable' }}</small>
+                                </span>
+                                <span class="task-dashboard-related-status">{{ related_task.status }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="task-dashboard-empty">No hay otras tareas vinculadas a este proyecto.</p>
+                {% endif %}
+            </article>
+        </div>
+    </section>
+{% endblock %}

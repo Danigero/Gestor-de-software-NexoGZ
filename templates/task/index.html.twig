@@ -4,8 +4,7 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('styles/task.css') }}">
+
 {% endblock %}
 
 {% block body %}
@@ -14,31 +13,33 @@
             <h1>Tareas</h1>
             <p>Gestión y listado general de tareas asignadas.</p>
         </div>
+        {% if can_manage_tasks %}
         <div>
             <a href="{{ path('app_task_new') }}" class="btn-primary-atlas">
                 <i class="fa-solid fa-plus"></i> Crear Tarea
             </a>
         </div>
+        {% endif %}
     </div>
 
     <!-- Barra de Filtros con los 5 estados -->
-    <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
-        <a href="{{ path('app_task_index') }}" class="btn-secondary-atlas" style="{{ current_status is null ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+    <div class="task-status-filters">
+        <a href="{{ path('app_task_index') }}" class="btn-secondary-atlas {{ current_status is null ? 'filter-active' : '' }}">
             Todas
         </a>
-        <a href="{{ path('app_task_index', {'status': 'Pendiente'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'Pendiente' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+        <a href="{{ path('app_task_index', {'status': 'Pendiente'}) }}" class="btn-secondary-atlas {{ current_status == 'Pendiente' ? 'filter-active' : '' }}">
             Pendiente
         </a>
-        <a href="{{ path('app_task_index', {'status': 'En proceso'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'En proceso' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+        <a href="{{ path('app_task_index', {'status': 'En proceso'}) }}" class="btn-secondary-atlas {{ current_status == 'En proceso' ? 'filter-active' : '' }}">
             En proceso
         </a>
-        <a href="{{ path('app_task_index', {'status': 'En desarrollo'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'En desarrollo' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+        <a href="{{ path('app_task_index', {'status': 'En desarrollo'}) }}" class="btn-secondary-atlas {{ current_status == 'En desarrollo' ? 'filter-active' : '' }}">
             En desarrollo
         </a>
-        <a href="{{ path('app_task_index', {'status': 'En revisión'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'En revisión' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+        <a href="{{ path('app_task_index', {'status': 'En revisión'}) }}" class="btn-secondary-atlas {{ current_status == 'En revisión' ? 'filter-active' : '' }}">
             En revisión
         </a>
-        <a href="{{ path('app_task_index', {'status': 'Completada'}) }}" class="btn-secondary-atlas" style="{{ current_status == 'Completada' ? 'background: #7457ef; color: #fff; border-color: #7457ef;' : '' }}">
+        <a href="{{ path('app_task_index', {'status': 'Completada'}) }}" class="btn-secondary-atlas {{ current_status == 'Completada' ? 'filter-active' : '' }}">
             Completada
         </a>
     </div>
@@ -87,22 +88,25 @@
                             <span class="badge badge-warning">{{ task.status }}</span>
                         {% endif %}
                     </td>
-                    <td style="font-size: 12px; color: #6b7280;">
+                    <td class="tpl-inline-3">
                         {{ task.dueDate ? task.dueDate|date('Y-m-d') : '' }}
                     </td>
-                    <td style="font-size: 12px; color: #6b7280;">
+                    <td class="tpl-inline-3">
                         {{ task.createdAt ? task.createdAt|date('Y-m-d H:i:s') : '' }}
                     </td>
                     <td>
                         <div class="action-links">
                             <a href="{{ path('app_task_show', {'id': task.id}) }}" title="Ver"><i class="fa-solid fa-eye"></i></a>
-                            <a href="{{ path('app_task_edit', {'id': task.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                            <a href="{{ path('app_task_dashboard', {'id': task.id}) }}" title="Dashboard de tarea" aria-label="Dashboard de tarea"><i class="fa-solid fa-chart-line"></i></a>
+                            {% if can_manage_tasks %}
+                                <a href="{{ path('app_task_edit', {'id': task.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                            {% endif %}
                         </div>
                     </td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="9" style="text-align: center; padding: 40px; color: #6b7280;">
+                    <td colspan="9" class="tpl-inline-4">
                         No records found
                     </td>
                 </tr>

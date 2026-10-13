@@ -4,12 +4,6 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('styles/login.css') }}">
-    
 {% endblock %}
 
 {% block body %}
@@ -31,8 +25,8 @@
                 <div class="quote-author">
                     <span class="avatar orange">MC</span>
                     <div>
-                        <strong style="display:block; font-size:12px;">María Cruz</strong>
-                        <small style="color:#85899b; font-size:10px;">Product Designer · Nova Studio</small>
+                        <strong class="tpl-inline-1">María Cruz</strong>
+                        <small class="tpl-inline-2">Product Designer · Nova Studio</small>
                     </div>
                 </div>
             </div>
@@ -56,8 +50,8 @@
 
             {# Usuario conectado previa sesión #}
             {% if app.user %}
-                <div style="color: #947cff; font-size: 13px;">
-                    Conectado como {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}" style="color: #fff;">Cerrar sesión</a>
+                <div class="tpl-inline-3">
+                    Conectado como {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}" class="tpl-inline-4">Cerrar sesión</a>
                 </div>
             {% endif %}
 

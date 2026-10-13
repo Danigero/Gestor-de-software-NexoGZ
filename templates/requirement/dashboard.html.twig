@@ -1,0 +1,129 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard: {{ requirement.title }} | NexoGZ{% endblock %}
+
+{% block body %}
+    {% set progress = tasks|length > 0 ? (completed_tasks / tasks|length * 100)|round : 0 %}
+    {% set priorityClass = requirement.priority|lower == 'alta' ? 'is-high' : (requirement.priority|lower == 'media' ? 'is-medium' : 'is-normal') %}
+
+    <section class="requirement-dashboard">
+        <a class="requirement-dashboard-back" href="{{ path('app_requirement_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a requerimientos
+        </a>
+
+        <header class="requirement-dashboard-header">
+            <div>
+                <a class="requirement-dashboard-project-link" href="{{ path('app_project_summary', {id: project.id}) }}">
+                    <i class="fa-solid fa-folder-open"></i> {{ project.name }}
+                </a>
+                <span class="requirement-dashboard-eyebrow">DASHBOARD DEL REQUERIMIENTO</span>
+                <h1>{{ requirement.title }}</h1>
+                <p>{{ requirement.description|default('Este requerimiento no tiene una descripción registrada.') }}</p>
+            </div>
+            <span class="requirement-dashboard-priority {{ priorityClass }}">{{ requirement.priority }}</span>
+        </header>
+
+        <div class="requirement-dashboard-kpis">
+            <article class="requirement-dashboard-kpi">
+                <span class="requirement-dashboard-icon"><i class="fa-solid fa-list-check"></i></span>
+                <div><small>Tareas relacionadas</small><strong>{{ tasks|length }}</strong></div>
+            </article>
+            <article class="requirement-dashboard-kpi">
+                <span class="requirement-dashboard-icon is-complete"><i class="fa-solid fa-circle-check"></i></span>
+                <div><small>Tareas completadas</small><strong>{{ completed_tasks }}</strong></div>
+            </article>
+            <article class="requirement-dashboard-kpi">
+                <span class="requirement-dashboard-icon is-type"><i class="fa-solid fa-tag"></i></span>
+                <div><small>Tipo</small><strong>{{ requirement.type }}</strong></div>
+            </article>
+            <article class="requirement-dashboard-kpi">
+                <span class="requirement-dashboard-icon is-date"><i class="fa-regular fa-calendar"></i></span>
+                <div><small>Fecha de registro</small><strong>{{ requirement.createdAt ? requirement.createdAt|date('d/m/Y') : 'Sin fecha' }}</strong></div>
+            </article>
+        </div>
+
+        <div class="requirement-dashboard-grid">
+            <article class="requirement-dashboard-card">
+                <div class="requirement-dashboard-card-heading">
+                    <div>
+                        <h2>Avance relacionado</h2>
+                        <p>Progreso de las tareas vinculadas a este requerimiento</p>
+                    </div>
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+                <div class="requirement-dashboard-progress">
+                    <div class="requirement-dashboard-progress-label">
+                        <span>Completadas</span>
+                        <strong>{{ progress }}%</strong>
+                    </div>
+                    <div class="requirement-dashboard-progress-track">
+                        <span style="width: {{ progress }}%"></span>
+                    </div>
+                    <small>{{ completed_tasks }} de {{ tasks|length }} tareas completadas</small>
+                </div>
+                <dl class="requirement-dashboard-details">
+                    <div><dt>Proyecto</dt><dd>{{ project.name }}</dd></div>
+                    <div><dt>Cliente</dt><dd>{{ project.client|default('Sin cliente definido') }}</dd></div>
+                    <div><dt>Prioridad</dt><dd>{{ requirement.priority }}</dd></div>
+                    <div><dt>Tipo</dt><dd>{{ requirement.type }}</dd></div>
+                </dl>
+                {% if can_manage_records %}
+                    <a class="requirement-dashboard-edit" href="{{ path('app_requirement_edit', {id: requirement.id}) }}">
+                        <i class="fa-solid fa-pen-to-square"></i> Editar requerimiento
+                    </a>
+                {% endif %}
+            </article>
+
+            <article class="requirement-dashboard-card">
+                <div class="requirement-dashboard-card-heading">
+                    <div>
+                        <h2>Proyecto relacionado</h2>
+                        <p>Contexto general del proyecto</p>
+                    </div>
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div class="requirement-dashboard-project-overview">
+                    <span><i class="fa-solid fa-folder-open"></i></span>
+                    <div>
+                        <strong>{{ project.name }}</strong>
+                        <small>{{ project.status|default('Estado no definido') }}</small>
+                    </div>
+                </div>
+                <div class="requirement-dashboard-project-stats">
+                    <div><small>Requerimientos</small><strong>{{ project.requirements|length }}</strong></div>
+                    <div><small>Tareas</small><strong>{{ project.tasks|length }}</strong></div>
+                    <div><small>Integrantes</small><strong>{{ project.users|length }}</strong></div>
+                </div>
+                <a class="requirement-dashboard-project-button" href="{{ path('app_project_summary', {id: project.id}) }}">
+                    Abrir dashboard del proyecto <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+
+            <article class="requirement-dashboard-card requirement-dashboard-tasks-card">
+                <div class="requirement-dashboard-card-heading">
+                    <div>
+                        <h2>Tareas vinculadas</h2>
+                        <p>Trabajo asociado a este requerimiento</p>
+                    </div>
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                {% if tasks is not empty %}
+                    <div class="requirement-dashboard-task-list">
+                        {% for task in tasks %}
+                            <a class="requirement-dashboard-task" href="{{ path('app_task_dashboard', {id: task.id}) }}">
+                                <span class="requirement-dashboard-task-icon"><i class="fa-solid fa-check"></i></span>
+                                <span class="requirement-dashboard-task-info">
+                                    <strong>{{ task.title }}</strong>
+                                    <small>{{ task.assignedUser ? task.assignedUser.fullName|default(task.assignedUser.email) : 'Sin responsable' }}</small>
+                                </span>
+                                <span class="requirement-dashboard-task-status">{{ task.status }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="requirement-dashboard-empty">Aún no hay tareas relacionadas con este requerimiento.</p>
+                {% endif %}
+            </article>
+        </div>
+    </section>
+{% endblock %}

@@ -1,4 +1,13 @@
 {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
-{{ form_end(form) }}
+    {{ form_errors(form) }}
+    {{ form_row(form.concept) }}
+    {{ form_row(form.category) }}
+    {{ form_row(form.amount) }}
+    {{ form_row(form.date) }}
+    {{ form_row(form.project) }}
+    {{ form_rest(form) }}
+    <div class="expense-form-actions">
+        <button class="btn-primary-atlas"><i class="fa-solid fa-floppy-disk"></i> {{ button_label|default('Guardar gasto') }}</button>
+        <a href="{{ path('app_expense_index') }}">Cancelar</a>
+    </div>
+{{ form_end(form, {render_rest: false}) }}

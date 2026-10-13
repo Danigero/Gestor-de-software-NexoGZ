@@ -111,14 +111,14 @@ class Requirement
         return $this;
     }
 
-    public function getProjectId(): ?project
+    public function getProjectId(): ?Project
     {
-        return $this->project_id;
+        return $this->project;
     }
 
-    public function setProjectId(?project $project_id): static
+    public function setProjectId(?Project $project): static
     {
-        $this->project_id = $project_id;
+        $this->project = $project;
 
         return $this;
     }

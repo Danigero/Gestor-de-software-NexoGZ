@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajustes de usuario | NexoGZ{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <section class="profile-settings">
+        <header class="profile-settings-header">
+            <div>
+                <span class="profile-settings-eyebrow">CUENTA</span>
+                <h1>Ajustes de usuario</h1>
+                <p>Actualiza tu información personal, foto y contraseña.</p>
+            </div>
+        </header>
+
+        {% for message in app.flashes('success') %}
+            <div class="profile-flash">{{ message }}</div>
+        {% endfor %}
+
+        <div class="profile-settings-card">
+            <div class="profile-preview">
+                {% if user.profileImageFilename %}
+                    <img src="{{ asset('uploads/profile/' ~ user.profileImageFilename) }}" alt="Foto de perfil de {{ user.fullName }}">
+                {% else %}
+                    <span>{{ user.fullName|default(user.userIdentifier)|slice(0, 2)|upper }}</span>
+                {% endif %}
+                <div>
+                    <strong>{{ user.fullName }}</strong>
+                    <span>{{ user.email }}</span>
+                </div>
+            </div>
+
+            {{ form_start(form, {attr: {class: 'profile-form', enctype: 'multipart/form-data'}}) }}
+                {{ form_errors(form) }}
+                <div class="profile-form-grid">
+                    {{ form_row(form.fullName) }}
+                    {{ form_row(form.email) }}
+                    <div class="profile-form-wide">{{ form_row(form.profileImage) }}</div>
+                    <div class="profile-form-wide profile-password-section">
+                        <h2>Seguridad</h2>
+                        <p>Confirma tu contraseña actual para cambiar el correo o definir una contraseña nueva.</p>
+                    </div>
+                    {{ form_row(form.currentPassword) }}
+                    {{ form_row(form.newPassword.first) }}
+                    {{ form_row(form.newPassword.second) }}
+                    {{ form_errors(form.newPassword) }}
+                </div>
+                <div class="profile-form-actions">
+                    <button class="profile-save-button" type="submit">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar cambios
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </section>
+{% endblock %}
