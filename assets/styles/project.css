@@ -993,3 +993,89 @@ h1.h3 {
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 768px) {
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .page-title,
+    .page-title h1,
+    .page-title p {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .card-table {
+        overflow-x: auto;
+    }
+
+    .card-table > table {
+        min-width: 680px;
+    }
+
+    .card-header,
+    .card-body {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .project-data-kpis {
+        grid-template-columns: 1fr;
+    }
+
+    .project-data-kpi {
+        padding: 12px;
+    }
+
+    .project-data-card,
+    .project-create-card-body,
+    .card-body {
+        padding: 16px !important;
+    }
+
+    .project-data-bar-label,
+    .project-budget-progress > div:first-child,
+    .project-expense-category > div:first-child {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 560px) {
+    .project-dashboard-container > .d-flex.justify-content-between.align-items-start {
+        align-items: flex-start !important;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .project-dashboard-container > .d-flex.justify-content-between.align-items-start > .d-flex {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px !important;
+    }
+
+    .hito-banner-card > .d-flex {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        gap: 16px;
+    }
+
+    .hito-banner-card .d-flex.align-items-center.gap-3 {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hito-banner-card .d-flex.align-items-center.gap-3 > div:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .hito-banner-card .d-flex.align-items-center.gap-4 {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

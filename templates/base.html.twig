@@ -45,10 +45,10 @@
     {# 🟢 SI HAY SESIÓN ACTIVA: Renderizar Sidebar y Topbar #}
     {% if app.user %}
         <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="app-sidebar" aria-hidden="false">
             <div class="sidebar-main">
                 <div class="brand">
-                    <span class="brand-mark">n</span>
+                    <span class="brand-mark"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
                     <span>NexoGZ</span>
                 </div>
 
@@ -122,9 +122,17 @@
                 </div>
             </div>
         </aside>
+        <button class="sidebar-backdrop" type="button" aria-label="Cerrar menú" data-sidebar-close hidden></button>
 
         <!-- Área Principal -->
         <div class="main-wrapper">
+            <div class="mobile-menu-bar">
+                <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar" data-sidebar-toggle>
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    <span>Menú</span>
+                </button>
+                <span class="mobile-menu-brand"><i class="fa-solid fa-robot" aria-hidden="true"></i> NexoGZ</span>
+            </div>
             {% if currentRoute == 'app_project_index' %}
                 <header class="topbar">
                     <form class="search-box" action="{{ path('app_project_index') }}" method="get" role="search" data-project-search>

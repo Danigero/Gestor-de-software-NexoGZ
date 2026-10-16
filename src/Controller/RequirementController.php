@@ -54,7 +54,7 @@ final class RequirementController extends AbstractController
     #[Route('/{id}/dashboard', name: 'app_requirement_dashboard', methods: ['GET'])]
     public function dashboard(Requirement $requirement, ProjectAccess $projectAccess): Response
     {
-        $project = $requirement->getProjectId();
+        $project = $requirement->getProject();
         if ($project === null) {
             throw $this->createNotFoundException();
         }
@@ -89,7 +89,7 @@ final class RequirementController extends AbstractController
     #[Route('/{id}', name: 'app_requirement_show', methods: ['GET'])]
     public function show(Requirement $requirement, ProjectAccess $projectAccess): Response
     {
-        $project = $requirement->getProjectId();
+        $project = $requirement->getProject();
         if ($project === null) {
             throw $this->createNotFoundException();
         }

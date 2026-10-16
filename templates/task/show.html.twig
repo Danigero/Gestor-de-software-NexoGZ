@@ -1,54 +1,115 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Task{% endblock %}
+{% block title %}{{ task.title }} | Tarea{% endblock %}
 
 {% block body %}
-    <h1>Task</h1>
+    {% set taskStatus = task.status|lower %}
+    {% set taskStatusClass = taskStatus in ['completada', 'completado', 'done', 'completed', 'finalizada', 'finalizado'] ? 'is-complete' : (taskStatus in ['en proceso', 'en progreso', 'en desarrollo', 'in progress'] ? 'is-active' : '') %}
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ task.id }}</td>
-            </tr>
-            <tr>
-                <th>Title</th>
-                <td>{{ task.title }}</td>
-            </tr>
-            <tr>
-                <th>Description</th>
-                <td>{{ task.description }}</td>
-            </tr>
-            <tr>
-                <th>Category</th>
-                <td>{{ task.category }}</td>
-            </tr>
-            <tr>
-                <th>Priority</th>
-                <td>{{ task.priority }}</td>
-            </tr>
-            <tr>
-                <th>Status</th>
-                <td>{{ task.status }}</td>
-            </tr>
-            <tr>
-                <th>Due_date</th>
-                <td>{{ task.dueDate ? task.dueDate|date('Y-m-d') : '' }}</td>
-            </tr>
-            <tr>
-                <th>Created_at</th>
-                <td>{{ task.createdAt ? task.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <section class="task-detail">
+        <a class="task-detail-back" href="{{ path('app_task_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a tareas
+        </a>
 
-    <a href="{{ path('app_task_index') }}">back to list</a>
+        <header class="task-detail-header">
+            <div class="task-detail-heading">
+                <span class="task-detail-eyebrow">DETALLE DE TAREA · #{{ task.id }}</span>
+                <h1>{{ task.title }}</h1>
+                <div class="task-detail-tags">
+                    <span class="task-detail-status {{ taskStatusClass }}">{{ task.status }}</span>
+                    {% if task.category %}
+                        <span class="task-detail-tag"><i class="fa-solid fa-layer-group"></i> {{ task.category }}</span>
+                    {% endif %}
+                    {% if task.priority %}
+                        <span class="task-detail-tag"><i class="fa-solid fa-flag"></i> Prioridad {{ task.priority }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="task-detail-header-actions">
+                <a class="task-detail-button task-detail-button-primary" href="{{ path('app_task_dashboard', {id: task.id}) }}">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard y estado
+                </a>
+                {% if can_manage_tasks %}
+                    <a class="task-detail-button task-detail-button-secondary" href="{{ path('app_task_edit', {id: task.id}) }}">
+                        <i class="fa-solid fa-pen-to-square"></i> Editar
+                    </a>
+                {% endif %}
+            </div>
+        </header>
 
-    <a href="{{ path('app_task_dashboard', {id: task.id}) }}">Dashboard y estado de la tarea</a>
+        <div class="task-detail-grid">
+            <article class="task-detail-card task-detail-description">
+                <div class="task-detail-card-heading">
+                    <div>
+                        <h2>Descripción</h2>
+                        <p>Información registrada para esta tarea</p>
+                    </div>
+                    <i class="fa-solid fa-align-left"></i>
+                </div>
+                <p class="task-detail-description-text">{{ task.description|default('No se ha agregado una descripción.') }}</p>
+            </article>
 
-    {% if can_manage_tasks %}
-        <a href="{{ path('app_task_edit', {'id': task.id}) }}">Editar</a>
-        {{ include('task/_delete_form.html.twig') }}
-    {% endif %}
+            <article class="task-detail-card">
+                <div class="task-detail-card-heading">
+                    <div>
+                        <h2>Fechas</h2>
+                        <p>Planificación de la tarea</p>
+                    </div>
+                    <i class="fa-regular fa-calendar"></i>
+                </div>
+                <dl class="task-detail-meta">
+                    <div>
+                        <dt>Fecha límite</dt>
+                        <dd>{{ task.dueDate ? task.dueDate|date('d/m/Y') : 'Sin fecha definida' }}</dd>
+                    </div>
+                    <div>
+                        <dt>Creada el</dt>
+                        <dd>{{ task.createdAt ? task.createdAt|date('d/m/Y H:i') : 'No disponible' }}</dd>
+                    </div>
+                </dl>
+            </article>
 
+            <article class="task-detail-card">
+                <div class="task-detail-card-heading">
+                    <div>
+                        <h2>Asignación</h2>
+                        <p>Proyecto, sprint y responsable</p>
+                    </div>
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <dl class="task-detail-meta">
+                    <div>
+                        <dt>Proyecto</dt>
+                        <dd>
+                            {% if task.project %}
+                                <a href="{{ path('app_project_summary', {id: task.project.id}) }}">{{ task.project.name }}</a>
+                            {% else %}
+                                Sin proyecto
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Sprint</dt>
+                        <dd>
+                            {% if task.sprint %}
+                                <a href="{{ path('app_sprint_dashboard', {id: task.sprint.id}) }}">{{ task.sprint.name }}</a>
+                            {% else %}
+                                Sin sprint
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Responsable</dt>
+                        <dd>{{ task.assignedUser ? task.assignedUser.fullName|default(task.assignedUser.email) : 'Sin responsable' }}</dd>
+                    </div>
+                </dl>
+            </article>
+        </div>
+
+        {% if can_manage_tasks %}
+            <div class="task-detail-delete">
+                {{ include('task/_delete_form.html.twig') }}
+            </div>
+        {% endif %}
+    </section>
 {% endblock %}

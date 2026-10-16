@@ -42,8 +42,14 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
 }
 
+.admin-users-table-wrap {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
 .admin-users-table {
     width: 100%;
+    min-width: 650px;
     border-collapse: collapse;
 }
 
@@ -377,5 +383,110 @@
 
     .admin-project-options {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-users-page,
+    .admin-access-card {
+        min-width: 0;
+    }
+
+    .admin-access-card {
+        padding: 18px;
+    }
+
+    .admin-user-create,
+    .admin-user-save,
+    .admin-user-cancel {
+        min-height: 44px;
+    }
+
+    .admin-users-table th,
+    .admin-users-table td {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .admin-access-card {
+        padding: 14px;
+    }
+
+    .admin-users-header h1 {
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+}
+.admin-account-locked {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    background: #fff1f2;
+    color: #7f1d1d;
+}
+
+.admin-account-locked strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.admin-account-locked p {
+    margin: 0;
+}
+
+.admin-account-state {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-account-state.is-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.admin-account-state.is-locked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.admin-user-unlock {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #991b1b;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-user-unlock:hover {
+    background: #7f1d1d;
+}
+
+@media (max-width: 600px) {
+    .admin-account-locked {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-user-unlock {
+        justify-content: center;
+        width: 100%;
     }
 }

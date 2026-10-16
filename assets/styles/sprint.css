@@ -955,3 +955,68 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 768px) {
+    .sprint-dashboard-header {
+        flex-direction: column;
+    }
+
+    .timeline-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-stats > div {
+        min-width: 0;
+        border-right: 0;
+        border-bottom: 1px solid #ececef;
+    }
+
+    .timeline-stats > div:last-child {
+        border-bottom: 0;
+    }
+
+    .gantt-card {
+        overflow-x: auto;
+    }
+
+    .gantt-head,
+    .gantt-row {
+        min-width: 680px;
+    }
+
+    .card-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .sprint-form-page,
+    .sprint-form-page form {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .sprint-form-page form {
+        padding: 16px;
+    }
+
+    .sprint-dashboard-card {
+        padding: 16px;
+    }
+
+    .sprint-dashboard-progress > div:first-child,
+    .sprint-dashboard-status-row > div:first-child {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    .sprint-dashboard-task {
+        align-items: flex-start;
+    }
+
+    .sprint-dashboard-task-info {
+        overflow-wrap: anywhere;
+    }
+}

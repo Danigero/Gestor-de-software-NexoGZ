@@ -1,39 +1,65 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}SlaPlan{% endblock %}
+{% block title %}{{ sla_plan.name }} | Plan SLA{% endblock %}
 
 {% block body %}
-    <h1>SlaPlan</h1>
+    <section class="sla-detail">
+        <a class="sla-detail-back" href="{{ path('app_sla_plan_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a planes SLA
+        </a>
+        <header class="sla-detail-header">
+            <div>
+                <span class="sla-eyebrow">DETALLE DEL PLAN · SLA-{{ '%03d'|format(sla_plan.id) }}</span>
+                <h1>{{ sla_plan.name }}</h1>
+                <p>Acuerdo de servicio y mantenimiento registrados.</p>
+            </div>
+            {% if can_manage_records %}
+                <a class="sla-detail-edit" href="{{ path('app_sla_plan_edit', {id: sla_plan.id}) }}">
+                    <i class="fa-solid fa-pen-to-square"></i> Editar plan
+                </a>
+            {% endif %}
+        </header>
 
-    <table class="sla-detail-table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ sla_plan.id }}</td>
-            </tr>
-            <tr>
-                <th>Name</th>
-                <td>{{ sla_plan.name }}</td>
-            </tr>
-            <tr>
-                <th>Service_level_agreement</th>
-                <td>{{ sla_plan.serviceLevelAgreement }}</td>
-            </tr>
-            <tr>
-                <th>Maintenance_matrix</th>
-                <td>{{ sla_plan.maintenanceMatrix }}</td>
-            </tr>
-            <tr>
-                <th>Created_at</th>
-                <td>{{ sla_plan.createdAt ? sla_plan.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_sla_plan_index') }}">back to list</a>
-
-    {% if can_manage_records %}
-        <a href="{{ path('app_sla_plan_edit', {'id': sla_plan.id}) }}">edit</a>
-        {{ include('sla_plan/_delete_form.html.twig') }}
-    {% endif %}
+        <div class="sla-detail-grid">
+            <article class="sla-detail-card">
+                <div class="sla-detail-card-heading">
+                    <div><h2>Acuerdo de nivel de servicio</h2><p>Términos registrados para el servicio</p></div>
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <p class="sla-detail-content">{{ sla_plan.serviceLevelAgreement }}</p>
+            </article>
+            <article class="sla-detail-card">
+                <div class="sla-detail-card-heading">
+                    <div><h2>Matriz de mantenimiento</h2><p>Políticas y actividades de mantenimiento</p></div>
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <p class="sla-detail-content">{{ sla_plan.maintenanceMatrix|default('No se ha registrado una matriz de mantenimiento.') }}</p>
+            </article>
+            <article class="sla-detail-card">
+                <div class="sla-detail-card-heading">
+                    <div><h2>Información del plan</h2><p>Datos asociados al registro</p></div>
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <dl class="sla-detail-meta">
+                    <div><dt>Identificador</dt><dd>SLA-{{ '%03d'|format(sla_plan.id) }}</dd></div>
+                    <div><dt>Fecha de registro</dt><dd>{{ sla_plan.createdAt ? sla_plan.createdAt|date('d/m/Y H:i') : 'No disponible' }}</dd></div>
+                    <div>
+                        <dt>Proyecto</dt>
+                        <dd>
+                            {% if sla_plan.project %}
+                                <a href="{{ path('app_project_summary', {id: sla_plan.project.id}) }}">{{ sla_plan.project.name }}</a>
+                            {% else %}
+                                General
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+            </article>
+        </div>
+        {% if can_manage_records %}
+            <div class="sla-detail-delete">
+                {{ include('sla_plan/_delete_form.html.twig') }}
+            </div>
+        {% endif %}
+    </section>
 {% endblock %}

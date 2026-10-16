@@ -537,6 +537,11 @@
     text-align: center;
 }
 
+.card-table {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
 .expense-dashboard {
     width: min(100%, 1200px);
     margin: 0 auto;
@@ -1073,5 +1078,75 @@
 
     .expense-dashboard-project-details {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .module-page,
+    .expense-dashboard,
+    .expense-form-page {
+        min-width: 0;
+    }
+
+    .module-page .page-header,
+    .module-page .header-actions,
+    .card-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .module-page .header-actions {
+        width: 100%;
+    }
+
+    .module-page .header-actions > a,
+    .module-page .header-actions > button {
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    .card-table > table {
+        min-width: 600px;
+    }
+
+    .expense-table-scroll,
+    .expense-dashboard-table-wrap {
+        max-width: 100%;
+        overscroll-behavior-x: contain;
+    }
+
+    .expense-form-card {
+        padding: 18px;
+    }
+
+    .expense-form-actions > a,
+    .expense-form-actions > button,
+    .expense-delete-button {
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .expense-form-actions .btn-primary-atlas {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 400px) {
+    .expense-dashboard-related-counts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .expense-dashboard-card,
+    .distribution-card {
+        padding: 14px;
+    }
+
+    .card-table-header {
+        padding: 16px;
+    }
+
+    .expense-form-card {
+        padding: 14px;
     }
 }

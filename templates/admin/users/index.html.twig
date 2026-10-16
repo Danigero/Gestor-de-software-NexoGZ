@@ -26,6 +26,7 @@
                     <tr>
                         <th>Usuario</th>
                         <th>Rol</th>
+                        <th>Estado de acceso</th>
                         <th>Proyectos autorizados</th>
                         <th></th>
                     </tr>
@@ -48,6 +49,11 @@
                                 </span>
                             </td>
                             <td>
+                                <span class="admin-account-state {{ managed_user.loginLocked ? 'is-locked' : 'is-active' }}">
+                                    {{ managed_user.loginLocked ? 'Bloqueada' : 'Activa' }}
+                                </span>
+                            </td>
+                            <td>
                                 {% if managed_user.primaryRole == 'ROLE_ADMIN' or managed_user.primaryRole == 'ROLE_AUDITOR' %}
                                     Todos los proyectos
                                 {% elseif managed_user.teams is not empty %}
@@ -63,7 +69,7 @@
                             </td>
                         </tr>
                     {% else %}
-                        <tr><td colspan="4" class="admin-users-empty">No hay usuarios registrados.</td></tr>
+                        <tr><td colspan="5" class="admin-users-empty">No hay usuarios registrados.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>

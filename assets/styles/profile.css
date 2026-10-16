@@ -1,4 +1,5 @@
 .profile-settings {
+    width: 100%;
     max-width: 920px;
     margin: 0 auto;
 }
@@ -27,6 +28,7 @@
 }
 
 .profile-settings-card {
+    min-width: 0;
     padding: 26px;
     border: 1px solid #e5e7eb;
     border-radius: 14px;
@@ -72,6 +74,7 @@
 .profile-preview div span {
     color: #6b7280;
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .profile-form-grid {
@@ -98,7 +101,7 @@
 
 .profile-form input:not([type="file"]) {
     width: 100%;
-    min-height: 42px;
+    min-height: 44px;
     padding: 9px 12px;
     border: 1px solid #d1d5db;
     border-radius: 8px;
@@ -115,6 +118,7 @@
 .profile-form input[type="file"] {
     display: block;
     width: 100%;
+    max-width: 100%;
     color: #4b5563;
     font-size: 13px;
 }
@@ -192,5 +196,33 @@
     .profile-form-grid {
         grid-template-columns: 1fr;
         gap: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .profile-settings-card {
+        padding: 14px;
+    }
+
+    .profile-preview {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .profile-preview img,
+    .profile-preview > span {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+
+    .profile-form-actions {
+        justify-content: stretch;
+    }
+
+    .profile-save-button {
+        min-height: 44px;
+        justify-content: center;
+        width: 100%;
     }
 }

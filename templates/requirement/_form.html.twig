@@ -1,4 +1,19 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
-{{ form_end(form) }}
+{{ form_start(form, {attr: {class: 'requirement-form-fields'}}) }}
+    {{ form_errors(form) }}
+    {{ form_row(form.title) }}
+    {{ form_row(form.description) }}
+    <div class="requirement-form-row">
+        {{ form_row(form.type) }}
+        {{ form_row(form.priority) }}
+    </div>
+    {{ form_row(form.project) }}
+    {{ form_row(form.created_at) }}
+    {{ form_rest(form) }}
+    <div class="requirement-form-actions">
+        <button class="requirement-form-submit">
+            <i class="fa-solid fa-floppy-disk"></i>
+            {{ button_label|default('Guardar requerimiento') }}
+        </button>
+        <a href="{{ path('app_requirement_index') }}">Cancelar</a>
+    </div>
+{{ form_end(form, {render_rest: false}) }}

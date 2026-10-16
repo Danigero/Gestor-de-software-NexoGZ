@@ -11,20 +11,20 @@
     <div class="sla-page-header">
         <div>
             <span class="sla-eyebrow">Soporte y calidad</span>
-            <h1>Planes SLA y Mantenimiento</h1>
-            <p>Establece los acuerdos de servicio, tiempos de respuesta y políticas de mantenimiento.</p>
+            <h1>Planes SLA y mantenimiento</h1>
+            <p>Consulta y administra acuerdos de servicio, tiempos de respuesta y políticas de mantenimiento.</p>
         </div>
         {% if can_manage_records %}
             <a href="{{ path('app_sla_plan_new') }}" class="sla-primary-button">
-                <i class="fas fa-plus"></i> Nuevo Plan SLA
+                <i class="fa-solid fa-plus"></i> Nuevo plan SLA
             </a>
         {% endif %}
     </div>
 
     <section class="sla-card">
         <div class="sla-card-header">
-            <h2>Pólizas y niveles registrados</h2>
-            <span>Total: {{ sla_plans|length }} registros</span>
+            <h2>Planes registrados</h2>
+            <span>{{ sla_plans|length }} {{ sla_plans|length == 1 ? 'plan' : 'planes' }}</span>
         </div>
         <div class="sla-table-responsive">
             <table class="sla-table">
@@ -40,11 +40,11 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Nombre del Plan</th>
-                        <th>Proyecto Asociado</th>
-                        <th>Términos SLA</th>
-                        <th>Matriz de Mantenimiento</th>
-                        <th>Fecha Creación</th>
+                        <th>Nombre del plan</th>
+                        <th>Proyecto asociado</th>
+                        <th>Acuerdo de servicio</th>
+                        <th>Matriz de mantenimiento</th>
+                        <th>Fecha de registro</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
@@ -55,7 +55,7 @@
                         <td class="sla-name">{{ sla_plan.name }}</td>
                         <td>
                             <span class="sla-project">
-                                {{ sla_plan.project ? sla_plan.project.name : 'General' }}
+                                {{ sla_plan.project ? sla_plan.project.name : 'Sin proyecto' }}
                             </span>
                         </td>
                         <td class="sla-description" title="{{ sla_plan.serviceLevelAgreement }}">
@@ -64,15 +64,15 @@
                         <td class="sla-description" title="{{ sla_plan.maintenanceMatrix }}">
                             {{ sla_plan.maintenanceMatrix }}
                         </td>
-                        <td class="sla-created">{{ sla_plan.createdAt ? sla_plan.createdAt|date('Y-m-d H:i') : '' }}</td>
+                        <td class="sla-created">{{ sla_plan.createdAt ? sla_plan.createdAt|date('d/m/Y H:i') : '—' }}</td>
                         <td>
                             <div class="sla-actions">
                                 <a href="{{ path('app_sla_plan_show', {'id': sla_plan.id}) }}" title="Ver detalles">
-                                    <i class="fas fa-eye"></i> Ver
+                                    <i class="fa-solid fa-eye"></i> Ver
                                 </a>
                                 {% if can_manage_records %}
                                     <a href="{{ path('app_sla_plan_edit', {'id': sla_plan.id}) }}" class="sla-edit-action" title="Editar">
-                                        <i class="fas fa-edit"></i> Editar
+                                        <i class="fa-solid fa-pen-to-square"></i> Editar
                                     </a>
                                 {% endif %}
                             </div>

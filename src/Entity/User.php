@@ -37,6 +37,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\Column(options: ['default' => 0])]
+    private int $failed_login_attempts = 0;
+
+    #[ORM\Column(options: ['default' => false])]
+    private bool $login_locked = false;
+
     #[ORM\Column(length: 255)]
     private ?string $full_name = null;
 
@@ -135,6 +141,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->password = $password;
 
         return $this;
+    }
+
+    public function getFailedLoginAttempts(): int
+    {
+        return $this->failed_login_attempts;
+    }
+
+    public function isLoginLocked(): bool
+    {
+        return $this->login_locked;
+    }
+
+    public function resetFailedLoginAttempts(): static
+    {
+        $this->failed_login_attempts = 0;
+
+        return $this;
+    }
+
+    public function unlockLogin(): static
+    {
+        $this->login_locked = false;
+
+        return $this->resetFailedLoginAttempts();
     }
 
     /**

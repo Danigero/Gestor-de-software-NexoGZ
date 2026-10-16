@@ -229,7 +229,7 @@ class Project
     {
         if (!$this->requirements->contains($requirement)) {
             $this->requirements->add($requirement);
-            $requirement->setProjectId($this);
+            $requirement->setProject($this);
         }
 
         return $this;
@@ -239,8 +239,8 @@ class Project
     {
         if ($this->requirements->removeElement($requirement)) {
             // set the owning side to null (unless already changed)
-            if ($requirement->getProjectId() === $this) {
-                $requirement->setProjectId(null);
+            if ($requirement->getProject() === $this) {
+                $requirement->setProject(null);
             }
         }
 

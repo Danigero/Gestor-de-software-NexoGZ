@@ -509,6 +509,520 @@
     }
 }
 
+.requirement-detail {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    color: #111827;
+}
+
+.requirement-detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.requirement-detail-back:hover {
+    color: #00529b;
+}
+
+.requirement-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 20px;
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+}
+
+.requirement-detail-heading {
+    min-width: 0;
+}
+
+.requirement-detail-eyebrow {
+    color: #00529b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.requirement-detail-header h1 {
+    margin: 6px 0 13px;
+    color: #111827;
+    font-size: clamp(23px, 4vw, 32px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.requirement-detail-tags,
+.requirement-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.requirement-detail-tag {
+    display: inline-flex;
+    min-height: 27px;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #eaf3fb;
+    color: #003f7d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.requirement-detail-tag.is-priority {
+    background: #fff4cc;
+    color: #805400;
+}
+
+.requirement-detail-button {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.requirement-detail-button-primary {
+    border-color: #00529b;
+    background: #00529b;
+    color: #fff;
+}
+
+.requirement-detail-button-primary:hover {
+    border-color: #003f7d;
+    background: #003f7d;
+    color: #fff;
+}
+
+.requirement-detail-button-secondary {
+    border-color: #d1d5db;
+    background: #fff;
+    color: #374151;
+}
+
+.requirement-detail-button-secondary:hover {
+    border-color: #00529b;
+    color: #00529b;
+}
+
+.requirement-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.requirement-detail-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.03);
+}
+
+.requirement-detail-description {
+    grid-column: 1 / -1;
+}
+
+.requirement-detail-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.requirement-detail-card-heading h2 {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.requirement-detail-card-heading p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.requirement-detail-card-heading > i {
+    color: #00529b;
+}
+
+.requirement-detail-description > p {
+    margin: 0;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.requirement-detail-meta {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.requirement-detail-meta > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid #f3f4f6;
+}
+
+.requirement-detail-meta dt {
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.requirement-detail-meta dd {
+    margin: 0;
+    color: #111827;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.requirement-detail-project {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    color: #00529b;
+    text-decoration: none;
+}
+
+.requirement-detail-project:hover {
+    border-color: #b9d5ec;
+    background: #f5faff;
+}
+
+.requirement-detail-project > span:first-child {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 8px;
+    background: #eaf3fb;
+}
+
+.requirement-detail-project > span:nth-child(2) {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.requirement-detail-project strong {
+    overflow: hidden;
+    color: #111827;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.requirement-detail-project small,
+.requirement-detail-empty {
+    color: #6b7280;
+    font-size: 10px;
+}
+
+.requirement-detail-empty {
+    margin: 0;
+}
+
+.requirement-detail-delete {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.requirement-detail-delete form {
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .requirement-detail-header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    .requirement-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .requirement-detail-description {
+        grid-column: auto;
+    }
+
+    .requirement-detail-header,
+    .requirement-detail-card {
+        padding: 16px;
+    }
+
+    .project-container .card-table {
+        overflow-x: auto;
+    }
+
+    .project-container .card-table table {
+        min-width: 700px;
+    }
+}
+
+@media (max-width: 760px) {
+    .project-container .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-container .card {
+        min-width: 0;
+    }
+
+    .project-container .tag-group {
+        flex-wrap: wrap;
+    }
+
+    .project-container .flex-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+.requirement-form-page {
+    width: min(100%, 820px);
+    margin: 0 auto;
+    color: #111827;
+}
+
+.requirement-form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.requirement-form-back:hover {
+    color: #00529b;
+}
+
+.requirement-form-header {
+    margin-bottom: 18px;
+}
+
+.requirement-form-header h1 {
+    margin: 6px 0;
+    color: #111827;
+    font-size: clamp(24px, 4vw, 30px);
+    font-weight: 700;
+}
+
+.requirement-form-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.requirement-form-card {
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.045);
+}
+
+.requirement-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.requirement-form-card form > div,
+.requirement-form-row > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.requirement-form-card label {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.requirement-form-card input:not([type="hidden"]),
+.requirement-form-card select,
+.requirement-form-card textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #111827;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.requirement-form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.requirement-form-card input:focus,
+.requirement-form-card select:focus,
+.requirement-form-card textarea:focus {
+    border-color: #00529b;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.13);
+}
+
+.requirement-form-card input::placeholder,
+.requirement-form-card textarea::placeholder {
+    color: #9ca3af;
+}
+
+.requirement-form-card .form-errors,
+.requirement-form-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #b91c1c;
+    font-size: 11px;
+}
+
+.requirement-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.requirement-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 3px;
+}
+
+.requirement-form-submit {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid #00529b;
+    border-radius: 8px;
+    background: #00529b;
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.requirement-form-submit:hover {
+    border-color: #003f7d;
+    background: #003f7d;
+}
+
+.requirement-form-actions > a {
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.requirement-form-actions > a:hover {
+    color: #00529b;
+}
+
+.requirement-form-danger {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.requirement-form-danger h2 {
+    margin: 0 0 4px;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.requirement-form-danger p {
+    margin: 0 0 12px;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.requirement-form-delete-button {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff;
+    color: #b91c1c;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.requirement-form-delete-button:hover {
+    background: #fef2f2;
+}
+
+@media (max-width: 560px) {
+    .requirement-form-card {
+        padding: 17px;
+    }
+
+    .requirement-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .requirement-form-submit {
+        width: 100%;
+    }
+}
+
 @media (max-width: 420px) {
     .requirement-dashboard-kpis {
         grid-template-columns: 1fr;
@@ -516,5 +1030,70 @@
 
     .requirement-dashboard-project-stats {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .requirement-dashboard-header,
+    .requirement-detail-header {
+        flex-direction: column;
+    }
+
+    .requirement-dashboard,
+    .requirement-detail,
+    .requirement-form-page {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .requirement-form-card input:not([type="hidden"]),
+    .requirement-form-card select,
+    .requirement-form-card textarea {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .requirement-detail-meta > div {
+        min-width: 0;
+    }
+
+    .requirement-detail-meta dt,
+    .requirement-detail-meta dd {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 420px) {
+    .requirement-dashboard-card,
+    .requirement-detail-header,
+    .requirement-detail-card,
+    .requirement-form-card {
+        padding: 16px;
+    }
+
+    .requirement-dashboard-kpi {
+        padding: 12px;
+    }
+
+    .requirement-dashboard-task {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .requirement-dashboard-task-info {
+        flex: 1 1 calc(100% - 43px);
+    }
+
+    .requirement-dashboard-task-status {
+        max-width: calc(100% - 43px);
+        margin-left: 43px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .requirement-dashboard-progress-label {
+        flex-wrap: wrap;
+        gap: 4px 10px;
     }
 }

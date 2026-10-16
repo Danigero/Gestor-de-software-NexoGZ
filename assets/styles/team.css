@@ -82,3 +82,79 @@
     font-size: 13px !important;
     margin: 10px 0 0 !important;
 }
+
+.module-page,
+.team-card,
+.team-summary > div {
+    min-width: 0;
+}
+
+.team-card,
+.member-info,
+.member-info > div {
+    min-width: 0;
+}
+
+.member-email,
+.project-chip,
+.team-card p {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+    .project-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .team-menu {
+        max-width: 100%;
+        gap: 4px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        white-space: nowrap;
+    }
+
+    .team-menu a {
+        min-height: 44px;
+        flex: 0 0 auto;
+        padding: 10px 12px;
+    }
+
+    .team-card {
+        padding: 18px;
+    }
+
+    .btn-primary-custom {
+        min-height: 44px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 400px) {
+    .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .team-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .team-card {
+        padding: 14px;
+    }
+
+    .team-card-header,
+    .member-item {
+        gap: 10px;
+    }
+
+    .member-info {
+        gap: 9px;
+    }
+
+    .role-badge {
+        flex: 0 0 auto;
+    }
+}

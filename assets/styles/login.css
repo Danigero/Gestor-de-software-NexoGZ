@@ -242,3 +242,56 @@
 .tpl-inline-4 {
     color: #fff !important;
 }
+
+.login-page,
+.login-form-wrap,
+.login-form {
+    min-width: 0;
+}
+
+.login-form-wrap {
+    width: 100%;
+}
+
+.input-group input {
+    min-height: 46px;
+}
+
+.login-submit {
+    min-height: 46px;
+}
+
+@media (max-width: 600px) {
+    .login-form-wrap {
+        padding: 28px 20px;
+    }
+
+    .login-form {
+        max-width: 420px;
+    }
+
+    .login-form h2 {
+        font-size: 22px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .login-options label,
+    .login-options button {
+        min-height: 36px;
+    }
+}
+
+@media (max-width: 360px) {
+    .login-form-wrap {
+        padding: 24px 16px;
+    }
+
+    .login-form {
+        gap: 16px;
+    }
+}

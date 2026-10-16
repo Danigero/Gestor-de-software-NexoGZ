@@ -120,4 +120,21 @@ final class AdminUserController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    #[Route('/{id}/unlock', name: 'app_admin_user_unlock', methods: ['POST'])]
+    public function unlock(User $managedUser, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        if (!$this->isCsrfTokenValid(
+            'unlock-user-'.$managedUser->getId(),
+            $request->request->getString('_token'),
+        )) {
+            throw $this->createAccessDeniedException('Token de seguridad inválido.');
+        }
+
+        $managedUser->unlockLogin();
+        $entityManager->flush();
+        $this->addFlash('success', 'La cuenta se desbloqueó correctamente.');
+
+        return $this->redirectToRoute('app_admin_user_access', ['id' => $managedUser->getId()]);
+    }
 }

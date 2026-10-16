@@ -33,6 +33,23 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
+    public function recordFailedLogin(string $email): void
+    {
+        $table = $this->getEntityManager()->getClassMetadata(User::class)->getTableName();
+        $quotedTable = $this->getEntityManager()->getConnection()->quoteIdentifier($table);
+
+        $this->getEntityManager()->getConnection()->executeStatement(
+            sprintf(
+                'UPDATE %s
+                SET login_locked = CASE WHEN failed_login_attempts >= :lock_threshold THEN 1 ELSE login_locked END,
+                    failed_login_attempts = failed_login_attempts + 1
+                WHERE email = :email AND login_locked = 0',
+                $quotedTable,
+            ),
+            ['lock_threshold' => 5, 'email' => $email],
+        );
+    }
+
     /**
      * @return User[]
      */

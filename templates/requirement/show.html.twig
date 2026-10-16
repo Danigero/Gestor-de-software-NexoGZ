@@ -1,43 +1,85 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Requirement{% endblock %}
+{% block title %}{{ requirement.title }} | Requerimiento{% endblock %}
 
 {% block body %}
-    <h1>Requirement</h1>
+    <section class="requirement-detail">
+        <a class="requirement-detail-back" href="{{ path('app_requirement_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a requerimientos
+        </a>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ requirement.id }}</td>
-            </tr>
-            <tr>
-                <th>Title</th>
-                <td>{{ requirement.title }}</td>
-            </tr>
-            <tr>
-                <th>Description</th>
-                <td>{{ requirement.description }}</td>
-            </tr>
-            <tr>
-                <th>Type</th>
-                <td>{{ requirement.type }}</td>
-            </tr>
-            <tr>
-                <th>Priority</th>
-                <td>{{ requirement.priority }}</td>
-            </tr>
-            <tr>
-                <th>Created_at</th>
-                <td>{{ requirement.createdAt ? requirement.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-        </tbody>
-    </table>
+        <header class="requirement-detail-header">
+            <div class="requirement-detail-heading">
+                <span class="requirement-detail-eyebrow">DETALLE DEL REQUERIMIENTO · #{{ requirement.id }}</span>
+                <h1>{{ requirement.title }}</h1>
+                <div class="requirement-detail-tags">
+                    <span class="requirement-detail-tag"><i class="fa-solid fa-layer-group"></i> {{ requirement.type }}</span>
+                    <span class="requirement-detail-tag is-priority"><i class="fa-solid fa-flag"></i> Prioridad {{ requirement.priority }}</span>
+                </div>
+            </div>
+            <div class="requirement-detail-actions">
+                <a class="requirement-detail-button requirement-detail-button-primary" href="{{ path('app_requirement_dashboard', {id: requirement.id}) }}">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+                {% if can_manage_records %}
+                    <a class="requirement-detail-button requirement-detail-button-secondary" href="{{ path('app_requirement_edit', {id: requirement.id}) }}">
+                        <i class="fa-solid fa-pen-to-square"></i> Editar
+                    </a>
+                {% endif %}
+            </div>
+        </header>
 
-    <a href="{{ path('app_requirement_index') }}">back to list</a>
+        <div class="requirement-detail-grid">
+            <article class="requirement-detail-card requirement-detail-description">
+                <div class="requirement-detail-card-heading">
+                    <div>
+                        <h2>Descripción</h2>
+                        <p>Información registrada para este requerimiento</p>
+                    </div>
+                    <i class="fa-solid fa-align-left"></i>
+                </div>
+                <p>{{ requirement.description|default('No se ha agregado una descripción.') }}</p>
+            </article>
 
-    {% if can_manage_records %}
-        <a href="{{ path('app_requirement_edit', {'id': requirement.id}) }}">edit</a>
-        {{ include('requirement/_delete_form.html.twig') }}
-    {% endif %}
+            <article class="requirement-detail-card">
+                <div class="requirement-detail-card-heading">
+                    <div>
+                        <h2>Registro</h2>
+                        <p>Datos generales</p>
+                    </div>
+                    <i class="fa-regular fa-calendar"></i>
+                </div>
+                <dl class="requirement-detail-meta">
+                    <div><dt>Identificador</dt><dd>#{{ requirement.id }}</dd></div>
+                    <div><dt>Fecha de creación</dt><dd>{{ requirement.createdAt ? requirement.createdAt|date('d/m/Y H:i') : 'No disponible' }}</dd></div>
+                    <div><dt>Tareas vinculadas</dt><dd>{{ requirement.tasks|length }}</dd></div>
+                </dl>
+            </article>
+
+            <article class="requirement-detail-card">
+                <div class="requirement-detail-card-heading">
+                    <div>
+                        <h2>Proyecto relacionado</h2>
+                        <p>Proyecto propietario de este requerimiento</p>
+                    </div>
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                {% if requirement.project %}
+                    <a class="requirement-detail-project" href="{{ path('app_project_summary', {id: requirement.project.id}) }}">
+                        <span><i class="fa-solid fa-folder-open"></i></span>
+                        <span><strong>{{ requirement.project.name }}</strong><small>{{ requirement.project.client|default('Sin cliente definido') }}</small></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                {% else %}
+                    <p class="requirement-detail-empty">No hay un proyecto asociado.</p>
+                {% endif %}
+            </article>
+        </div>
+
+        {% if can_manage_records %}
+            <div class="requirement-detail-delete">
+                {{ include('requirement/_delete_form.html.twig') }}
+            </div>
+        {% endif %}
+    </section>
 {% endblock %}

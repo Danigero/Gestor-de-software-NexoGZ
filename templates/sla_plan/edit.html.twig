@@ -1,15 +1,26 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit SlaPlan{% endblock %}
+{% block title %}Editar plan SLA{% endblock %}
 
 {% block body %}
-    <h1>Edit SlaPlan</h1>
-
-    {{ include('sla_plan/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_sla_plan_index') }}">back to list</a>
-
-    {% if is_granted('ROLE_ADMIN') %}
-        {{ include('sla_plan/_delete_form.html.twig') }}
-    {% endif %}
+    <section class="sla-form-page">
+        <a class="sla-form-back" href="{{ path('app_sla_plan_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a planes SLA
+        </a>
+        <header class="sla-form-header">
+            <span class="sla-eyebrow">GESTIÓN DE PLANES SLA · #{{ sla_plan.id }}</span>
+            <h1>Editar plan SLA</h1>
+            <p>Actualiza los acuerdos de servicio y el mantenimiento relacionado.</p>
+        </header>
+        <div class="sla-form-card">
+            {{ include('sla_plan/_form.html.twig', {'button_label': 'Guardar cambios'}) }}
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="sla-form-danger">
+                    <h2>Eliminar plan</h2>
+                    <p>Esta acción eliminará el plan SLA registrado.</p>
+                    {{ include('sla_plan/_delete_form.html.twig') }}
+                </div>
+            {% endif %}
+        </div>
+    </section>
 {% endblock %}

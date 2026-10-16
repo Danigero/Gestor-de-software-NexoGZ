@@ -1,4 +1,18 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
-{{ form_end(form) }}
+{{ form_start(form, {attr: {class: 'sla-form-fields'}}) }}
+    {{ form_errors(form) }}
+    {{ form_row(form.name) }}
+    {{ form_row(form.service_level_agreement) }}
+    {{ form_row(form.maintenance_matrix) }}
+    <div class="sla-form-row">
+        {{ form_row(form.project) }}
+        {{ form_row(form.created_at) }}
+    </div>
+    {{ form_rest(form) }}
+    <div class="sla-form-actions">
+        <a href="{{ path('app_sla_plan_index') }}">Cancelar</a>
+        <button class="sla-form-submit" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i>
+            {{ button_label|default('Guardar plan SLA') }}
+        </button>
+    </div>
+{{ form_end(form, {render_rest: false}) }}

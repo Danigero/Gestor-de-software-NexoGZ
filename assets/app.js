@@ -5,3 +5,4 @@
  * which should already be in your base.html.twig.
  */
 import './project-search.js';
+import './sidebar-menu.js';

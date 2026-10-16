@@ -15,6 +15,25 @@
             </div>
         </header>
 
+        {% for message in app.flashes('success') %}
+            <div class="admin-users-flash">{{ message }}</div>
+        {% endfor %}
+
+        {% if managed_user.loginLocked %}
+            <div class="admin-account-locked" role="status">
+                <div>
+                    <strong>Cuenta bloqueada</strong>
+                    <p>Se superó el límite de 5 intentos fallidos. Solo un administrador puede restablecer el acceso.</p>
+                </div>
+                <form method="post" action="{{ path('app_admin_user_unlock', {id: managed_user.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('unlock-user-' ~ managed_user.id) }}">
+                    <button class="admin-user-unlock" type="submit">
+                        <i class="fa-solid fa-lock-open"></i> Desbloquear cuenta
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+
         <div class="admin-access-card">
             {{ form_start(form) }}
                 {{ form_row(form.role) }}

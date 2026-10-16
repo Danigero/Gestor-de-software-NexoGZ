@@ -82,11 +82,10 @@
                 </td>
                 <td>
                     <div class="action-links">
-                        <a href="{{ path('app_project_show', {'id': project.id}) }}" title="Ver detalles"><i class="fa-solid fa-eye"></i></a>
                         {% if is_granted('ROLE_ADMIN') %}
-                            <a href="{{ path('app_project_edit', {'id': project.id}) }}" title="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+                            <a href="{{ path('app_project_edit', {'id': project.id}) }}" title="Editar" aria-label="Editar"><i class="fa-solid fa-pen-to-square"></i></a>
                         {% endif %}
-                        <a href="{{ path('app_project_summary', {'id': project.id}) }}" title="Resumen"><i class="fa-solid fa-chart-pie"></i></a>
+                        <a href="{{ path('app_project_summary', {'id': project.id}) }}" title="Dashboard / resumen" aria-label="Dashboard / resumen"><i class="fa-solid fa-chart-pie"></i></a>
                     </div>
                 </td>
             </tr>

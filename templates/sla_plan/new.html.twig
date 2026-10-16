@@ -1,11 +1,19 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New SlaPlan{% endblock %}
+{% block title %}Nuevo plan SLA{% endblock %}
 
 {% block body %}
-    <h1>Create new SlaPlan</h1>
-
-    {{ include('sla_plan/_form.html.twig') }}
-
-    <a href="{{ path('app_sla_plan_index') }}">back to list</a>
+    <section class="sla-form-page">
+        <a class="sla-form-back" href="{{ path('app_sla_plan_index') }}">
+            <i class="fa-solid fa-arrow-left"></i> Volver a planes SLA
+        </a>
+        <header class="sla-form-header">
+            <span class="sla-eyebrow">SOPORTE Y CALIDAD</span>
+            <h1>Nuevo plan SLA</h1>
+            <p>Registra los acuerdos de servicio y las políticas de mantenimiento.</p>
+        </header>
+        <div class="sla-form-card">
+            {{ include('sla_plan/_form.html.twig') }}
+        </div>
+    </section>
 {% endblock %}
