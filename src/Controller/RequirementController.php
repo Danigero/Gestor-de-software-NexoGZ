@@ -26,6 +26,7 @@ final class RequirementController extends AbstractController
 
         return $this->render('requirement/index.html.twig', [
             'requirements' => $requirements,
+            'scope_summary' => $requirementRepository->getScopeSummary($user),
             'can_manage_records' => $user->getPrimaryRole() === User::ROLE_ADMIN,
         ]);
     }

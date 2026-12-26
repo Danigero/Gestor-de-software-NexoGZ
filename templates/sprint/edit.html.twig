@@ -1,17 +1,34 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Sprint{% endblock %}
+{% block title %}Editar sprint{% endblock %}
 
 {% block body %}
     <div class="sprint-form-page">
-        <h1>Editar Sprint</h1>
+        <div class="sprint-form-header">
+            <div>
+                <h1>Editar cronograma</h1>
+                <p>Modifica los detalles del sprint seleccionado.</p>
+            </div>
+            <a class="sprint-form-back" href="{{ path('app_sprint_index') }}">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver al listado
+            </a>
+        </div>
 
-        {{ include('sprint/_form.html.twig', {'button_label': 'Actualizar Sprint'}) }}
-
-        <a href="{{ path('app_sprint_index') }}">Volver al listado</a>
+        {{ include('sprint/_form.html.twig', {
+            button_label: 'Actualizar sprint',
+            form_class: 'sprint-edit-form'
+        }) }}
 
         {% if is_granted('ROLE_ADMIN') %}
-            {{ include('sprint/_delete_form.html.twig') }}
+            <section class="sprint-danger-card">
+                <div class="sprint-danger-heading">
+                    <h2><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Zona de peligro</h2>
+                </div>
+                <div class="sprint-danger-body">
+                    <p>Eliminar este sprint borrará permanentemente sus datos. Esta acción no se puede deshacer.</p>
+                    {{ include('sprint/_delete_form.html.twig') }}
+                </div>
+            </section>
         {% endif %}
     </div>
 {% endblock %}

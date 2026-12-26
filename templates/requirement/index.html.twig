@@ -27,13 +27,22 @@
     <!-- Tarjetas Superiores -->
     <div class="grid-2">
         <div class="card card-purple">
-            <span class="card-label">OBJETIVO PRINCIPAL</span>
-            <h2 class="card-title">Centralizar las operaciones logísticas en una plataforma simple y medible.</h2>
-            <p class="card-desc">Reducir un 25% el tiempo dedicado a tareas manuales y dar visibilidad en tiempo real al equipo de operaciones.</p>
+            <span class="card-label">ALCANCE REGISTRADO</span>
+            <h2 class="card-title">
+                {% if scope_summary.total > 0 %}
+                    {{ scope_summary.total }} requerimiento{{ scope_summary.total == 1 ? '' : 's' }} registrado{{ scope_summary.total == 1 ? '' : 's' }}
+                {% else %}
+                    Aún no hay requerimientos registrados
+                {% endif %}
+            </h2>
+            <p class="card-desc">
+                {{ scope_summary.projects }} proyecto{{ scope_summary.projects == 1 ? '' : 's' }} con requerimientos registrados.
+                La cobertura se calcula a partir de las tareas realmente vinculadas.
+            </p>
             <div class="tag-group">
-                <span class="tag">Web responsive</span>
-                <span class="tag">6 roles</span>
-                <span class="tag">12 módulos</span>
+                <span class="tag">{{ scope_summary.with_tasks }} con tareas</span>
+                <span class="tag">{{ scope_summary.total - scope_summary.with_tasks }} sin tareas</span>
+                <span class="tag">{{ scope_summary.projects }} proyecto{{ scope_summary.projects == 1 ? '' : 's' }}</span>
             </div>
         </div>
 
@@ -41,14 +50,17 @@
             <div class="circle-chart">
                 <svg viewBox="0 0 36 36">
                     <circle class="circle-bg" cx="18" cy="18" r="15.9155" />
-                    <circle class="circle-fill" cx="18" cy="18" r="15.9155" />
+                    <circle class="circle-fill" cx="18" cy="18" r="15.9155" style="stroke-dasharray: {{ scope_summary.total > 0 ? (scope_summary.with_tasks / scope_summary.total * 100)|round : 0 }}, 100;" />
                 </svg>
-                <span class="circle-text">78%</span>
+                <span class="circle-text">{{ scope_summary.total > 0 ? (scope_summary.with_tasks / scope_summary.total * 100)|round : 0 }}%</span>
             </div>
             <div>
-                <span class="tpl-inline-2">DEFINICIÓN</span>
-                <h4 class="tpl-inline-3">Alcance casi completo</h4>
-                <small class="tpl-inline-4">Faltan validar requisitos con el cliente.</small>
+                <span class="tpl-inline-2">TRAZABILIDAD</span>
+                <h4 class="tpl-inline-3">Requerimientos vinculados</h4>
+                <small class="tpl-inline-4">
+                    {{ scope_summary.with_tasks }} de {{ scope_summary.total }} tienen tareas asociadas.
+                    Este indicador no representa una aprobación del cliente.
+                </small>
             </div>
         </div>
     </div>

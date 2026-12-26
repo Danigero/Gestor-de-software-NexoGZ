@@ -1,6 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Acceso al Sistema | Plataforma Atlas{% endblock %}
+{% block title %}NexoGZ | Iniciar sesión{% endblock %}
+
+{% block meta_description %}Página de inicio de sesión de la plataforma. Accede a tu espacio de aprendizaje.{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -8,47 +10,77 @@
 
 {% block body %}
 <div class="login-page">
-    {# Panel Izquierdo - Branding #}
-    <div class="login-brand-panel">
+    <section class="login-brand-panel" aria-labelledby="login-promo-title">
         <div class="brand-logo">
-            <span class="brand-mark">n</span>
-            <strong>nómina</strong>
+            <span class="brand-mark"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <strong>NexoGZ</strong>
         </div>
 
         <div class="login-message">
-            <span>PLANIFICA CON CLARIDAD</span>
-            <h1>Convierte ideas complejas en software bien ejecutado.</h1>
-            <p>Alcance, tareas, tiempos y costos en un solo espacio para que tu equipo siempre sepa cuál es el siguiente paso.</p>
+            <div class="login-promo-heading">
+                <span class="login-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> CRECER TAMBIÉN ES PARTE DEL PROYECTO</span>
+                <h1 id="login-promo-title">Aprende hoy.<br><span>Construye mejor mañana.</span></h1>
+                <p>Ideas prácticas para crear software con intención: mejores hábitos, equipos conectados y entregas que aportan valor.</p>
+            </div>
 
-            <div class="login-quote">
-                <p>“Ahora podemos detectar riesgos antes de que se conviertan en retrasos.”</p>
-                <div class="quote-author">
-                    <span class="avatar orange">MC</span>
-                    <div>
-                        <strong class="tpl-inline-1">María Cruz</strong>
-                        <small class="tpl-inline-2">Product Designer · Nova Studio</small>
+            <section
+                class="login-learning-card"
+                aria-label="Aprende sobre trabajo de software"
+                data-learning-images="{{ [asset('images/learning-methods.svg'), asset('images/learning-practices.svg'), asset('images/learning-team.svg')]|json_encode|e('html_attr') }}"
+            >
+                <div class="login-learning-card-top">
+                    <span class="login-learning-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> UNA IDEA PARA LLEVAR A TU EQUIPO</span>
+                    <span class="login-learning-count" data-slide-count aria-live="polite">01 / 03</span>
+                </div>
+                <article class="login-learning-slide is-active" data-learning-slide aria-live="polite">
+                    <div class="login-learning-art">
+                        <img src="{{ asset('images/learning-methods.svg') }}" alt="" width="280" height="190" fetchpriority="high">
+                    </div>
+                    <div class="login-learning-copy">
+                        <span class="login-slide-index" data-slide-index>01 · METODOLOGÍAS</span>
+                        <h2 data-slide-title>Elige el ritmo que le sirve al equipo.</h2>
+                        <p data-slide-description>Scrum aporta ciclos y objetivos; Kanban hace visible el flujo. Adapta las prácticas al trabajo real.</p>
+                        <div class="login-learning-tags" data-slide-tags><span>Scrum</span><span>Kanban</span><span>Agilidad</span></div>
+                    </div>
+                </article>
+                <div class="login-learning-controls">
+                    <div class="login-learning-dots" role="group" aria-label="Seleccionar tema">
+                        <button type="button" class="is-active" data-slide-to="0" aria-label="Tema 1: metodologías" aria-pressed="true"></button>
+                        <button type="button" data-slide-to="1" aria-label="Tema 2: buenas prácticas" aria-pressed="false"></button>
+                        <button type="button" data-slide-to="2" aria-label="Tema 3: aprendizaje continuo" aria-pressed="false"></button>
+                    </div>
+                    <div class="login-learning-arrows">
+                        <button type="button" data-slide-prev aria-label="Tema anterior"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                        <button type="button" data-slide-next aria-label="Tema siguiente"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                     </div>
                 </div>
+                <div class="login-learning-progress" aria-hidden="true"><span data-slide-progress></span></div>
+            </section>
+
+            <div class="login-promo-footer">
+                <span><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> El mejor proceso es el que ayuda a tu equipo a aprender y entregar valor.</span>
+                <span class="login-promo-orbit" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
             </div>
         </div>
-    </div>
+    </section>
 
-    {# Panel Derecho - Formulario de Autenticación Symfony #}
-    <div class="login-form-wrap">
+    <main class="login-form-wrap">
         <form method="post" action="{{ path('app_login') }}" class="login-form">
             <div>
                 <h2>Accede a tu espacio</h2>
                 <p>Continúa planificando proyectos que avanzan.</p>
             </div>
 
-            {# Error de Autenticación #}
             {% if error %}
                 <div class="login-error">
                     {{ error.messageKey|trans(error.messageData, 'security') }}
                 </div>
             {% endif %}
 
-            {# Usuario conectado previa sesión #}
+            {% for message in app.flashes('error') %}
+                <div class="login-error" role="alert">{{ message }}</div>
+            {% endfor %}
+
             {% if app.user %}
                 <div class="tpl-inline-3">
                     Conectado como {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}" class="tpl-inline-4">Cerrar sesión</a>
@@ -69,7 +101,6 @@
                 </div>
             </div>
 
-            {# Token de Seguridad anti-CSRF (OWASP) #}
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
             <div class="login-options">
@@ -80,10 +111,10 @@
             </div>
 
             <button class="login-submit" type="submit">
-                Iniciar sesión 
+                Iniciar sesión
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
         </form>
-    </div>
+    </main>
 </div>
 {% endblock %}

@@ -40,15 +40,15 @@
 
         <!-- Columna Secundaria: Zona de Peligro / Acciones -->
         <div class="col-lg-4">
-            <div class="card shadow-sm border-0 rounded-3 border-start border-danger border-4">
-                <div class="card-header bg-white py-3 border-bottom-0">
+            <div class="card shadow-sm border-0 rounded-3 border-start border-danger border-4 project-danger-card">
+                <div class="card-header bg-white py-3">
                     <h5 class="m-0 font-weight-bold text-danger">
                         <i class="fa-solid fa-triangle-exclamation me-2"></i>Zona de Peligro
                     </h5>
                 </div>
                 <div class="card-body">
-                    <p class="text-muted small">
-                        Eliminar este proyecto borrará permanentemente sus datos asociados (requerimientos, sprints y tareas asignadas)[cite: 2]. Esta acción no se puede deshacer.
+                    <p class="text-muted small project-danger-description">
+                        Eliminar este proyecto borrará permanentemente sus datos asociados, incluidos requerimientos, sprints y tareas asignadas. Esta acción no se puede deshacer.
                     </p>
                     <div class="d-grid gap-2">
                         {% if is_granted('ROLE_ADMIN') %}

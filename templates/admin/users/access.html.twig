@@ -19,6 +19,34 @@
             <div class="admin-users-flash">{{ message }}</div>
         {% endfor %}
 
+        {% for message in app.flashes('error') %}
+            <div class="admin-users-flash is-error" role="alert">{{ message }}</div>
+        {% endfor %}
+
+        <div class="admin-account-access {{ managed_user.active ? 'is-active' : 'is-inactive' }}">
+            <div>
+                <strong>{{ managed_user.active ? 'Cuenta activa' : 'Cuenta desactivada' }}</strong>
+                <p>
+                    {% if managed_user.active %}
+                        Esta persona puede iniciar sesión y acceder a sus proyectos autorizados.
+                    {% else %}
+                        No puede iniciar sesión. Sus tareas e historial se conservan.
+                    {% endif %}
+                </p>
+            </div>
+            {% if managed_user != app.user %}
+                <form method="post" action="{{ path('app_admin_user_status', {id: managed_user.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('user-status-' ~ managed_user.id) }}">
+                    <button class="admin-user-status-toggle {{ managed_user.active ? 'is-deactivate' : 'is-activate' }}" type="submit">
+                        <i class="fa-solid {{ managed_user.active ? 'fa-user-slash' : 'fa-user-check' }}"></i>
+                        {{ managed_user.active ? 'Desactivar cuenta' : 'Reactivar cuenta' }}
+                    </button>
+                </form>
+            {% else %}
+                <small>No puedes desactivar tu propia cuenta.</small>
+            {% endif %}
+        </div>
+
         {% if managed_user.loginLocked %}
             <div class="admin-account-locked" role="status">
                 <div>

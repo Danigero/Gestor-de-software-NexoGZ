@@ -6,3 +6,20 @@
  */
 import './project-search.js';
 import './sidebar-menu.js';
+document.querySelectorAll('[data-deferred-stylesheet]').forEach((stylesheet) => {
+    stylesheet.rel = 'stylesheet';
+    stylesheet.removeAttribute('as');
+    stylesheet.removeAttribute('data-deferred-stylesheet');
+});
+
+document.querySelectorAll('form[data-confirm]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (!window.confirm(form.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});
+
+if (document.querySelector('[data-learning-slide]')) {
+    import('./login-showcase.js');
+}

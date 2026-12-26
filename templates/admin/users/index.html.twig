@@ -49,8 +49,9 @@
                                 </span>
                             </td>
                             <td>
-                                <span class="admin-account-state {{ managed_user.loginLocked ? 'is-locked' : 'is-active' }}">
-                                    {{ managed_user.loginLocked ? 'Bloqueada' : 'Activa' }}
+                                {% set accountStatus = not managed_user.active ? 'inactive' : (managed_user.loginLocked ? 'locked' : 'active') %}
+                                <span class="admin-account-state is-{{ accountStatus }}">
+                                    {{ accountStatus == 'inactive' ? 'Desactivada' : (accountStatus == 'locked' ? 'Bloqueada' : 'Activa') }}
                                 </span>
                             </td>
                             <td>

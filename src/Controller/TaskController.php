@@ -34,6 +34,7 @@ final class TaskController extends AbstractController
             'tasks' => $tasks,
             'current_status' => $status,
             'can_manage_tasks' => $user->getPrimaryRole() === User::ROLE_ADMIN,
+            'is_programmer' => $user->getPrimaryRole() === User::ROLE_USER,
         ]);
     }
 

@@ -9,7 +9,7 @@
 }
 
 .profile-settings-eyebrow {
-    color: #00529b;
+    color: #2563eb;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -53,7 +53,7 @@
     flex: 0 0 64px;
     place-items: center;
     border-radius: 50%;
-    background: #00529b;
+    background: #2563eb;
     color: #fff;
     font-size: 20px;
     font-weight: 700;
@@ -112,7 +112,7 @@
 
 .profile-form input:focus {
     outline: 2px solid rgba(0, 82, 155, 0.2);
-    border-color: #00529b;
+    border-color: #2563eb;
 }
 
 .profile-form input[type="file"] {
@@ -166,7 +166,7 @@
     padding: 10px 16px;
     border: 0;
     border-radius: 8px;
-    background: #00529b;
+    background: #2563eb;
     color: #fff;
     font: inherit;
     font-size: 13px;
@@ -175,7 +175,7 @@
 }
 
 .profile-save-button:hover {
-    background: #003f7d;
+    background: #1d4ed8;
 }
 
 .profile-flash {
@@ -184,7 +184,7 @@
     border: 1px solid #b6d5ed;
     border-radius: 8px;
     background: #eaf3fb;
-    color: #003f7d;
+    color: #1d4ed8;
     font-size: 13px;
 }
 

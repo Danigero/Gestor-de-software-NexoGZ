@@ -1,0 +1,36 @@
+.app-delete-form {
+    margin: 0;
+}
+
+form.app-delete-form > button.app-delete-button {
+    display: flex;
+    width: 100%;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    background: #fff1f2;
+    color: #dc2626;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+form.app-delete-form > button.app-delete-button:hover {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #fff;
+}
+
+form.app-delete-form > button.app-delete-button:focus-visible {
+    outline: 3px solid rgb(220 38 38 / 25%);
+    outline-offset: 2px;
+}

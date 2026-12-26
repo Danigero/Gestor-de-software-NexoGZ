@@ -98,12 +98,12 @@
             white-space: nowrap;
         }
         .gantt-track span.done {
-            color: #00529b;
+            color: #2563eb;
             background: #eaf3fb;
         }
         .gantt-track span.current {
             color: #fff;
-            background: #00529b;
+            background: #2563eb;
         }
 
         /* Hitos del proyecto */
@@ -136,7 +136,7 @@
             border-radius: 50%;
         }
         .milestone-node.active {
-            border-color: #00529b;
+            border-color: #2563eb;
             box-shadow: 0 0 0 4px #d9eafa;
         }
 
@@ -153,7 +153,7 @@
 
 .sprint-container { max-width: 1200px; margin: 0 auto; }
 
-    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #00529b; background: #d9eafa; padding: 4px 10px; border-radius: 12px; margin-bottom: 8px; text-transform: uppercase; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #2563eb; background: #d9eafa; padding: 4px 10px; border-radius: 12px; margin-bottom: 8px; text-transform: uppercase; }
     .sprint-header-title { font-size: 28px; font-weight: 700; color: #111827; margin-bottom: 4px; }
     .sprint-subtitle { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
 
@@ -168,7 +168,7 @@
     .card { background: #fff; border-radius: 16px; border: 1px solid #e5e7eb; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .card-purple { background: #f5faff; border: 1px solid #eaf3fb; }
 
-    .card-label { font-size: 11px; font-weight: 700; color: #00529b; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+    .card-label { font-size: 11px; font-weight: 700; color: #2563eb; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; display: block; }
     .card-title { font-size: 18px; font-weight: 700; color: #111827; margin-bottom: 8px; }
     .card-desc { font-size: 13px; color: #6b7280; line-height: 1.5; margin-bottom: 16px; }
 
@@ -177,7 +177,7 @@
 
     .list-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
     .list-item:last-child { border-bottom: none; }
-    .check-icon { width: 24px; height: 24px; background: #eaf3fb; color: #00529b; border-radius: 50%; display: grid; place-items: center; font-size: 11px; margin-right: 12px; }
+    .check-icon { width: 24px; height: 24px; background: #eaf3fb; color: #2563eb; border-radius: 50%; display: grid; place-items: center; font-size: 11px; margin-right: 12px; }
 
 .tpl-inline-3 {
     margin-bottom: 12px !important;
@@ -197,7 +197,7 @@
     font-size: 20px !important;
     font-weight: 700 !important;
     margin-top: 8px !important;
-    color: #00529b !important;
+    color: #2563eb !important;
 }
 
 .tpl-inline-7 {
@@ -234,7 +234,7 @@
 
 .tpl-inline-13 {
     background: #eaf3fb !important;
-    color: #00529b !important;
+    color: #2563eb !important;
 }
 
 .tpl-inline-14 {
@@ -274,7 +274,7 @@
     padding: 9px 14px;
     border: 0;
     border-radius: 8px;
-    background: #00529b;
+    background: #2563eb;
     color: #fff;
     font-size: 13px;
     font-weight: 600;
@@ -284,7 +284,7 @@
 
 .btn-primary-atlas:hover,
 .btn:hover {
-    background: #003f7d;
+    background: #1d4ed8;
     color: #fff;
 }
 
@@ -439,7 +439,7 @@
 }
 
 .card-table .action-links a:hover {
-    color: #00529b;
+    color: #2563eb;
 }
 
 .sprint-form-page {
@@ -491,7 +491,7 @@
 .sprint-form-page select:focus,
 .sprint-form-page textarea:focus {
     outline: 2px solid rgb(0 82 155 / 20%);
-    border-color: #00529b;
+    border-color: #2563eb;
 }
 
 .sprint-form-page > a {
@@ -500,6 +500,120 @@
     color: #6b7280;
     font-size: 13px;
     text-decoration: none;
+}
+
+.sprint-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.sprint-form-header h1 {
+    margin: 0 0 4px;
+}
+
+.sprint-form-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.sprint-form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f3f4f6;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sprint-form-back:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.sprint-form-page .sprint-edit-form .btn-primary-atlas {
+    width: 100%;
+    min-height: 42px;
+}
+
+.sprint-danger-card {
+    margin-top: 24px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #ef4444;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+}
+
+.sprint-danger-heading {
+    padding: 18px 24px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.sprint-danger-heading h2 {
+    margin: 0;
+    color: #dc2626;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sprint-danger-heading i {
+    margin-right: 8px;
+}
+
+.sprint-danger-body {
+    padding: 20px 24px;
+}
+
+.sprint-danger-body p {
+    margin: 0 0 16px;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.sprint-form-page form.sprint-delete-form {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.sprint-delete-button {
+    display: inline-flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.sprint-delete-button:hover {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #fff;
 }
 
 @media (max-width: 768px) {
@@ -533,6 +647,17 @@
     .sprint-form-page form {
         padding: 18px;
     }
+
+    .sprint-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sprint-danger-heading,
+    .sprint-danger-body {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
 }
 
 .sprint-dashboard {
@@ -546,7 +671,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #00529b;
+    color: #2563eb;
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
@@ -559,7 +684,7 @@
 
 .sprint-dashboard-back:hover,
 .sprint-dashboard-project-link:hover {
-    color: #003f7d;
+    color: #1d4ed8;
 }
 
 .sprint-dashboard-header {
@@ -577,7 +702,7 @@
 .sprint-dashboard-eyebrow {
     display: block;
     margin-top: 8px;
-    color: #00529b;
+    color: #2563eb;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -612,7 +737,7 @@
 
 .sprint-dashboard-status.is-complete {
     background: #eaf3fb;
-    color: #003f7d;
+    color: #1d4ed8;
 }
 
 .sprint-dashboard-status.is-active {
@@ -648,12 +773,12 @@
     place-items: center;
     border-radius: 9px;
     background: #eaf3fb;
-    color: #00529b;
+    color: #2563eb;
 }
 
 .sprint-dashboard-icon.is-complete {
     background: #eaf3fb;
-    color: #003f7d;
+    color: #1d4ed8;
 }
 
 .sprint-dashboard-icon.is-start {
@@ -727,7 +852,7 @@
 }
 
 .sprint-dashboard-card-heading > i {
-    color: #00529b;
+    color: #2563eb;
 }
 
 .sprint-dashboard-progress {
@@ -763,7 +888,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: #00529b;
+    background: #2563eb;
 }
 
 .sprint-dashboard-progress > small {
@@ -778,15 +903,15 @@
 }
 
 .sprint-dashboard-bar-track span.is-complete {
-    background: #00529b;
+    background: #2563eb;
 }
 
 .sprint-dashboard-bar-track span.is-progress {
-    background: #ffd100;
+    background: #d97706;
 }
 
 .sprint-dashboard-bar-track span.is-other {
-    background: #e31837;
+    background: #dc2626;
 }
 
 .sprint-dashboard-edit,
@@ -798,9 +923,9 @@
     gap: 8px;
     margin-top: 18px;
     padding: 8px 12px;
-    border: 1px solid #00529b;
+    border: 1px solid #2563eb;
     border-radius: 8px;
-    background: #00529b;
+    background: #2563eb;
     color: #fff;
     font-size: 11px;
     font-weight: 600;
@@ -809,8 +934,8 @@
 
 .sprint-dashboard-edit:hover,
 .sprint-dashboard-project-button:hover {
-    border-color: #003f7d;
-    background: #003f7d;
+    border-color: #1d4ed8;
+    background: #1d4ed8;
     color: #fff;
 }
 
@@ -915,7 +1040,7 @@
 }
 
 .sprint-dashboard-task:hover .sprint-dashboard-task-info strong {
-    color: #00529b;
+    color: #2563eb;
 }
 
 .sprint-dashboard-empty {

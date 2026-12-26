@@ -23,7 +23,7 @@ final class ProjectAccess
         $project = $task->getProject();
 
         return $project !== null
-            ? $project->getUsers()->contains($user)
+            ? $project->getUsers()->contains($user) || $task->getAssignedUser() === $user
             : $task->getAssignedUser() === $user;
     }
 

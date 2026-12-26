@@ -1,4 +1,4 @@
-<form method="post" action="{{ path('app_requirement_delete', {'id': requirement.id}) }}" onsubmit="return confirm('¿Seguro que quieres eliminar este requerimiento?');">
+<form class="app-delete-form" method="post" action="{{ path('app_requirement_delete', {'id': requirement.id}) }}" data-confirm="¿Seguro que quieres eliminar este requerimiento?">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ requirement.id) }}">
-    <button class="requirement-form-delete-button"><i class="fa-solid fa-trash"></i> Eliminar requerimiento</button>
+    <button class="app-delete-button" type="submit">Eliminar requerimiento</button>
 </form>

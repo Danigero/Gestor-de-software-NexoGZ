@@ -1,4 +1,4 @@
-<form class="expense-delete-form" method="post" action="{{ path('app_expense_delete', {'id': expense.id}) }}" onsubmit="return confirm('¿Seguro que quieres eliminar este gasto?');">
+<form class="expense-delete-form app-delete-form" method="post" action="{{ path('app_expense_delete', {'id': expense.id}) }}" data-confirm="¿Seguro que quieres eliminar este gasto?">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ expense.id) }}">
-    <button class="expense-delete-button"><i class="fa-solid fa-trash"></i> Eliminar gasto</button>
+    <button class="app-delete-button" type="submit">Eliminar gasto</button>
 </form>

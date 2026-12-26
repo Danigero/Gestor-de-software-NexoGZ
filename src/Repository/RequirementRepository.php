@@ -32,6 +32,35 @@ class RequirementRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * @return array{total: int, with_tasks: int, projects: int}
+     */
+    public function getScopeSummary(User $user): array
+    {
+        $queryBuilder = $this->createQueryBuilder('requirement')
+            ->select('COUNT(DISTINCT requirement.id) AS total')
+            ->addSelect('COUNT(DISTINCT CASE WHEN task.id IS NOT NULL THEN requirement.id ELSE NULL END) AS with_tasks')
+            ->addSelect('COUNT(DISTINCT project.id) AS projects')
+            ->innerJoin('requirement.project', 'project')
+            ->leftJoin('requirement.tasks', 'task');
+
+        if ($user->getPrimaryRole() === User::ROLE_USER) {
+            $queryBuilder
+                ->innerJoin('project.users', 'teamMember')
+                ->andWhere('teamMember.id = :userId')
+                ->setParameter('userId', $user->getId());
+        }
+
+        $summary = $queryBuilder->getQuery()->getSingleResult();
+        $total = (int) $summary['total'];
+
+        return [
+            'total' => $total,
+            'with_tasks' => (int) $summary['with_tasks'],
+            'projects' => (int) $summary['projects'],
+        ];
+    }
+
 //    /**
 //     * @return Requirement[] Returns an array of Requirement objects
 //     */

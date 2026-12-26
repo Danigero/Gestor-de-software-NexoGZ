@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Project;
+use App\Entity\Sprint;
 use App\Entity\User;
 use App\Form\ProjectType;
 use App\Repository\ProjectRepository;
@@ -145,8 +146,25 @@ final class ProjectController extends AbstractController
 
         $progressPercentage = $totalTasks > 0 ? round(($completedTasks / $totalTasks) * 100) : 0;
 
-        $sprints = $project->getSprints();
-        $nextSprint = $sprints->first() ?: null;
+        $sprints = $project->getSprints()->toArray();
+        usort($sprints, static function (Sprint $first, Sprint $second): int {
+            $dateComparison = ($first->getStartDate()?->getTimestamp() ?? 0) <=> ($second->getStartDate()?->getTimestamp() ?? 0);
+
+            return $dateComparison !== 0 ? $dateComparison : ($first->getId() <=> $second->getId());
+        });
+
+        $completedSprintStatuses = ['completada', 'completado', 'done', 'completed', 'complete', 'finalizada', 'finalizado'];
+        $nextSprint = null;
+        foreach ($sprints as $sprint) {
+            if (!in_array(strtolower(trim((string) $sprint->getStatus())), $completedSprintStatuses, true)) {
+                $nextSprint = $sprint;
+                break;
+            }
+        }
+
+        if ($nextSprint === null && $sprints !== []) {
+            $nextSprint = $sprints[array_key_last($sprints)];
+        }
 
         $expenses = $project->getExpenses()->toArray();
         $totalExpenses = count($expenses);

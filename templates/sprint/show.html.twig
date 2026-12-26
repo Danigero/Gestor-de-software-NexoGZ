@@ -25,11 +25,9 @@
                 <a href="{{ path('app_sprint_edit', {'id': sprint.id}) }}" class="btn-outline">
                     <i class="fa-solid fa-pen-to-square"></i> Editar Sprint
                 </a>
-                <form method="post" action="{{ path('app_sprint_delete', {'id': sprint.id}) }}" onsubmit="return confirm('¿Estás seguro de eliminar este sprint?');" class="tpl-inline-4">
+                <form class="app-delete-form tpl-inline-4" method="post" action="{{ path('app_sprint_delete', {'id': sprint.id}) }}" data-confirm="¿Estás seguro de eliminar este sprint?">
                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ sprint.id) }}">
-                    <button type="submit" class="btn-outline tpl-inline-5">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                    <button type="submit" class="app-delete-button">Eliminar sprint</button>
                 </form>
             {% endif %}
         </div>
@@ -86,7 +84,7 @@
             <small class="tpl-inline-9">Metadatos de la iteración</small>
             <div class="tpl-inline-14">
                 <div><strong>ID de Registro:</strong> #{{ sprint.id }}</div>
-                <div><strong>Proyecto Vinculado:</strong> Plataforma Atlas</div>
+                <div><strong>Proyecto Vinculado:</strong> {{ sprint.project ? sprint.project.name : 'Sin proyecto vinculado' }}</div>
                 <div><strong>Metodología:</strong> Ágil / Sprints temporales</div>
             </div>
         </div>

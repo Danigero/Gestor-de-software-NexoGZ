@@ -43,6 +43,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(options: ['default' => false])]
     private bool $login_locked = false;
 
+    #[ORM\Column(options: ['default' => true])]
+    private bool $active = true;
+
     #[ORM\Column(length: 255)]
     private ?string $full_name = null;
 
@@ -151,6 +154,25 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function isLoginLocked(): bool
     {
         return $this->login_locked;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->active;
+    }
+
+    public function deactivate(): static
+    {
+        $this->active = false;
+
+        return $this;
+    }
+
+    public function activate(): static
+    {
+        $this->active = true;
+
+        return $this;
     }
 
     public function resetFailedLoginAttempts(): static

@@ -137,4 +137,37 @@ final class AdminUserController extends AbstractController
 
         return $this->redirectToRoute('app_admin_user_access', ['id' => $managedUser->getId()]);
     }
+
+    #[Route('/{id}/status', name: 'app_admin_user_status', methods: ['POST'])]
+    public function updateStatus(
+        User $managedUser,
+        Request $request,
+        EntityManagerInterface $entityManager,
+    ): Response {
+        if (!$this->isCsrfTokenValid(
+            'user-status-'.$managedUser->getId(),
+            $request->request->getString('_token'),
+        )) {
+            throw $this->createAccessDeniedException('Token de seguridad inválido.');
+        }
+
+        if ($managedUser === $this->getUser()) {
+            $this->addFlash('error', 'No puedes desactivar tu propia cuenta.');
+
+            return $this->redirectToRoute('app_admin_user_access', ['id' => $managedUser->getId()]);
+        }
+
+        if ($managedUser->isActive()) {
+            $managedUser->deactivate();
+            $message = 'La cuenta se desactivó. Se conservaron sus tareas e historial.';
+        } else {
+            $managedUser->activate();
+            $message = 'La cuenta se reactivó.';
+        }
+
+        $entityManager->flush();
+        $this->addFlash('success', $message);
+
+        return $this->redirectToRoute('app_admin_user_access', ['id' => $managedUser->getId()]);
+    }
 }

@@ -7,7 +7,7 @@
 .module-page { width: 100%; max-width: none; margin: 0; padding: 0; }
     .project-heading { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 25px; }
     .eyebrow { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; color: #767b88; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #00529b; box-shadow: 0 0 0 3px #eaf3fb; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 3px #eaf3fb; }
     .module-page h1 { margin: 0; color: #20222c; font-size: 27px; letter-spacing: -.8px; }
     .project-heading p { margin: 5px 0 0; color: #8a8d98; font-size: 12px; }
     
@@ -15,14 +15,14 @@
     .team-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 30px; }
     .team-summary > div { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e0e2e7; box-shadow: 0 1px 3px rgba(0,0,0,0.02); display: flex; align-items: center; gap: 15px; }
     .stat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-    .purple-soft { background: #eaf3fb; color: #00529b; }
-    .green-soft { background: #eaf3fb; color: #00529b; }
+    .purple-soft { background: #eaf3fb; color: #2563eb; }
+    .green-soft { background: #eaf3fb; color: #2563eb; }
     .orange-soft { background: #fff4cc; color: #8a5b00; }
     .stat-info h4 { margin: 0; font-size: 20px; font-weight: 700; color: #111827; }
     .stat-info small { color: #6b7280; font-size: 12px; }
 
-    .btn-primary-custom { background: #00529b; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
-    .btn-primary-custom:hover { background: #003f7d; color: #fff; }
+    .btn-primary-custom { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
+    .btn-primary-custom:hover { background: #1d4ed8; color: #fff; }
 
     .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
     .team-card { background: #fff; border: 1px solid #e0e2e7; border-radius: 14px; padding: 22px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between; }
@@ -32,17 +32,17 @@
     .member-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
     .member-item:last-child { border-bottom: none; }
     .member-info { display: flex; align-items: center; gap: 12px; }
-    .avatar-circle { width: 38px; height: 38px; border-radius: 50%; background: #00529b; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; }
+    .avatar-circle { width: 38px; height: 38px; border-radius: 50%; background: #2563eb; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; }
     .member-name { font-weight: 600; color: #1f2937; font-size: 14px; margin: 0; }
     .member-email { color: #6b7280; font-size: 12px; margin: 0; }
-    .role-badge { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #eaf3fb; color: #003f7d; font-weight: 500; }
+    .role-badge { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #eaf3fb; color: #1d4ed8; font-weight: 500; }
     .team-menu { display: flex; gap: 8px; margin-bottom: 22px; border-bottom: 1px solid #e5e7eb; }
     .team-menu a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 15px; color: #6b7280; text-decoration: none; font-size: 13px; font-weight: 600; border-bottom: 2px solid transparent; }
-    .team-menu a:hover { color: #003f7d; }
-    .team-menu a.active { color: #003f7d; border-bottom-color: #00529b; }
+    .team-menu a:hover { color: #1d4ed8; }
+    .team-menu a.active { color: #1d4ed8; border-bottom-color: #2563eb; }
     .project-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
     .project-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 7px; background: #f3f4f6; color: #4b5563; font-size: 12px; font-weight: 600; text-decoration: none; }
-    .project-chip:hover { background: #eaf3fb; color: #003f7d; }
+    .project-chip:hover { background: #eaf3fb; color: #1d4ed8; }
     .empty-state { grid-column: 1 / -1; padding: 30px; border: 1px dashed #d1d5db; border-radius: 12px; color: #6b7280; text-align: center; background: #fff; }
 
 .tpl-inline-2 {

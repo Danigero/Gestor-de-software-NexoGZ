@@ -15,30 +15,64 @@ class ProjectType extends AbstractType
         $methodologies = [
             'Scrum' => 'Scrum',
             'Kanban' => 'Kanban',
-            'Cascada (Waterfall)' => 'Waterfall',
+            'Cascada' => 'Waterfall',
         ];
         $project = $options['data'];
         $currentMethodology = $project instanceof Project ? $project->getMethodology() : null;
 
         if ($currentMethodology !== null && !in_array($currentMethodology, $methodologies, true)) {
-            $methodologies['Actual: '.$currentMethodology] = $currentMethodology;
+            $methodologyLabel = $currentMethodology === 'Waterfall' ? 'Cascada' : $currentMethodology;
+            $methodologies['Actual: '.$methodologyLabel] = $currentMethodology;
+        }
+
+        $statuses = [
+            'En planificación' => 'En Planificación',
+            'En progreso' => 'En Progreso',
+            'En revisión' => 'En Revisión',
+            'Completado' => 'Completado',
+        ];
+        $projectStatus = $project instanceof Project ? $project->getStatus() : null;
+
+        if ($projectStatus !== null && !in_array($projectStatus, $statuses, true)) {
+            $statuses['Actual: '.$projectStatus] = $projectStatus;
         }
 
         $builder
-            ->add('name')
-            ->add('client')
-            ->add('description')
-            ->add('total_budget')
-            ->add('currency')
+            ->add('name', null, [
+                'label' => 'Nombre del proyecto',
+            ])
+            ->add('client', null, [
+                'label' => 'Cliente',
+            ])
+            ->add('description', null, [
+                'label' => 'Descripción',
+            ])
+            ->add('total_budget', null, [
+                'label' => 'Presupuesto total',
+            ])
+            ->add('currency', null, [
+                'label' => 'Moneda',
+            ])
             ->add('methodology', ChoiceType::class, [
                 'choices' => $methodologies,
+                'label' => 'Metodología',
                 'placeholder' => 'Selecciona una metodología',
                 'required' => false,
             ])
-            ->add('status')
-            ->add('start_date')
-            ->add('end_date')
-            ->add('created_at')
+            ->add('status', ChoiceType::class, [
+                'choices' => $statuses,
+                'label' => 'Estado',
+                'placeholder' => 'Selecciona un estado',
+            ])
+            ->add('start_date', null, [
+                'label' => 'Fecha de inicio',
+            ])
+            ->add('end_date', null, [
+                'label' => 'Fecha de cierre',
+            ])
+            ->add('created_at', null, [
+                'label' => 'Fecha de registro',
+            ])
         ;
     }
 

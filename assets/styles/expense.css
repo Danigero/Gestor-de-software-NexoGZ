@@ -2,7 +2,7 @@
 
 .module-page { width: 100%; padding: 0; background: #f7f8f9; min-height: 100%; font-family: inherit; }
         
-        .project-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #00529b; background: #eaf3fb; padding: 4px 10px; border-radius: 12px; margin-bottom: 8px; text-transform: uppercase; }
+        .project-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #2563eb; background: #eaf3fb; padding: 4px 10px; border-radius: 12px; margin-bottom: 8px; text-transform: uppercase; }
         .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
         .page-title h1 { font-size: 26px; font-weight: 700; color: #111827; margin: 0 0 4px 0; }
         .page-title p { color: #6b7280; font-size: 14px; margin: 0; }
@@ -12,7 +12,7 @@
         .btn-outline:hover { background: #f9fafb; color: #111827; }
 
         .btn-primary-atlas {
-            background: #00529b;
+            background: #2563eb;
             color: #ffffff;
             padding: 10px 18px;
             border-radius: 8px;
@@ -26,7 +26,7 @@
             transition: background 0.2s;
         }
         .btn-primary-atlas:hover {
-            background: #003f7d;
+            background: #1d4ed8;
             color: #ffffff;
         }
 
@@ -64,7 +64,7 @@
             font-size: 12px;
         }
         .stat-card small.positive {
-            color: #00529b;
+            color: #2563eb;
             font-weight: 600;
         }
 
@@ -114,7 +114,7 @@
             display: grid;
             place-items: center;
             border-radius: 8px;
-            color: #00529b;
+            color: #2563eb;
             background: #eaf3fb;
         }
         .action-btns {
@@ -128,7 +128,7 @@
             transition: color 0.2s;
         }
         .action-btns a:hover {
-            color: #00529b;
+            color: #2563eb;
         }
 
         @media (max-width: 900px) {
@@ -159,7 +159,7 @@
 }
 
 .tpl-inline-5 {
-    color: #00529b !important;
+    color: #2563eb !important;
 }
 
 .tpl-inline-6 {
@@ -217,7 +217,7 @@
             gap: 6px;
         }
         .stat-card.primary {
-            background: #00529b;
+            background: #2563eb;
             color: #ffffff;
             border: none;
         }
@@ -247,7 +247,7 @@
             color: rgba(255, 255, 255, 0.8);
         }
         .stat-card small.positive {
-            color: #00529b;
+            color: #2563eb;
             font-weight: 600;
         }
 
@@ -289,7 +289,7 @@
         }
         .progress-bar-fill {
             height: 100%;
-            background: #00529b;
+            background: #2563eb;
             border-radius: 4px;
         }
 
@@ -352,7 +352,7 @@
             display: inline-grid;
             place-items: center;
             border-radius: 8px;
-            color: #00529b;
+            color: #2563eb;
             background: #eaf3fb;
             margin-right: 10px;
         }
@@ -371,12 +371,12 @@
             transition: color 0.2s;
         }
         .action-links a:hover, .action-links button:hover {
-            color: #00529b;
+            color: #2563eb;
         }
 
         /* Botones de acción */
         .btn-primary-atlas {
-            background: #00529b;
+            background: #2563eb;
             color: #ffffff;
             padding: 10px 18px;
             border-radius: 8px;
@@ -390,7 +390,7 @@
             border: none;
         }
         .btn-primary-atlas:hover {
-            background: #003f7d;
+            background: #1d4ed8;
             color: #ffffff;
         }
         .btn-secondary-atlas {
@@ -420,7 +420,7 @@
 .tpl-inline-10 {
     font-size: 11px !important;
     font-weight: 700 !important;
-    color: #00529b !important;
+    color: #2563eb !important;
     letter-spacing: 0.5px !important;
     display: block !important;
     margin-bottom: 4px !important;
@@ -512,7 +512,7 @@
 
 .expense-row > a.expense-project-link {
     overflow: hidden;
-    color: #00529b;
+    color: #2563eb;
     font-size: 13px;
     font-weight: 600;
     text-overflow: ellipsis;
@@ -521,7 +521,7 @@
 }
 
 .expense-project-link:hover {
-    color: #003f7d;
+    color: #1d4ed8;
     text-decoration: underline;
 }
 
@@ -553,7 +553,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #00529b;
+    color: #2563eb;
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
@@ -566,7 +566,7 @@
 
 .expense-dashboard-back:hover,
 .expense-dashboard-project-link:hover {
-    color: #003f7d;
+    color: #1d4ed8;
 }
 
 .expense-dashboard-header {
@@ -592,7 +592,7 @@
 .expense-dashboard-eyebrow {
     display: block;
     margin-top: 9px;
-    color: #00529b;
+    color: #2563eb;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -606,9 +606,9 @@
     justify-content: center;
     gap: 8px;
     padding: 8px 12px;
-    border: 1px solid #00529b;
+    border: 1px solid #2563eb;
     border-radius: 8px;
-    background: #00529b;
+    background: #2563eb;
     color: #fff;
     font-size: 11px;
     font-weight: 600;
@@ -617,8 +617,8 @@
 
 .expense-dashboard-edit:hover,
 .expense-dashboard-project-button:hover {
-    border-color: #003f7d;
-    background: #003f7d;
+    border-color: #1d4ed8;
+    background: #1d4ed8;
     color: #fff;
 }
 
@@ -648,7 +648,7 @@
     place-items: center;
     border-radius: 9px;
     background: #eaf3fb;
-    color: #00529b;
+    color: #2563eb;
 }
 
 .expense-dashboard-icon.is-month {
@@ -725,7 +725,7 @@
 }
 
 .expense-dashboard-card-heading > i {
-    color: #00529b;
+    color: #2563eb;
 }
 
 .expense-dashboard-categories {
@@ -760,7 +760,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: #00529b;
+    background: #2563eb;
 }
 
 .expense-dashboard-budget {
@@ -905,7 +905,7 @@
 }
 
 .expense-dashboard-table td a {
-    color: #00529b;
+    color: #2563eb;
 }
 
 .expense-dashboard-related-list {
@@ -921,7 +921,7 @@
     gap: 12px;
     padding: 11px 0;
     border-top: 1px solid #f3f4f6;
-    color: #00529b;
+    color: #2563eb;
     text-decoration: none;
 }
 
@@ -1001,7 +1001,7 @@
 .expense-form-card input:focus,
 .expense-form-card select:focus,
 .expense-form-card textarea:focus {
-    border-color: #00529b;
+    border-color: #2563eb;
     outline: 2px solid rgba(0, 82, 155, 0.12);
 }
 
@@ -1031,7 +1031,7 @@
 
 .expense-delete-button {
     padding: 8px 11px;
-    border: 1px solid #e31837;
+    border: 1px solid #dc2626;
     border-radius: 7px;
     background: #fff;
     color: #b91c1c;

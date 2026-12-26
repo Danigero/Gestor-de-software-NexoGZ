@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="110" y1="54" x2="447" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#EDF6FF"/>
+    </linearGradient>
+    <filter id="shadow" x="51" y="34" width="458" height="354" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="14"/>
+      <feGaussianBlur stdDeviation="12"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.02 0 0 0 0 0.12 0 0 0 0 0.26 0 0 0 0.2 0"/>
+      <feBlend in2="BackgroundImageFix" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+  </defs>
+  <circle cx="282" cy="190" r="155" fill="#fff" fill-opacity=".035"/>
+  <g filter="url(#shadow)">
+    <rect x="77" y="65" width="403" height="259" rx="22" fill="url(#paper)"/>
+    <rect x="77.75" y="65.75" width="401.5" height="257.5" rx="21.25" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/>
+    <rect x="102" y="91" width="127" height="207" rx="15" fill="#0B4A83"/>
+    <text x="123" y="126" fill="#B9D9F5" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1">CÓDIGO</text>
+    <path d="m133 156-15 15 15 15m21-30 15 15-15 15m33-32-13 34" stroke="#8BDDF3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="120" y="214" width="84" height="7" rx="3.5" fill="#3576AD"/>
+    <rect x="120" y="231" width="61" height="7" rx="3.5" fill="#3576AD"/>
+    <rect x="120" y="248" width="72" height="7" rx="3.5" fill="#3576AD"/>
+    <rect x="120" y="265" width="49" height="7" rx="3.5" fill="#3576AD"/>
+    <rect x="251" y="94" width="202" height="90" rx="14" fill="#fff"/>
+    <circle cx="281" cy="139" r="19" fill="#EAF8F1"/>
+    <path d="m272 139 6 6 12-13" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="313" y="125" width="112" height="8" rx="4" fill="#88A5C0"/>
+    <rect x="313" y="142" width="88" height="6" rx="3" fill="#D1DFEC"/>
+    <rect x="251" y="199" width="202" height="99" rx="14" fill="#fff"/>
+    <rect x="269" y="218" width="126" height="8" rx="4" fill="#88A5C0"/>
+    <rect x="269" y="237" width="159" height="6" rx="3" fill="#D1DFEC"/>
+    <rect x="269" y="253" width="148" height="6" rx="3" fill="#D1DFEC"/>
+    <rect x="269" y="269" width="104" height="6" rx="3" fill="#D1DFEC"/>
+  </g>
+  <g>
+    <rect x="369" y="36" width="126" height="50" rx="16" fill="#fff"/>
+    <circle cx="392" cy="61" r="11" fill="#D1FAE5"/>
+    <path d="m386 61 4 4 8-9" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="411" y="55" width="65" height="7" rx="3.5" fill="#AFC4D9"/>
+    <rect x="411" y="67" width="43" height="5" rx="2.5" fill="#D6E2EE"/>
+  </g>
+  <circle cx="94" cy="310" r="20" fill="#FBBF24"/>
+  <path d="M94 300v12m0 6h.01" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

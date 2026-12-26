@@ -23,12 +23,8 @@ class TaskRepository extends ServiceEntityRepository
     public function findVisibleTo(User $user, ?string $status = null): array
     {
         $queryBuilder = $this->createQueryBuilder('task')
-            ->leftJoin('task.project', 'project')
-            ->leftJoin('project.users', 'teamMember')
-            ->andWhere('(teamMember.id = :userId) OR (project.id IS NULL AND task.assigned_user = :user)')
-            ->setParameter('userId', $user->getId())
+            ->andWhere('task.assigned_user = :user')
             ->setParameter('user', $user)
-            ->distinct()
             ->orderBy('task.id', 'ASC');
 
         if ($status !== null && $status !== '') {

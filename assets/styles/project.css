@@ -40,7 +40,7 @@ h1.h3 {
 
 .btn-info {
     background-color: #eaf3fb;
-    color: #00529b !important;
+    color: #2563eb !important;
     border: 1px solid #c9def0;
     padding: 8px 16px;
     border-radius: 8px;
@@ -54,9 +54,9 @@ h1.h3 {
 }
 
 .btn-info:hover {
-    background-color: #00529b;
+    background-color: #2563eb;
     color: #ffffff !important;
-    border-color: #00529b;
+    border-color: #2563eb;
 }
 
 /* Tarjetas (Cards) */
@@ -84,7 +84,7 @@ h1.h3 {
 }
 
 .text-primary {
-    color: #00529b !important;
+    color: #2563eb !important;
 }
 
 .card-body {
@@ -130,7 +130,7 @@ h1.h3 {
 .card-body form select:focus,
 .card-body form textarea:focus {
     background-color: #ffffff;
-    border-color: #00529b;
+    border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.15);
 }
 
@@ -139,7 +139,7 @@ h1.h3 {
 .card-body form .btn-primary {
     width: 100%;
     margin-top: 20px;
-    background: #00529b;
+    background: #2563eb;
     color: #ffffff;
     border: none;
     padding: 11px 20px;
@@ -152,7 +152,7 @@ h1.h3 {
 
 .card-body form button[type="submit"]:hover,
 .card-body form .btn-primary:hover {
-    background: #003f7d;
+    background: #1d4ed8;
 }
 
 /* Zona de Peligro (Danger Zone) */
@@ -216,7 +216,7 @@ h1.h3 {
 }
 
 .circle-fill-path {
-    stroke: #00529b;
+    stroke: #2563eb;
     stroke-width: 3;
     stroke-dasharray: 78, 100;
     stroke-linecap: round;
@@ -296,13 +296,13 @@ h1.h3 {
 }
 
 .progress-thin .progress-bar {
-    background-color: #00529b; /* Azul principal */
+    background-color: #2563eb; /* Azul principal */
     border-radius: 10px;
 }
 
 /* Tarjeta inferior del Próximo Hito (Fondo Oscuro) */
 .hito-banner-card {
-    background: linear-gradient(135deg, #00529b 0%, #003f7d 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     color: #ffffff;
     border-radius: 16px;
 }
@@ -320,7 +320,7 @@ h1.h3 {
 
 /* Indicador SVG para Salud del Proyecto */
 .circle-salud-path {
-    stroke: #00529b;
+    stroke: #2563eb;
     stroke-width: 3.8;
     stroke-dasharray: 82, 100;
     stroke-linecap: round;
@@ -337,8 +337,8 @@ h1.h3 {
 }
 
 .task-item-check:checked {
-    background-color: #00529b;
-    border-color: #00529b;
+    background-color: #2563eb;
+    border-color: #2563eb;
 }
 
 /* Borde tenue de separación para ítems */
@@ -367,7 +367,7 @@ h1.h3 {
     .project-name small { color: #6b7280; font-size: 12px; }
     .action-links { display: flex; gap: 12px; }
     .action-links a { color: #6b7280; text-decoration: none; font-size: 14px; transition: color 0.2s; }
-    .action-links a:hover { color: #00529b; }
+    .action-links a:hover { color: #2563eb; }
 
 .tpl-inline-1 {
     font-size: 12px !important;
@@ -388,7 +388,7 @@ h1.h3 {
 }
 
 .tpl-inline-4 {
-    color: #00529b !important;
+    color: #2563eb !important;
 }
 
 .tpl-inline-5 {
@@ -426,7 +426,7 @@ h1.h3 {
 }
 
 .project-create-back:hover {
-    color: #00529b;
+    color: #2563eb;
 }
 
 .project-create-header {
@@ -444,12 +444,12 @@ h1.h3 {
     place-items: center;
     border-radius: 14px;
     background: #eaf3fb;
-    color: #00529b;
+    color: #2563eb;
     font-size: 21px;
 }
 
 .project-create-eyebrow {
-    color: #00529b;
+    color: #2563eb;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.09em;
@@ -549,7 +549,7 @@ h1.h3 {
 .project-create-form input:focus,
 .project-create-form select:focus,
 .project-create-form textarea:focus {
-    border-color: #00529b;
+    border-color: #2563eb;
     outline: none;
     box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.14);
 }
@@ -598,14 +598,14 @@ h1.h3 {
 }
 
 .project-form-submit {
-    border: 1px solid #00529b;
-    background: #00529b;
+    border: 1px solid #2563eb;
+    background: #2563eb;
     color: #fff;
 }
 
 .project-form-submit:hover {
-    border-color: #003f7d;
-    background: #003f7d;
+    border-color: #1d4ed8;
+    background: #1d4ed8;
 }
 
 @media (max-width: 640px) {
@@ -649,7 +649,7 @@ h1.h3 {
 }
 
 .project-data-eyebrow {
-    color: #00529b;
+    color: #2563eb;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.09em;
@@ -677,7 +677,7 @@ h1.h3 {
     border: 1px solid #c9def0;
     border-radius: 999px;
     background: #f5faff;
-    color: #003f7d;
+    color: #1d4ed8;
     font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
@@ -711,7 +711,7 @@ h1.h3 {
     place-items: center;
     border-radius: 10px;
     background: #eaf3fb;
-    color: #00529b;
+    color: #2563eb;
 }
 
 .project-data-kpi-icon.project-data-icon-yellow {
@@ -721,7 +721,7 @@ h1.h3 {
 
 .project-data-kpi-icon.project-data-icon-green {
     background: #eaf3fb;
-    color: #003f7d;
+    color: #1d4ed8;
 }
 
 .project-data-kpi-icon.project-data-icon-red {
@@ -792,7 +792,7 @@ h1.h3 {
 }
 
 .project-data-card-heading > i {
-    color: #00529b;
+    color: #2563eb;
 }
 
 .project-data-bars,
@@ -832,28 +832,28 @@ h1.h3 {
     height: 100%;
     min-width: 0;
     border-radius: inherit;
-    background: #00529b;
+    background: #2563eb;
     transition: width 0.3s ease;
 }
 
 .project-data-bar-fill.is-complete {
-    background: #00529b;
+    background: #2563eb;
 }
 
 .project-data-bar-fill.is-progress {
-    background: #ffd100;
+    background: #d97706;
 }
 
 .project-data-bar-fill.is-other {
-    background: #e31837;
+    background: #dc2626;
 }
 
 .project-data-bar-fill.is-expense {
-    background: #003f7d;
+    background: #1d4ed8;
 }
 
 .project-data-bar-fill.is-over-budget {
-    background: #e31837;
+    background: #dc2626;
 }
 
 .project-budget-summary {
@@ -947,7 +947,7 @@ h1.h3 {
     place-items: center;
     border-radius: 50%;
     background: #eaf3fb;
-    color: #003f7d;
+    color: #1d4ed8;
     font-size: 11px;
     font-weight: 700;
 }
@@ -960,7 +960,7 @@ h1.h3 {
     place-items: center;
     border-radius: 8px;
     background: #f5faff;
-    color: #00529b;
+    color: #2563eb;
     font-size: 11px;
     font-weight: 700;
 }

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" fill="none">
+  <defs>
+    <linearGradient id="canvas" x1="74" y1="54" x2="476" y2="325" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#EAF4FF"/>
+    </linearGradient>
+    <filter id="shadow" x="48" y="35" width="463" height="352" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="14"/>
+      <feGaussianBlur stdDeviation="12"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.02 0 0 0 0 0.12 0 0 0 0 0.26 0 0 0 0.2 0"/>
+      <feBlend in2="BackgroundImageFix" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+  </defs>
+  <circle cx="282" cy="190" r="155" fill="#fff" fill-opacity=".035"/>
+  <circle cx="282" cy="190" r="116" stroke="#fff" stroke-opacity=".12" stroke-dasharray="5 8"/>
+  <g filter="url(#shadow)">
+    <rect x="77" y="61" width="406" height="265" rx="22" fill="url(#canvas)"/>
+    <rect x="77.75" y="61.75" width="404.5" height="263.5" rx="21.25" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/>
+    <rect x="101" y="86" width="358" height="45" rx="12" fill="#fff"/>
+    <circle cx="124" cy="108" r="10" fill="#EAF2FF"/>
+    <path d="M124 103v5l4 2" stroke="#2672C8" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="145" y="103" width="132" height="7" rx="3.5" fill="#8EA9C4"/>
+    <circle cx="415" cy="108" r="7" fill="#34D399"/>
+    <rect x="102" y="148" width="165" height="151" rx="14" fill="#fff"/>
+    <rect x="122" y="169" width="90" height="7" rx="3.5" fill="#96B2CC"/>
+    <rect x="122" y="190" width="121" height="6" rx="3" fill="#D8E4EF"/>
+    <rect x="122" y="205" width="105" height="6" rx="3" fill="#D8E4EF"/>
+    <rect x="122" y="220" width="117" height="6" rx="3" fill="#D8E4EF"/>
+    <rect x="122" y="244" width="54" height="24" rx="12" fill="#EAF3FF"/>
+    <text x="136" y="260" fill="#2867A8" font-family="Arial,sans-serif" font-size="10" font-weight="700">IDEAS</text>
+    <rect x="282" y="148" width="177" height="151" rx="14" fill="#fff"/>
+    <circle cx="325" cy="209" r="22" fill="#FDE68A"/>
+    <path d="M316 218c3-5 15-5 18 0m-9-13h.01" stroke="#A16207" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="415" cy="209" r="22" fill="#BFDBFE"/>
+    <path d="M406 218c3-5 15-5 18 0m-9-13h.01" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+    <rect x="304" y="246" width="132" height="7" rx="3.5" fill="#D8E4EF"/>
+    <rect x="327" y="263" width="86" height="6" rx="3" fill="#E7EEF5"/>
+  </g>
+  <g>
+    <rect x="355" y="34" width="139" height="50" rx="16" fill="#fff"/>
+    <circle cx="379" cy="59" r="11" fill="#EDE9FE"/>
+    <path d="M375 59h8m-4-4v8" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+    <rect x="400" y="53" width="75" height="7" rx="3.5" fill="#AFC4D9"/>
+    <rect x="400" y="65" width="47" height="5" rx="2.5" fill="#D6E2EE"/>
+  </g>
+  <circle cx="89" cy="309" r="20" fill="#F472B6"/>
+  <path d="M82 309c0-4 3-7 7-7s7 3 7 7-3 7-7 7m0-18v2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
